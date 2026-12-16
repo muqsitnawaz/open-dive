@@ -1,0 +1,29 @@
+run 2026-12-16T23:23:18Z on zion, e9c810a
+calc-mul       rep 0 PASS total 0.465s first action 0.327s actions 6 turns 1 status done
+calc-mul       rep 1 PASS total 0.527s first action 0.398s actions 6 turns 1 status done
+calc-mul       rep 2 PASS total 0.578s first action 0.341s actions 6 turns 1 status done
+calc-big       rep 0 PASS total 0.835s first action 0.532s actions 11 turns 1 status done
+calc-big       rep 1 PASS total 1.132s first action 0.674s actions 11 turns 2 status done
+calc-big       rep 2 PASS total 1.042s first action 0.683s actions 11 turns 2 status done
+calc-paren     rep 0 PASS total 0.637s first action 0.437s actions 11 turns 1 status done
+calc-paren     rep 1 PASS total 0.722s first action 0.503s actions 11 turns 1 status done
+calc-paren     rep 2 PASS total 0.656s first action 0.455s actions 11 turns 1 status done
+calc-decimal   rep 0 PASS total 0.714s first action 0.493s actions 12 turns 1 status done
+calc-decimal   rep 1 PASS total 0.740s first action 0.501s actions 12 turns 1 status done
+calc-decimal   rep 2 PASS total 0.875s first action 0.636s actions 12 turns 1 status done
+calc-neg       rep 0 PASS total 0.593s first action 0.4s actions 8 turns 1 status done
+calc-neg       rep 1 PASS total 0.562s first action 0.436s actions 8 turns 1 status done
+calc-neg       rep 2 PASS total 0.534s first action 0.406s actions 8 turns 1 status done
+calc-pow       rep 0 PASS total 0.852s first action 0.489s actions 20 turns 1 status done
+calc-pow       rep 1 PASS total 0.893s first action 0.485s actions 20 turns 1 status done
+calc-pow       rep 2 PASS total 0.838s first action 0.482s actions 20 turns 1 status done
+finder-open    rep 0 PASS total 0.656s first action 0.518s actions 1 turns 1 status done
+finder-open    rep 1 PASS total 1.137s first action 0.435s actions 1 turns 2 status done
+finder-open    rep 2 PASS total 0.526s first action 0.385s actions 1 turns 1 status done
+finder-sibling rep 0 FAIL total 2.626s first action Nones actions 0 turns 4 status max_turns
+finder-sibling rep 1 PASS total 1.560s first action 0.517s actions 2 turns 2 status done
+finder-sibling rep 2 PASS total 1.244s first action 0.458s actions 2 turns 2 status done
+finder-up      rep 0 PASS total 0.638s first action 0.502s actions 1 turns 1 status done
+finder-up      rep 1 FAIL total 0.492s first action Nones actions 0 turns 1 status done
+finder-up      rep 2 PASS total 0.542s first action 0.404s actions 1 turns 1 status done
+passed 25/27, total p50 0.714s max 2.626s
