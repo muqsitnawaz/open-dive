@@ -1,0 +1,284 @@
+#!/usr/bin/env python3
+"""
+odrun: open-dive task loop. Goal in, semantic AX actions out.
+
+One turn: send the pruned AX render of the app plus the goal to the model,
+stream its reply, and execute each command line through a warm `odax serve
+--act` daemon the moment the line is complete. The model ends a turn with
+`done` (finished), `check` (show me the result), or `fail REASON`.
+
+    secrets exec cerebras.ai -- python3 agent/odrun.py --app Calculator --task "What is 17 x 23?"
+    secrets exec cerebras.ai -- python3 agent/odrun.py --bench agent/testdata/tasks.json
+
+Timings per run: model time to first command, first action, and total wall
+from goal submit to `done`. `--bench` also checks each task's expected text
+in the final AX render, independently of what the model claims.
+"""
+
+import argparse
+import json
+import os
+import re
+import socket
+import subprocess
+import sys
+import time
+import http.client
+import urllib.parse
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ODAX = ROOT / "daemon/.build/release/odax"
+INVISIBLE = dict.fromkeys(map(ord, "‎‏‪‫‬⁦⁧⁨⁩"))
+
+PROMPT = """You operate the macOS app {app} through its accessibility tree.
+Each tree line is `REF ROLE "LABEL" @X,Y,W,H`.
+Reply with command lines only, one per line, no prose, no code fences:
+  press ROLE "LABEL"        press the element with that role and label, e.g. press button "7"
+  set ROLE "LABEL" "TEXT"   replace the value of a text field
+  expect "TEXT"             text that must appear in the tree once the goal is met
+  check                     stop and show me the updated tree before continuing
+  done                      the goal is complete
+  fail REASON               the goal cannot be done
+Copy ROLE without the AX prefix and LABEL exactly as the tree shows it.
+Plan every press needed for the goal in this one reply, in order. Commands run
+the instant each line arrives, and the app reacts exactly as it would to a
+person pressing the same controls. Before `done`, give one `expect` line with
+the result the tree should then show, so it can be verified. End with `done`
+when the plan finishes the goal, or `check` only if you must see a result
+before deciding the next step.
+
+Tree:
+{tree}
+
+Goal: {goal}"""
+
+
+def clean(s):
+    return s.translate(INVISIBLE)
+
+
+class Odax:
+    def __init__(self, app, sock, window=None):
+        self.sock = sock
+        scope = ["--window", window] if window else []
+        self.proc = subprocess.Popen([str(ODAX), "serve", app, "--act", "--sock", sock, *scope],
+                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        first = self.proc.stdout.readline()
+        if "serving" not in first:
+            raise SystemExit(f"odax did not start: {first.strip()}")
+
+    def q(self, cmd):
+        s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        s.connect(self.sock)
+        s.sendall((cmd + "\n").encode())
+        out = b""
+        while chunk := s.recv(65536):
+            out += chunk
+        s.close()
+        return clean(out.decode())
+
+    def render(self, budget=200):
+        return "\n".join(l for l in self.q(f"render {budget}").splitlines() if not l.startswith("ok "))
+
+    def close(self):
+        self.proc.terminate()
+        self.proc.wait()
+
+
+class Endpoint:
+    """One kept-alive HTTPS connection to the model, so a turn pays no TCP or TLS setup."""
+
+    def __init__(self):
+        url = urllib.parse.urlparse(os.environ.get("CEREBRAS_BASE_URL", "https://api.cerebras.ai/v1"))
+        self.host, self.path = url.netloc, url.path.rstrip("/") + "/chat/completions"
+        self.conn = None
+
+    def connect(self):
+        self.conn = http.client.HTTPSConnection(self.host, timeout=60)
+        self.conn.connect()
+
+    def post(self, payload):
+        headers = {"Authorization": "Bearer " + os.environ["CEREBRAS_API_KEY"], "Content-Type": "application/json"}
+        for attempt in (0, 1):
+            try:
+                if self.conn is None:
+                    self.connect()
+                self.conn.request("POST", self.path, payload, headers)
+                r = self.conn.getresponse()
+                if r.status != 200:
+                    raise SystemExit(f"model HTTP {r.status}: {r.read()[:300]!r}")
+                return r
+            except (OSError, http.client.HTTPException):
+                self.conn = None
+                if attempt:
+                    raise
+
+
+MODEL = Endpoint()
+
+
+def stream_lines(messages, model, effort, max_tokens):
+    """Yields (event, payload): ('first_token', t), ('line', text), ('usage', dict)."""
+    body = {"model": model, "messages": messages, "temperature": 0, "stream": True,
+            "max_completion_tokens": max_tokens, "stream_options": {"include_usage": True}}
+    if effort:
+        body["reasoning_effort"] = effort
+    payload = json.dumps(body).encode()
+    buf, seen_token = "", False
+    r = MODEL.post(payload)
+    try:
+        for raw in r:
+            raw = raw.decode().strip()
+            if not raw.startswith("data:"):
+                continue
+            data = raw[5:].strip()
+            if data == "[DONE]":
+                break
+            ev = json.loads(data)
+            if ev.get("usage"):
+                yield "usage", {**ev["usage"], "time_info": ev.get("time_info")}
+            for ch in ev.get("choices", []):
+                delta = ch.get("delta", {})
+                if (delta.get("content") or delta.get("reasoning")) and not seen_token:
+                    seen_token = True
+                    yield "first_token", time.perf_counter()
+                buf += delta.get("content") or ""
+                while "\n" in buf:
+                    line, buf = buf.split("\n", 1)
+                    yield "line", line
+    finally:
+        # Read to the end of the chunked body, even after an early `done`,
+        # so the kept-alive connection is clean for the next turn.
+        r.read()
+    if buf.strip():
+        yield "line", buf
+
+
+CMD = re.compile(r'^(press|set)\s+(#\d+|[A-Za-z]+\s+"[^"]*")(\s+"[^"]*")?$')
+EXPECT = re.compile(r'^expect\s+"(.*)"$')
+
+
+def norm(s):
+    """Compare displayed text loosely: no separators, one minus sign."""
+    return clean(s).replace(",", "").replace(" ", "").replace("−", "-").lower()
+
+
+def run(app, goal, model, effort, max_turns=4, max_tokens=2048, odax=None, window=None, verbose=True):
+    own = odax is None
+    odax = odax or Odax(app, f"/tmp/odrun-{os.getpid()}.sock", window)
+    t0 = time.perf_counter()
+    log, turns, status = [], [], "max_turns"
+    first_action = None
+    messages = [{"role": "user", "content": PROMPT.format(app=app, tree=odax.render(), goal=goal)}]
+    try:
+        for turn in range(max_turns):
+            ts = time.perf_counter()
+            reply, end, expect, info = [], None, None, {"turn": turn}
+            for kind, val in stream_lines(messages, model, effort, max_tokens):
+                if kind == "first_token":
+                    info["first_token_s"] = round(val - ts, 3)
+                elif kind == "usage":
+                    info["usage"] = {k: val.get(k) for k in ("prompt_tokens", "completion_tokens")}
+                    info["reasoning_tokens"] = (val.get("completion_tokens_details") or {}).get("reasoning_tokens")
+                    info["server_s"] = (val.get("time_info") or {}).get("total_time")
+                else:
+                    line = val.strip().strip("`").strip()
+                    if not line:
+                        continue
+                    reply.append(line)
+                    if m := EXPECT.match(line):
+                        expect = m[1]
+                    elif CMD.match(line):
+                        cmd = line
+                        res = odax.q(cmd).splitlines()[0]
+                        now = time.perf_counter()
+                        first_action = first_action or now
+                        log.append({"t": round(now - t0, 3), "turn": turn, "cmd": cmd, "res": res})
+                        if verbose:
+                            print(f"  {now - t0:6.3f}s {cmd} -> {res}", file=sys.stderr)
+                    elif line in ("done", "check") or line.startswith("fail"):
+                        end = line
+                        break
+                    else:
+                        log.append({"t": round(time.perf_counter() - t0, 3), "ignored": line})
+            info["turn_s"] = round(time.perf_counter() - ts, 3)
+            turns.append(info)
+            odax.q("settle 30")
+            tree = odax.render()
+            note = ""
+            if end == "done" and expect is not None and norm(expect) not in norm(tree):
+                info["expect_miss"] = expect
+                note = f'You expected "{expect}" but the tree does not show it. Fix it from the current state.\n'
+            elif end == "done" or (end or "").startswith("fail"):
+                status = end
+                break
+            results = "\n".join(f"{e['cmd']} -> {e['res']}" for e in log if e.get("turn") == turn and "cmd" in e)
+            messages += [{"role": "assistant", "content": "\n".join(reply)},
+                         {"role": "user", "content": f"{note}Results of your commands:\n{results or '(none ran)'}\n\n"
+                                                     f"Updated tree:\n{tree}\n\nGoal: {goal}\nContinue. Same command format."}]
+        final = odax.render()
+    finally:
+        if own:
+            odax.close()
+    total = time.perf_counter() - t0
+    return {"app": app, "goal": goal, "model": model, "effort": effort, "status": status,
+            "total_s": round(total, 3),
+            "first_action_s": round(first_action - t0, 3) if first_action else None,
+            "actions": sum(1 for e in log if "cmd" in e), "turns": turns, "log": log, "final_tree": final}
+
+
+def bench(path, model, effort, repeat, only=None):
+    tasks = [t for t in json.loads(Path(path).read_text()) if not only or re.search(only, t["id"])]
+    results, daemons = [], {}
+    try:
+        for task in tasks:
+            key = (task["app"], task.get("window"))
+            if key not in daemons:
+                daemons[key] = Odax(task["app"], f"/tmp/odrun-{os.getpid()}-{len(daemons)}.sock", task.get("window"))
+            odax = daemons[key]
+            for i in range(repeat):
+                odax.q("\n".join(task.get("setup", []) + ["settle 200"]))
+                r = run(task["app"], task["goal"], model, effort, odax=odax, verbose=False)
+                r["id"], r["rep"] = task["id"], i
+                r["pass"] = bool(re.search(task["expect"], r["final_tree"]))
+                print(f"{task['id']:<14} rep {i} {'PASS' if r['pass'] else 'FAIL'} total {r['total_s']:.3f}s "
+                      f"first action {r['first_action_s']}s actions {r['actions']} turns {len(r['turns'])} "
+                      f"status {r['status']}", flush=True)
+                results.append(r)
+    finally:
+        for d in daemons.values():
+            d.close()
+    return results
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--app")
+    ap.add_argument("--task")
+    ap.add_argument("--window", help="confine the agent to the window with this title")
+    ap.add_argument("--bench")
+    ap.add_argument("--repeat", type=int, default=1)
+    ap.add_argument("--only", help="regex on task ids")
+    ap.add_argument("--model", default="inkling-2-small")
+    ap.add_argument("--effort", default="low")
+    ap.add_argument("--out")
+    a = ap.parse_args()
+    if "CEREBRAS_API_KEY" not in os.environ:
+        raise SystemExit("run under: secrets exec cerebras.ai -- python3 agent/odrun.py ...")
+    MODEL.connect()
+    if a.bench:
+        out = bench(a.bench, a.model, a.effort, a.repeat, a.only)
+        n = len(out)
+        passed = [r for r in out if r["pass"]]
+        tot = sorted(r["total_s"] for r in out)
+        print(f"passed {len(passed)}/{n}, total p50 {tot[n // 2]:.3f}s max {tot[-1]:.3f}s")
+    else:
+        out = run(a.app, a.task, a.model, a.effort, window=a.window)
+        print(json.dumps({k: v for k, v in out.items() if k != "final_tree"}, indent=1))
+    if a.out:
+        Path(a.out).write_text(json.dumps(out, indent=1))
+
+
+if __name__ == "__main__":
+    main()
