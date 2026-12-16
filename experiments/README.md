@@ -347,12 +347,22 @@ results file but not in the table. Timings above come from healthy
 network periods.
 
 Skydive head to head: `agent/h2h.py` times every contestant with the same
-read-only AX watcher, from goal submit to the expected text appearing.
-The Skydive driver posts its launcher hotkey (Option+Shift+Space), types
-the goal and presses Return, and refuses to start unless the Mac has been
-idle for 60s. One attempt on `calc-mul` timed out at 120s with no change
+AX watcher (it presses only to reset a task's starting state, before the
+clock starts), from goal submit to the expected text appearing. The
+Skydive driver posts its launcher hotkey (Option+Shift+Space), checks that
+a Skydive process is frontmost, then types the goal and presses Return.
+It refuses to start unless the Mac has been idle for 60s, and has no
+mid-run abort of its own: Skydive's stop (Esc twice, or moving the mouse)
+interrupts it. One attempt on `calc-mul` timed out at 120s with no change
 in Calculator: Skydive was showing a macOS prompt, "Allow Skydive to find
 devices on local networks?", which is the owner's decision and was left
 unanswered. No Skydive number yet. `computer run` (computer-cli's own
 loop) is wired as a third contestant but Calculator and Finder are not
 on its app allowlist yet.
+
+Limits worth knowing: AXOpen can open a new window outside the `--window`
+scope (Finder opening a file), and if the scoped window disappears the
+daemon fails closed, rendering "scope window is gone" and matching
+nothing. AX labels such as file names and page text go straight into the
+prompt, so a hostile label could steer presses inside the scoped window.
+This is a research harness, not a sandbox.

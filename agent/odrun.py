@@ -155,7 +155,7 @@ def stream_lines(messages, model, effort, max_tokens):
         yield "line", buf
 
 
-CMD = re.compile(r'^(press|set)\s+(#\d+|[A-Za-z]+\s+"[^"]*")(\s+"[^"]*")?$')
+CMD = re.compile(r'^(press\s+(#\d+|[A-Za-z]+\s+"[^"]*")|set\s+(#\d+|[A-Za-z]+\s+"[^"]*")\s+"[^"]*")$')
 EXPECT = re.compile(r'^expect\s+"(.*)"$')
 
 
@@ -191,7 +191,7 @@ def run(app, goal, model, effort, max_turns=4, max_tokens=2048, odax=None, windo
                         expect = m[1]
                     elif CMD.match(line):
                         cmd = line
-                        res = odax.q(cmd).splitlines()[0]
+                        res = (odax.q(cmd).splitlines() or ["err no reply from odax"])[0]
                         now = time.perf_counter()
                         first_action = first_action or now
                         log.append({"t": round(now - t0, 3), "turn": turn, "cmd": cmd, "res": res})
@@ -199,6 +199,7 @@ def run(app, goal, model, effort, max_turns=4, max_tokens=2048, odax=None, windo
                             print(f"  {now - t0:6.3f}s {cmd} -> {res}", file=sys.stderr)
                     elif line in ("done", "check") or line.startswith("fail"):
                         end = line
+                        info["decided_s"] = round(time.perf_counter() - ts, 3)
                         break
                     else:
                         log.append({"t": round(time.perf_counter() - t0, 3), "ignored": line})
