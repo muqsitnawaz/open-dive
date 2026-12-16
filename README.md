@@ -130,9 +130,24 @@ export CEREBRAS_API_KEY=...   # your key; never commit it
 python3 experiments/grounding.py screenshot.png "the Send button"
 ```
 
+## Grounding results so far
+
+Two runs on 2026-12-15, Inkling 2 Small via OpenRouter, scored against
+Accessibility bounds from computer-cli. Full detail in
+`experiments/README.md`.
+
+- Experiment 1, File menu in the macOS menu bar: predicted 79,16 vs
+  ground truth 79,17. Error about 1 normalized unit, 5.3s.
+- Experiment 2, Star button inside the GitHub repo page in Arc:
+  predicted 858,185 vs ground truth 862,184. Error about 4 normalized
+  units, 7.4s. The Wiki link in the same page: predicted 506,134 vs
+  ground truth 500,134. Error about 6 normalized units, 3.4s.
+
+Accuracy looks usable. Latency does not, yet.
+
 ## Roadmap
 
-- [ ] Grounding experiment: Inkling 2 Small vs Mini, frame resolution / crop tradeoffs
+- [x] Grounding experiment (first runs done, see above): Inkling 2 Small vs Mini, frame resolution / crop tradeoffs
 - [ ] Frame sampler stub → real ScreenCaptureKit sampler via computer-cli
 - [ ] WebSocket action/overlay channel + transparent overlay window
 - [ ] Streaming STT voice path, mid-task steering

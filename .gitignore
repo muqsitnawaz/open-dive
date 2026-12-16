@@ -6,3 +6,5 @@ screenshots/
 *.png
 !docs/*.png
 .DS_Store
+*.jpg
+*.jpeg

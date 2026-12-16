@@ -23,3 +23,52 @@ Suggested first run:
 
 That tells us whether sampled-frame grounding is viable before building
 the streaming harness.
+
+## Results
+
+### Experiment 1: macOS menu bar (2026-12-15)
+
+- Model: Thinking Machines Lab Inkling 2 Small (`thinkingmachines/inkling-2-small`)
+- Provider: OpenRouter, using the existing key via `secrets exec openrouter.ai`
+- Screenshot: whole display on Zion, 1800x1169, frontmost app ChatGPT
+- Target: the File menu in the top menu bar
+- Predicted center: x=79, y=16 (normalized 0-1000), confidence 0.98
+- Accessibility ground truth: bounds [122, 0, 42, 39], center x=79, y=17
+- Error: about 1 normalized unit. Inside the element bounds.
+- Latency: 5.3s total, including secrets injection and the API call
+- Nothing was clicked. The screenshot was not committed.
+
+### Experiment 2: small elements inside a web page (2026-12-15)
+
+Harder test: a real web page in Arc on Zion, the public GitHub repo
+page for muqsitnawaz/open-dive. No clicks, no login, no personal info
+entered. Screenshot: whole display, 1800x1169, saved locally as
+`experiments/screenshot-exp2.jpg` and not committed. Ground truth came
+from `computer describe` Accessibility bounds for Arc. Model and
+provider were the same as experiment 1.
+
+Target A: the Star button near the top right of the GitHub repository
+page, next to Fork and Watch.
+
+- Predicted center: x=858, y=185, confidence 0.95
+- Accessibility ground truth: bounds [1508, 201, 88, 28] pixels,
+  center x=862, y=184 normalized
+- Error: dx=-4, dy=+1, about 4 normalized units. Inside the bounds.
+- Latency: 7.4s total, including secrets injection and the API call
+
+Target B: the Wiki link in the GitHub repository navigation bar,
+between Projects and Security.
+
+- Predicted center: x=506, y=134, confidence 0.97
+- Accessibility ground truth: bounds [865, 141, 70, 32] pixels,
+  center x=500, y=134 normalized
+- Error: dx=+6, dy=0, about 6 normalized units. Inside the bounds.
+- Latency: 3.4s total, including secrets injection and the API call
+
+Takeaway so far: sampled frame grounding with Inkling 2 Small is
+accurate enough to land inside small in-page elements on these tests.
+Latency is the open problem. A few seconds per frame is far from the
+sub-second see-to-click loop this project is aiming at, so the next
+work is latency: smaller crops, faster providers, and using the
+Accessibility tree to avoid asking the model at all when the element
+is already known.
