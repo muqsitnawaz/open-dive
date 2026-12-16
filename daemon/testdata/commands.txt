@@ -1,0 +1,22 @@
+# Replayed by `odstream capture --commands testdata/commands.txt`. Dry run only.
+# @LATEST is the newest frame generation, @LATEST-N is N frames older.
+@LATEST click 400,120
+@LATEST move +12,-4
+@LATEST circle 400,120,24 red
+@LATEST label 420,100 : Star this repo
+press button "Star"
+press #120
+@LATEST drag 100,100 300,100 120
+@LATEST scroll 700,400 0,-240
+type "hello"
+key cmd+shift+t
+@LATEST confirm 1500 400,120
+confirm.cancel
+click 400,120
+@LATEST-30 click 400,120
+@LATEST click 99999,10
+@LATEST+5 click 10,10
+@LATEST teleport 1,2
+wait 50
+clear
+stop

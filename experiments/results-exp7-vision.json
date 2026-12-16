@@ -1,0 +1,59 @@
+{
+ "ax": {
+  "skipped": "--vision-only",
+  "valid": "",
+  "correct": false,
+  "gmail_refs": [
+   120
+  ]
+ },
+ "vision": {
+  "text": "@50 click 22,45",
+  "seconds": 1.135,
+  "finish_reason": "stop",
+  "message_keys": [
+   "content",
+   "reasoning",
+   "role"
+  ],
+  "reasoning_chars": 1645,
+  "usage": {
+   "total_tokens": 1214,
+   "completion_tokens": 529,
+   "completion_tokens_details": {
+    "reasoning_tokens": 517
+   },
+   "prompt_tokens": 685,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "image_tokens": 540
+   }
+  },
+  "time_info": {
+   "created": 1797398248.061278,
+   "queue_time": 0.125307787,
+   "prompt_time": 0.01781356,
+   "completion_time": 0.634514643,
+   "total_time": 0.7799885272979736
+  },
+  "prep_seconds": 0.286,
+  "picture_bytes": 129630,
+  "valid": "ok     @50 click 22,45  ->  click(odstream.Point(x: 22.0, y: 45.0, relative: false), right: false, count: 1)",
+  "truth_picture": [
+   22.0,
+   45.0
+  ],
+  "truth_box_picture": [
+   5.3,
+   29.3,
+   33.3,
+   31.3
+  ],
+  "error_px": [
+   0.0,
+   0.0
+  ],
+  "inside": true
+ },
+ "calls": 1
+}

@@ -1,13 +1,13 @@
 # open-dive
 
-An open-source experiment in real-time Mac computer-use — a Skydive-like system you can run, read, and fork.
+An open-source experiment in real-time Mac computer use: a Skydive-like system you can run, read, and fork.
 
 > Status: experimental scaffold. Not published yet. Nothing here controls your Mac until you wire it up and grant permissions yourself.
 
 ## Goal
 
 OpenAI's Skydive (launched 2026-12-14, in the ChatGPT Mac app) replaced the
-screenshot turn loop — screenshot → think → click → new screenshot — with a
+screenshot turn loop (screenshot → think → click → new screenshot) with a
 persistent, full-duplex session: live desktop video + raw voice audio tokens
 stream up to GPT-6.1 Terra, and actions / overlay drawings / speech stream
 back down, at a claimed 17x (Default) to 26x (Fastest) lower see-to-click
@@ -15,8 +15,8 @@ latency than legacy computer use.
 
 open-dive asks: how close can we get with open components?
 
-- **Mac client:** [phnx-labs computer-cli](https://www.npmjs.com/package/@phnx-labs/computer-cli)
-  — Accessibility + ScreenCaptureKit + HID-tap event synthesis, observe → act → verify,
+- **Mac client:** [phnx-labs computer-cli](https://www.npmjs.com/package/@phnx-labs/computer-cli),
+  Accessibility + ScreenCaptureKit + HID-tap event synthesis, observe → act → verify,
   Mac apps by element, Windows over SSH, any desktop over VNC.
 - **Streaming harness (to build):** WebRTC up for desktop video + mic audio,
   WebSocket down for actions / overlay / speech. One persistent session,
@@ -83,8 +83,8 @@ open stack. If it doesn't, we will have measured why.
                                               │                              │
                                               │ in:  frames + AX elements    │
                                               │      + transcript + goal     │
-                                              │ out: next action (JSON),     │
-                                              │      overlay, or "ask human" │
+                                              │ out: command lines, e.g.     │
+                                              │ press #REF, @FENCE click X,Y │
                                               └──────────────────────────────┘
                                                                │
                                               safety gate ─────┘
@@ -95,7 +95,7 @@ open stack. If it doesn't, we will have measured why.
 Mac client foundation is computer-cli: it already owns ScreenCaptureKit
 frames, Accessibility element access, HID input synthesis, and an app
 allowlist. open-dive adds the streaming session, the overlay window, and the
-model loop on top — it does not replace computer-cli.
+model loop on top. It does not replace computer-cli.
 
 ## Safety gates (non-negotiable)
 
@@ -150,13 +150,72 @@ two API calls. Full detail in `experiments/README.md`.
   3.4x and 2.4x faster end to end than experiment 2. Token counts were
   not returned, so cost per call was not recorded.
 
-Accuracy looks usable. Cerebras latency is much better and still not
-sub-second end to end, yet.
+- Experiment 4, AX-first and cropped grounding, four Cerebras calls
+  total: one Accessibility tree lookup took about 0.44s with no model
+  call, but Star and Wiki were not in the tree on that run because
+  the front Arc tab was not the repo page. A 400x200 crop around the
+  known bounds took 1.412s total for Star and 1.873s for Wiki, both
+  still inside the element bounds with larger error than full frame.
+  Downscaling the crop to 200x100 missed both elements, at 5.972s
+  and 0.990s total. Cropping alone did not reliably get under 1s.
+
+Accuracy looks usable on full frame. The only sub-second path
+measured so far is AX-first at about 0.44s, and only when the
+element is in the Accessibility tree. That is about 136 actions per
+minute before clicking and verifying, still far from 300 per
+minute, which needs 200ms per action end to end. Closing that gap
+looks like a persistent local session with a warm Accessibility
+tree, semantic press by element reference, a local model fallback,
+and pipelined verification, not a faster cloud crop.
+
+## Warm AX daemon and streaming shell
+
+Target: 200 to 250 clicks per minute on apps with an Accessibility
+tree, and 30 to 60 per minute with vision on canvas apps. The plan
+comes from `docs/REVERSE-SKYDIVE.md` and
+`docs/REVERSE-SKYDIVE-BINARY.md`. The first two pieces are in
+`daemon/`, a Swift package. Details are in `daemon/README.md` and
+experiments 5 to 7 in `experiments/README.md`. Nothing in it clicks
+or types yet.
+
+- `odax`, the warm AX daemon: one persistent process per app keeps
+  the tree in memory, applies incremental diffs from AX notifications,
+  and answers targeted queries. Measured on Zion over 1800 queries in
+  six apps, `find` with a live verify of the hit was p95 0.071ms to
+  0.56ms and at most 4.5ms. Over the daemon socket on Arc's 3022 node
+  tree it was p50 0.093ms, where `computer describe` took 0.39s to
+  0.59s. Notification to diff was p50 10.2ms, including an 8ms
+  coalescing window.
+- `odstream`, the streaming shell sketch: ScreenCaptureKit into
+  hardware H.264 with no B frames, a frame fence, model cadence
+  sampling, and a text command syntax (`@FENCE click X,Y`,
+  `press #REF`, `type "TEXT"` and others) that is parsed line by line
+  and fence checked. Encode was p50 6.5ms on a synthetic source, and
+  ffprobe showed 0 B frames. Live capture on Zion is blocked until
+  Screen Recording is granted.
+- Inkling 2 Small via Cerebras answered `press #120`, the correct
+  ref, from the pruned AX render in 0.295s server time, 212 of its 220
+  tokens hidden reasoning. On a screenshot at default reasoning it
+  missed by 154 pixels and took 4.4s. With `reasoning_effort` low and
+  a fixed prompt it answered `@50 click 22,45`, exactly on the element
+  center, in 1.135s wall, about 53 per minute, inside the 30 to 60 per
+  minute vision fallback target. That is one call on one target.
+
+Where that leaves the rate: finding is about 0.1ms, so the per action
+budget goes to deciding and acting. A model call per click (0.3s plus
+network) caps out near 150 per minute even on the AX path. Reaching
+200 to 250 needs the model to plan several commands per call and
+stream them line by line while the daemon presses and verifies
+locally.
 
 ## Roadmap
 
 - [x] Grounding experiment (first runs done, see above): Inkling 2 Small vs Mini, frame resolution / crop tradeoffs
-- [ ] Frame sampler stub → real ScreenCaptureKit sampler via computer-cli
+- [x] Warm AX daemon: cached tree, targeted query under 1ms, incremental diffs with a line budget (`daemon/`, `odax`)
+- [x] Streaming shell sketch: ScreenCaptureKit, zero B frame H.264, frame fence, text command syntax, dry run (`odstream`)
+- [ ] Semantic press by AX ref, timed from command to AX change, then clicks per minute on real apps
+- [ ] Multi-command plans per model call, streamed and executed line by line
+- [ ] Live capture on Zion (Screen Recording grant), then WebRTC or WebSocket transport
 - [ ] WebSocket action/overlay channel + transparent overlay window
 - [ ] Streaming STT voice path, mid-task steering
 - [ ] Safety gate + action log
@@ -170,7 +229,7 @@ confirmed when the public repo is created.
 
 ## Related
 
-- computer-cli: `@phnx-labs/computer-cli` — Mac client foundation
-- browser-cli: https://github.com/phnx-labs/browser-cli — signed-in browser control
-- agi-cli / agents-cli: https://github.com/phnx-labs/agi-cli — agent fleet
+- computer-cli: `@phnx-labs/computer-cli`, Mac client foundation
+- browser-cli: https://github.com/phnx-labs/browser-cli, signed-in browser control
+- agi-cli / agents-cli: https://github.com/phnx-labs/agi-cli, agent fleet
 - Inkling: Thinking Machines Lab, Apache 2.0 weights; Cerebras preview model `inkling-2-small`

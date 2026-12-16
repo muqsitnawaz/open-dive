@@ -12,7 +12,7 @@ python3 experiments/grounding.py screenshot.png "the Send button"
 
 Output is JSON: `{"found": true, "x": 0-1000, "y": 0-1000, "confidence": ..., "label": ...}`
 with x/y normalized to the image. Score hit/miss by checking whether
-(x, y) lands inside the element's real bounds — ideally from the
+(x, y) lands inside the element's real bounds, ideally from the
 Accessibility tree via computer-cli, not by eyeballing alone.
 
 Suggested first run:
@@ -111,3 +111,182 @@ Takeaway: Cerebras cut total latency from 3.4 to 7.4s down to 1.4 to
 improvement and still far from a sub-second see-to-click loop. Next
 latency work is smaller crops, downscaled frames, and using the
 Accessibility tree to skip the model call when the element is known.
+
+### Experiment 4: AX-first and cropped grounding (2026-12-15)
+
+Goal: get under 1s per grounding. The longer goal is 300 clicks per
+minute, which is 200ms per action end to end. Code:
+`experiments/fast_grounding.py`. Exactly four Cerebras API calls were
+made in total, with no retries. Nothing was clicked.
+
+Path 1, AX-first, no model call:
+
+- One `computer describe --bundle company.thebrowser.Browser --json`
+  call took 0.411s, 0.440s, and 0.472s across runs, with repeat
+  timings of 0.40s, 0.44s, and 0.60s. It returned 513 elements,
+  truncated, about 411KB of JSON. Parsing that JSON took about 1ms,
+  so the cost is the CLI and daemon round trip and the full tree
+  dump, not the search.
+- Star and Wiki were not found in that tree on this run, because the
+  front Arc tab was not the repo page at that moment. So AX-first
+  would have missed and fallen back to the model here. When the
+  element is in the tree, AX lookup alone is about 0.44s, an upper
+  bound of about 136 actions per minute before click execution and
+  verification. That is under 1s and still not 300 per minute.
+
+Path 2, 400x200 crop around the known Accessibility bounds, sent to
+Cerebras `inkling-2-small`, mapped back to full-screen coordinates.
+Crop files were about 7.4KB and 7.8KB, versus 423KB for the full
+screenshot. Screenshot: `experiments/screenshot-exp3.jpg`, not
+committed.
+
+Target A: the Star button in the repo header.
+
+- Mapped predicted center: x=846.7, y=184.3, confidence 0.90
+- Ground truth: x=862.2, y=183.9 normalized
+- Error: dx=-15.5, dy=+0.4 normalized units. Still inside the
+  element bounds in pixels.
+- Latency: 0.034s crop prep, 1.378s API, 1.412s crop total,
+  1.852s including the AX lookup. Full frame in experiment 3 was
+  1.722s API and 2.150s total.
+- Actions per minute upper bound: about 44 by API time, about 43 by
+  crop total time.
+
+Target B: the Wiki link in the repo navigation bar.
+
+- Mapped predicted center: x=488.9, y=122.7, confidence 0.88
+- Ground truth: x=500.0, y=134.3 normalized
+- Error: dx=-11.1, dy=-11.6 normalized units. Still inside the
+  element bounds in pixels, near the top edge.
+- Latency: 0.012s crop prep, 1.861s API, 1.873s crop total,
+  2.313s including the AX lookup. Full frame in experiment 3 was
+  0.940s API and 1.390s total, so the crop was slower here.
+- Actions per minute upper bound: about 32 by API time and by crop
+  total time.
+
+Path 3, same crop region downscaled to 200x100, about 3.1KB per
+crop, two more API calls:
+
+- Star: mapped x=805.8, y=168.0, error dx=-56.4, dy=-15.9. Outside
+  the element bounds, a miss. Latency 5.952s API, 5.972s crop total,
+  an outlier. About 10 actions per minute upper bound.
+- Wiki: mapped x=473.3, y=143.2, error dx=-26.7, dy=+8.9. Outside
+  the element bounds in x, a miss. Latency 0.979s API, 0.990s crop
+  total, 1.462s including the AX lookup. About 61 actions per
+  minute by API time, and it missed, so that speed does not count.
+
+Takeaway: cropping did not reliably get under 1s. Native crop was
+1.41s and 1.87s total with larger error than full frame, and
+downscaling hurt accuracy and still produced a 6s outlier. Image
+bytes dropped from 423KB to about 7.5KB without a matching latency
+drop, so per-call model and network variance dominates at this size.
+The only sub-second path measured here is AX-first at about 0.44s,
+and only when the element is actually in the Accessibility tree.
+
+On 300 clicks per minute: that needs 200ms per action including
+seeing, deciding, clicking, and verifying. No path measured here is
+close. AX describe alone is about 440ms. A cloud model call per step
+is about 1 to 2s with large variance. Reaching 200ms would likely
+need a persistent local session instead of per-step CLI and API
+calls: a daemon that keeps the Accessibility tree warm and answers
+targeted element queries in milliseconds, semantic press by element
+reference instead of coordinate grounding, a local model for the
+cases AX cannot resolve, pipelining so the next step is planned
+while the current click executes, and verification from AX change
+events instead of a fresh screenshot and model call. That is an
+architecture change, not a faster crop.
+
+### Experiment 5: warm AX daemon, targeted query (2026-12-15)
+
+Goal: replace the 0.44s `computer describe` dump from experiment 4
+with a persistent daemon that answers a targeted query in under 50ms.
+Code: `daemon/Sources/odax`, details and the full table in
+`daemon/README.md`. No model calls, nothing pressed or clicked.
+
+- Targeted `find` (cached lookup plus one live AX verify of the hit),
+  300 queries per app: p95 0.56ms Finder, 0.13ms Activity Monitor,
+  0.071ms Calendar, 0.16ms Messages, 0.077ms Slack, 0.087ms Arc. Worst
+  single query 4.5ms. 1800 of 1800 queries hit.
+- Over the daemon's Unix socket from another process, Arc with 3022
+  nodes: p50 0.093ms, p95 0.135ms. `computer describe` on the same app
+  took 0.39s to 0.59s, so this is more than 4000x faster at p50.
+- Cold full walk, paid once per attach: 5ms to 430ms depending on the
+  app, 180ms to 260ms for Arc.
+- Incremental diffs from AX notifications, Activity Monitor watched
+  for 8s with no input: notification to diff p50 10.2ms including an
+  8ms coalescing window, flush work p50 0.95ms. Diff lines look like
+  `~ 155 AXStaticText "72.80 GB" value: "73.74 GB" -> "72.80 GB"`.
+
+Takeaway: AX lookup is solved for structured apps. The 300ms per
+action budget at 200 clicks per minute is now spent on deciding and
+acting, not finding.
+
+### Experiment 6: streaming shell, zero B frame H.264 (2026-12-15)
+
+Code: `daemon/Sources/odstream`. ScreenCaptureKit capture into
+VideoToolbox hardware H.264 with frame reordering off, a frame fence,
+model cadence sampling, and the text command syntax parser.
+
+- Live capture is blocked on Zion over SSH: ScreenCaptureKit returned
+  `-3801 The user declined TCCs`. A Screen Recording grant is needed.
+- With the synthetic 1512x982 source at 30 fps: encode p50 6.49ms,
+  p95 9.34ms. ffprobe: 2 I, 238 P, 0 B frames, `has_b_frames=0`.
+- Command replay: 15 of 20 lines accepted, stale, future, off picture,
+  and unfenced coordinate commands rejected, 6 to 113 microseconds
+  per line, nothing injected.
+
+### Experiment 7: does Inkling speak the command syntax? (2026-12-15)
+
+Code: `experiments/command_syntax.py`. Question: can Inkling 2 Small
+answer with one line of the odstream command syntax instead of JSON,
+on the AX path and on the vision path? Three Cerebras calls were made
+in the first run, no retries, plus one vision call in a second run,
+four in total. The first call used a 24 token cap that hidden
+reasoning consumed, so it returned no content and is not scored. The
+script then made one call per path. Target: the Gmail button in Arc's
+sidebar, AX ref 120, bounds 5,83,50,47.
+
+AX path: the pruned `render 120` from odax (120 lines, 2677 prompt
+tokens) plus the goal "Open Gmail."
+
+- Reply: `press #120`. Correct element, valid syntax per
+  `odstream parse`.
+- Cerebras server time 0.295s: 0.066s prompt, 0.220s completion.
+  Wall clock time was not captured because the log was truncated, and
+  it was not re-run to save calls.
+- 220 completion tokens, 212 of them reasoning, for a 4 token answer.
+
+Vision path: Arc window screenshot downscaled to a 1200x710 picture,
+130KB JPEG, 540 image tokens.
+
+- Reply: `@FENCE click 60,199`. The model copied the placeholder
+  instead of the frame number, so `odstream parse` rejected it.
+- Truth center in picture pixels: 22,45. Error 38,154. Outside the
+  element, a miss.
+- 4.354s wall, 4.017s server, 4106 completion tokens, 4093 of them
+  reasoning.
+
+Vision path again, fourth and last call, `--vision-only
+--reasoning-effort low`, same picture size and target, with the
+prompt fixed to say FENCE must be replaced by the frame number given.
+Results in `experiments/results-exp7-vision.json`.
+
+- Reply: `@50 click 22,45`. Valid syntax, fence accepted.
+- Truth center in picture pixels: 22,45. Error 0,0. Inside the
+  element, a hit.
+- 1.135s wall, 0.780s server (0.125s queue, 0.018s prompt, 0.635s
+  completion). 529 completion tokens, 517 of them reasoning, down from
+  4093 at default effort.
+- About 53 actions per minute by wall time, inside the 30 to 60 per
+  minute vision fallback target. This is one call on one target, so
+  it shows the target is reachable, not that it holds across apps.
+
+Takeaway: the AX path is the fast and correct one. One model call
+that picks an AX ref is about 0.3s server time, and almost all of
+that is hidden reasoning, not the answer. At 200 to 250 clicks per
+minute the model cannot be called once per click. It has to plan
+several commands per call, streamed line by line, while the daemon
+executes and verifies locally. At default reasoning the vision path missed and
+took 4.4s. With low reasoning effort and the fence instruction fixed,
+it hit exactly in 1.1s, about 53 per minute. Results from a re-run are
+written to `experiments/results-exp7.json`.
