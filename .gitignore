@@ -1,0 +1,8 @@
+.env
+*.key
+__pycache__/
+*.pyc
+screenshots/
+*.png
+!docs/*.png
+.DS_Store

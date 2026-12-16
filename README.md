@@ -1,0 +1,153 @@
+# open-dive
+
+An open-source experiment in real-time Mac computer-use — a Skydive-like system you can run, read, and fork.
+
+> Status: experimental scaffold. Not published yet. Nothing here controls your Mac until you wire it up and grant permissions yourself.
+
+## Goal
+
+OpenAI's Skydive (launched 2026-12-14, in the ChatGPT Mac app) replaced the
+screenshot turn loop — screenshot → think → click → new screenshot — with a
+persistent, full-duplex session: live desktop video + raw voice audio tokens
+stream up to GPT-6.1 Terra, and actions / overlay drawings / speech stream
+back down, at a claimed 17x (Default) to 26x (Fastest) lower see-to-click
+latency than legacy computer use.
+
+open-dive asks: how close can we get with open components?
+
+- **Mac client:** [phnx-labs computer-cli](https://www.npmjs.com/package/@phnx-labs/computer-cli)
+  — Accessibility + ScreenCaptureKit + HID-tap event synthesis, observe → act → verify,
+  Mac apps by element, Windows over SSH, any desktop over VNC.
+- **Streaming harness (to build):** WebRTC up for desktop video + mic audio,
+  WebSocket down for actions / overlay / speech. One persistent session,
+  mid-task steering and interruption, instead of per-step API calls.
+- **Brain:** Thinking Machines Lab **Inkling 2 Small / Mini** via Cerebras
+  (OpenAI-compatible API, model `inkling-2-small`, vendor-reported up to
+  2,000 output tokens/sec), fed sampled desktop frames at 2–5 fps plus
+  Accessibility element data for precise grounding.
+- **Voice:** a separate fast speech-to-text path in parallel (see honesty note).
+
+## Honesty note: this is an approximation, not a clone
+
+Inkling 2 Small is **text + image input, text output, no audio input**, and
+no native continuous-video interface was disclosed at launch. Full Inkling
+(975B total / 41B active) was pretrained on text, images, audio, and video,
+but no live video inference interface is public, and it is a multi-node
+deployment, not a laptop model.
+
+Skydive's Terra, by contrast, natively consumes a live video feed and raw
+audio tokens in one continuous session, with internal-activation safety
+probes OpenAI built for real-time operation. OpenAI has not released that
+model, harness, or code.
+
+So open-dive approximates the feel:
+
+| Piece | Skydive | open-dive (v0 experiment) |
+|---|---|---|
+| Seeing | Continuous live desktop video | Sampled frames, 2–5 fps, + Accessibility tree |
+| Hearing | Raw audio tokens, no STT step | Separate fast STT, streamed in parallel |
+| Acting | Continuous action + overlay stream | WebSocket action/overlay events |
+| Model | GPT-6.1 Terra (closed) | Inkling 2 Small/Mini (Apache 2.0 weights) via Cerebras or self-hosted |
+| Safety | Two-stage internal-activation probes + reasoning monitor | Action classifier + human confirmation gates + action log (see below) |
+| Latency target | ~276 ms Default / ~178 ms Fastest see-to-click (vendor) | Measure it; expect higher, aim to close the gap |
+
+That gap is the experiment. If frame sampling + a very fast vision model +
+Accessibility grounding gets close enough to feel live, that's a win for an
+open stack. If it doesn't, we will have measured why.
+
+## Architecture
+
+```
+┌──────────────────────────── Mac (Zion / your Mac) ────────────────────────────┐
+│                                                                              │
+│  ScreenCaptureKit ──► frame sampler (2–5 fps, diff-aware) ──┐                │
+│  Accessibility tree ──► element list (role, label, bounds) ─┤                │
+│  Microphone ──► fast STT (streaming) ───────────────────────┤                │
+│                                                             ▼                │
+│                                                    ┌─────────────────┐       │
+│                                                    │ streaming       │       │
+│                                                    │ harness         │       │
+│  HID / Accessibility actions ◄── action events ────│ WebRTC up:      │       │
+│  Transparent overlay window  ◄── overlay events ───│  video + mic    │       │
+│  (circles, arrows, notes)                          │ WebSocket down: │       │
+│                                                    │  actions/overlay│       │
+│  Stop: Esc x2 / Stop button / user mouse override   └────────┬────────┘       │
+└──────────────────────────────────────────────────────────────┼───────────────┘
+                                                               │
+                                                               ▼
+                                              ┌──────────────────────────────┐
+                                              │ Brain                        │
+                                              │ Inkling 2 Small / Mini       │
+                                              │ via Cerebras (OpenAI-compat) │
+                                              │ or self-hosted weights       │
+                                              │                              │
+                                              │ in:  frames + AX elements    │
+                                              │      + transcript + goal     │
+                                              │ out: next action (JSON),     │
+                                              │      overlay, or "ask human" │
+                                              └──────────────────────────────┘
+                                                               │
+                                              safety gate ─────┘
+                                              (confirm send / delete / spend,
+                                               action log, allowlist)
+```
+
+Mac client foundation is computer-cli: it already owns ScreenCaptureKit
+frames, Accessibility element access, HID input synthesis, and an app
+allowlist. open-dive adds the streaming session, the overlay window, and the
+model loop on top — it does not replace computer-cli.
+
+## Safety gates (non-negotiable)
+
+Real-time control without turn breaks needs explicit gates:
+
+1. **Human confirmation** before: sending a message/email, permanently
+   deleting files, spending money, granting permissions, signing in, or
+   exposing secrets. The agent pauses and asks; it does not proceed on a timeout.
+2. **Allowlist:** only apps the user explicitly allows (computer-cli's
+   existing model). Everything else is invisible / un-actionable.
+3. **Instant stop:** on-screen Stop, Esc twice within 1 second, and physical
+   mouse/keyboard input overrides the agent immediately.
+4. **Action log:** every proposed and executed action, with frame reference,
+   timestamp, and confirmation state. Screen video/audio are not stored by
+   default; transcripts and action logs are local unless the user opts in.
+5. **No silent exfiltration:** frames go only to the model endpoint the user
+   configured (Cerebras, self-hosted, or other), named in config, never hardcoded.
+
+## First experiment: click grounding
+
+Before building the full harness, answer the smallest question:
+**can Inkling 2 Small locate a named UI element in a desktop screenshot,
+accurately enough to click it?**
+
+`experiments/grounding.py` takes a screenshot file and an element name,
+sends the image to Cerebras `inkling-2-small`, and asks for coordinates as
+JSON. Run it against a handful of real screenshots and element names, and
+score hit/miss by hand. See `experiments/README.md`.
+
+```bash
+export CEREBRAS_API_KEY=...   # your key; never commit it
+python3 experiments/grounding.py screenshot.png "the Send button"
+```
+
+## Roadmap
+
+- [ ] Grounding experiment: Inkling 2 Small vs Mini, frame resolution / crop tradeoffs
+- [ ] Frame sampler stub → real ScreenCaptureKit sampler via computer-cli
+- [ ] WebSocket action/overlay channel + transparent overlay window
+- [ ] Streaming STT voice path, mid-task steering
+- [ ] Safety gate + action log
+- [ ] Latency measurement: see-to-click, end-to-end task time, cost per hour
+- [ ] Compare: sampled frames + AX grounding vs screenshot turn loop (computer-cli today)
+
+## License
+
+Apache-2.0 (proposed, matching browser-cli / Inkling weights). To be
+confirmed when the public repo is created.
+
+## Related
+
+- computer-cli: `@phnx-labs/computer-cli` — Mac client foundation
+- browser-cli: https://github.com/phnx-labs/browser-cli — signed-in browser control
+- agi-cli / agents-cli: https://github.com/phnx-labs/agi-cli — agent fleet
+- Inkling: Thinking Machines Lab, Apache 2.0 weights; Cerebras preview model `inkling-2-small`
