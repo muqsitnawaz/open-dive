@@ -208,13 +208,39 @@ network) caps out near 150 per minute even on the AX path. Reaching
 stream them line by line while the daemon presses and verifies
 locally.
 
+## First acting loop
+
+`agent/odrun.py` turns a goal into semantic AX actions: Inkling 2 Small
+on Cerebras streams command lines and the warm daemon presses each one
+the moment it arrives, with no pointer movement and no focus change.
+Experiment 8 has the details.
+
+- Calculator, six tasks, three reps: 18/18, total p50 0.71s, p90 0.98s,
+  first press p50 0.48s, one model call per task in all but one run.
+  12345 × 6789 is 11 presses and finishes in about 0.6s.
+- Finder navigation in a scratch window, three tasks, three reps: 8/9,
+  total p50 0.93s. The miss is the two step sibling task.
+- Skydive claims about 276ms see-to-click on Default. Per press, odrun is
+  far under that once the plan streams (about 10ms per press after the
+  first). Per task, the first press waits for the model, 0.4s to 0.6s.
+- `agent/h2h.py` runs the same tasks against Skydive and `computer run`
+  with one shared AX stopwatch. No Skydive number yet, see experiment 8.
+
+```bash
+swift build -c release --package-path daemon
+secrets exec cerebras.ai -- python3 agent/odrun.py --app Calculator --task "What is 17 x 23?"
+secrets exec cerebras.ai -- python3 agent/odrun.py --bench agent/testdata/tasks.json --repeat 3
+python3 agent/h2h.py --contestant skydive --only calc   # needs the Mac idle for 60s
+```
+
 ## Roadmap
 
 - [x] Grounding experiment (first runs done, see above): Inkling 2 Small vs Mini, frame resolution / crop tradeoffs
 - [x] Warm AX daemon: cached tree, targeted query under 1ms, incremental diffs with a line budget (`daemon/`, `odax`)
 - [x] Streaming shell sketch: ScreenCaptureKit, zero B frame H.264, frame fence, text command syntax, dry run (`odstream`)
-- [ ] Semantic press by AX ref, timed from command to AX change, then clicks per minute on real apps
-- [ ] Multi-command plans per model call, streamed and executed line by line
+- [x] Semantic press by AX ref or label, scoped to one window (`odax serve --act --window`)
+- [x] Multi-command plans per model call, streamed and executed line by line (`agent/odrun.py`)
+- [ ] Skydive and computer-cli head to head on the same tasks (`agent/h2h.py`, harness ready)
 - [ ] Live capture on Zion (Screen Recording grant), then WebRTC or WebSocket transport
 - [ ] WebSocket action/overlay channel + transparent overlay window
 - [ ] Streaming STT voice path, mid-task steering

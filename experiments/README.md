@@ -290,3 +290,69 @@ executes and verifies locally. At default reasoning the vision path missed and
 took 4.4s. With low reasoning effort and the fence instruction fixed,
 it hit exactly in 1.1s, about 53 per minute. Results from a re-run are
 written to `experiments/results-exp7.json`.
+
+### Experiment 8: first acting loop, Calculator and Finder (2026-12-16)
+
+Code: `agent/odrun.py`, `odax serve --act`. Question: can open-dive finish
+real tasks end to end, goal in, verified result out, at Skydive-like speed?
+Results in `experiments/results-exp8.json`.
+
+One model call per turn. Inkling 2 Small on Cerebras, `reasoning_effort`
+low, gets the pruned AX render and the goal, and streams command lines.
+Each line runs through the warm daemon the moment it arrives, so the
+first press lands while the model is still writing the rest of the plan.
+Presses are semantic (AXPress, else AXOpen, else select), so the pointer
+never moves and the app is never brought to the front. Every task is
+scored by a regex on the final AX tree, not by the model's own `done`.
+
+Tasks: `agent/testdata/tasks.json`, six Calculator tasks and three Finder
+navigation tasks in a scratch folder, three reps each.
+
+| Run | Pass | Total p50 | Total p90 | First action p50 |
+|---|---|---|---|---|
+| Calculator, baseline (`press #REF`) | 12/18 | 0.82s | 1.99s | 0.57s |
+| Calculator, labels plus `expect` | 18/18 | 0.71s | 0.98s | 0.48s |
+| Finder, baseline | 5/9 | 5.18s | 23.0s | 1.65s |
+| Finder, final | 8/9 | 0.93s | 5.80s | 0.59s |
+
+What moved the numbers:
+
+- Ref arithmetic was the Calculator failure. The model mixed up ref
+  numbers and digit labels (`#21` for the button labeled 2). Targeting
+  `press button "7"` through odax `find` fixed every case.
+- The model never checked itself: it typed 3.75+4.5×2 and Calculator's
+  precedence gave 12.75. The model now ends with `expect "TEXT"`, the
+  harness checks the tree locally after settle, and only a mismatch costs
+  a second call.
+- In Finder the action is rarely on the labeled element: a folder icon
+  is an `AXGroup` with no actions whose `AXImage` child opens, and a
+  sidebar label is a static text inside an `AXCell` that opens. Activate
+  now tries the element, its children, then three ancestors.
+- Errors were invisible to the model, so it repeated a failing press
+  three times. Command results now go back on every follow-up turn.
+- Finder answers AXOpen with `cannotComplete` (-25205) and then opens.
+  That result now reads as sent.
+- Scope: Finder has the user's windows too, and an unscoped `find` once
+  matched a path bar item in the user's own Downloads window (it re-opened
+  the same folder, no visible change). `odax serve --window TITLE` now
+  confines render, find and actions to one window.
+- One kept-alive HTTPS connection to Cerebras, drained after an early
+  `done` so it stays reusable.
+
+Network caveat: during part of the session Zion's network was degraded
+(TLS to api.cerebras.ai took 10.4s, google.com connect 1.3s), while
+Cerebras reported 0.04s to 0.4s server time per call. The Finder run with
+the children fix (9/9, p50 3.23s) was taken then and is kept in the
+results file but not in the table. Timings above come from healthy
+network periods.
+
+Skydive head to head: `agent/h2h.py` times every contestant with the same
+read-only AX watcher, from goal submit to the expected text appearing.
+The Skydive driver posts its launcher hotkey (Option+Shift+Space), types
+the goal and presses Return, and refuses to start unless the Mac has been
+idle for 60s. One attempt on `calc-mul` timed out at 120s with no change
+in Calculator: Skydive was showing a macOS prompt, "Allow Skydive to find
+devices on local networks?", which is the owner's decision and was left
+unanswered. No Skydive number yet. `computer run` (computer-cli's own
+loop) is wired as a third contestant but Calculator and Finder are not
+on its app allowlist yet.

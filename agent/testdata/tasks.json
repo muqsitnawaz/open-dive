@@ -6,6 +6,6 @@
  {"id": "calc-neg", "app": "Calculator", "setup": ["press button \"All Clear\""], "goal": "Subtract 250 from 100.", "expect": "AXStaticText \"-150\" @"},
  {"id": "calc-pow", "app": "Calculator", "setup": ["press button \"All Clear\""], "goal": "What is 2 to the power of 10? Use only the basic keypad.", "expect": "AXStaticText \"1,024\" @"},
  {"id": "finder-open", "app": "Finder", "window": "odbench", "setup": ["press statictext \"odbench\""], "goal": "Open the Reports folder.", "expect": "AXWindow \"Reports\" @"},
- {"id": "finder-up", "app": "Finder", "window": "odbench", "setup": ["press statictext \"odbench\"", "settle 150", "press image \"Archive\""], "goal": "Go back up to the folder that contains this one.", "expect": "AXWindow \"odbench\" @"},
- {"id": "finder-sibling", "app": "Finder", "window": "odbench", "setup": ["press statictext \"odbench\"", "settle 150", "press image \"Photos\""], "goal": "Switch to the Reports folder, which sits next to this one.", "expect": "AXWindow \"Reports\" @"}
+ {"id": "finder-sibling", "app": "Finder", "window": "odbench", "setup": ["press statictext \"odbench\"", "settle 150", "press image \"Photos\""], "goal": "Switch to the Reports folder, which sits next to this one.", "expect": "AXWindow \"Reports\" @"},
+ {"id": "finder-up", "app": "Finder", "window": "odbench", "setup": ["press statictext \"odbench\"", "settle 150", "press image \"Archive\""], "goal": "Go back up to the folder that contains this one.", "expect": "AXWindow \"odbench\" @"}
 ]

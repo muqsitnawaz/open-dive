@@ -1,7 +1,7 @@
 # daemon: warm AX daemon and streaming shell
 
-Two Swift executables for the local side of open-dive. Both measure and
-parse only. Neither one clicks, types, or presses anything yet.
+Two Swift executables for the local side of open-dive. `odax` acts only
+when served with `--act`; `odstream` parses and measures only.
 
 ```bash
 cd daemon
@@ -41,8 +41,17 @@ so a targeted query never pays for a full tree dump.
   (Arc, Slack, VSCodium) expose their web content. This changes no
   visible state.
 
+With `--act`, the daemon also takes `press TARGET`, `set TARGET "text"`
+and `settle MS`. TARGET is `#REF` or `ROLE "LABEL"`. `press` does what a
+click would without a pointer: AXPress, else AXOpen, else select, on the
+element, its children, then up to three ancestors. `--window TITLE`
+confines render, find and actions to one window. `agent/odrun.py` is the
+model loop on top.
+
 ```bash
 .build/release/odax bench Finder --n 300            # in-process timing report
+.build/release/odax serve Calculator --act          # acting daemon
+.build/release/odax q 'press button "7"'
 .build/release/odax bench "Activity Monitor" --watch 8
 .build/release/odax serve Arc --web                 # daemon on /tmp/odax.sock
 .build/release/odax q 'find button "Gmail"'

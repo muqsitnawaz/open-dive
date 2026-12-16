@@ -1,0 +1,4555 @@
+{
+ "calc_baseline_ref_ids": [
+  {
+   "id": "calc-mul",
+   "rep": 0,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.526,
+   "first_action_s": 0.396,
+   "actions": 6,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.233,
+     "usage": {
+      "prompt_tokens": 873,
+      "completion_tokens": 202
+     },
+     "reasoning_tokens": 172,
+     "server_s": 0.19501495361328125,
+     "turn_s": 0.474
+    }
+   ],
+   "log": [
+    {
+     "t": 0.396,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.401,
+     "cmd": "press #15",
+     "res": "press ok 15 AXButton \"7\" @1536,539,48,48"
+    },
+    {
+     "t": 0.405,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.41,
+     "cmd": "press #24",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.424,
+     "cmd": "press #25",
+     "res": "press ok 25 AXButton \"3\" @1644,647,48,48"
+    },
+    {
+     "t": 0.474,
+     "cmd": "press #30",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-mul",
+   "rep": 1,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.509,
+   "first_action_s": 0.388,
+   "actions": 6,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.225,
+     "usage": {
+      "prompt_tokens": 873,
+      "completion_tokens": 202
+     },
+     "reasoning_tokens": 172,
+     "server_s": 0.19492602348327637,
+     "turn_s": 0.454
+    }
+   ],
+   "log": [
+    {
+     "t": 0.388,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.394,
+     "cmd": "press #15",
+     "res": "press ok 15 AXButton \"7\" @1536,539,48,48"
+    },
+    {
+     "t": 0.4,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.409,
+     "cmd": "press #24",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.419,
+     "cmd": "press #25",
+     "res": "press ok 25 AXButton \"3\" @1644,647,48,48"
+    },
+    {
+     "t": 0.454,
+     "cmd": "press #30",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-mul",
+   "rep": 2,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.496,
+   "first_action_s": 0.411,
+   "actions": 6,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.223,
+     "usage": {
+      "prompt_tokens": 873,
+      "completion_tokens": 202
+     },
+     "reasoning_tokens": 172,
+     "server_s": 0.19498538970947266,
+     "turn_s": 0.446
+    }
+   ],
+   "log": [
+    {
+     "t": 0.411,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.416,
+     "cmd": "press #15",
+     "res": "press ok 15 AXButton \"7\" @1536,539,48,48"
+    },
+    {
+     "t": 0.42,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.424,
+     "cmd": "press #24",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.427,
+     "cmd": "press #25",
+     "res": "press ok 25 AXButton \"3\" @1644,647,48,48"
+    },
+    {
+     "t": 0.446,
+     "cmd": "press #30",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-big",
+   "rep": 0,
+   "pass": true,
+   "status": "done",
+   "total_s": 1.051,
+   "first_action_s": 0.58,
+   "actions": 11,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.206,
+     "usage": {
+      "prompt_tokens": 872,
+      "completion_tokens": 486
+     },
+     "reasoning_tokens": 436,
+     "server_s": 0.41056227684020996,
+     "turn_s": 0.688
+    },
+    {
+     "turn": 1,
+     "first_token_s": 0.234,
+     "usage": {
+      "prompt_tokens": 1670,
+      "completion_tokens": 54
+     },
+     "reasoning_tokens": 48,
+     "server_s": 0.10864782333374023,
+     "turn_s": 0.281
+    }
+   ],
+   "log": [
+    {
+     "t": 0.58,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.585,
+     "cmd": "press #24",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.588,
+     "cmd": "press #25",
+     "res": "press ok 25 AXButton \"3\" @1644,647,48,48"
+    },
+    {
+     "t": 0.594,
+     "cmd": "press #19",
+     "res": "press ok 19 AXButton \"4\" @1536,593,48,48"
+    },
+    {
+     "t": 0.601,
+     "cmd": "press #20",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.611,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.618,
+     "cmd": "press #21",
+     "res": "press ok 21 AXButton \"6\" @1644,593,48,48"
+    },
+    {
+     "t": 0.628,
+     "cmd": "press #15",
+     "res": "press ok 15 AXButton \"7\" @1536,539,48,48"
+    },
+    {
+     "t": 0.64,
+     "cmd": "press #16",
+     "res": "press ok 16 AXButton \"8\" @1590,539,48,48"
+    },
+    {
+     "t": 0.651,
+     "cmd": "press #17",
+     "res": "press ok 17 AXButton \"9\" @1644,539,48,48"
+    },
+    {
+     "t": 0.687,
+     "cmd": "press #30",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-big",
+   "rep": 1,
+   "pass": true,
+   "status": "done",
+   "total_s": 1.99,
+   "first_action_s": 0.485,
+   "actions": 34,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.222,
+     "usage": {
+      "prompt_tokens": 872,
+      "completion_tokens": 326
+     },
+     "reasoning_tokens": 280,
+     "server_s": 0.30570387840270996,
+     "turn_s": 0.575
+    },
+    {
+     "turn": 1,
+     "first_token_s": 0.239,
+     "usage": {
+      "prompt_tokens": 1664,
+      "completion_tokens": 145
+     },
+     "reasoning_tokens": 91,
+     "server_s": 0.19220471382141113,
+     "turn_s": 0.452
+    },
+    {
+     "turn": 2,
+     "first_token_s": 0.223,
+     "usage": {
+      "prompt_tokens": 2466,
+      "completion_tokens": 128
+     },
+     "reasoning_tokens": 74,
+     "server_s": 0.15757179260253906,
+     "turn_s": 0.44
+    },
+    {
+     "turn": 3,
+     "first_token_s": 0.248,
+     "usage": {
+      "prompt_tokens": 3268,
+      "completion_tokens": 126
+     },
+     "reasoning_tokens": 120,
+     "server_s": 0.11743927001953125,
+     "turn_s": 0.307
+    }
+   ],
+   "log": [
+    {
+     "t": 0.485,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.49,
+     "cmd": "press #24",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.493,
+     "cmd": "press #25",
+     "res": "press ok 25 AXButton \"3\" @1644,647,48,48"
+    },
+    {
+     "t": 0.496,
+     "cmd": "press #19",
+     "res": "press ok 19 AXButton \"4\" @1536,593,48,48"
+    },
+    {
+     "t": 0.5,
+     "cmd": "press #20",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.505,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.509,
+     "cmd": "press #15",
+     "res": "press ok 15 AXButton \"7\" @1536,539,48,48"
+    },
+    {
+     "t": 0.513,
+     "cmd": "press #16",
+     "res": "press ok 16 AXButton \"8\" @1590,539,48,48"
+    },
+    {
+     "t": 0.52,
+     "cmd": "press #17",
+     "res": "press ok 17 AXButton \"9\" @1644,539,48,48"
+    },
+    {
+     "t": 0.575,
+     "cmd": "press #30",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    },
+    {
+     "t": 1.029,
+     "cmd": "press #12",
+     "res": "press ok 12 AXButton \"All Clear\" @1590,485,48,48"
+    },
+    {
+     "t": 1.042,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 1.056,
+     "cmd": "press #24",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 1.059,
+     "cmd": "press #25",
+     "res": "press ok 25 AXButton \"3\" @1644,647,48,48"
+    },
+    {
+     "t": 1.063,
+     "cmd": "press #19",
+     "res": "press ok 19 AXButton \"4\" @1536,593,48,48"
+    },
+    {
+     "t": 1.066,
+     "cmd": "press #20",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 1.071,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 1.075,
+     "cmd": "press #15",
+     "res": "press ok 15 AXButton \"7\" @1536,539,48,48"
+    },
+    {
+     "t": 1.079,
+     "cmd": "press #16",
+     "res": "press ok 16 AXButton \"8\" @1590,539,48,48"
+    },
+    {
+     "t": 1.083,
+     "cmd": "press #17",
+     "res": "press ok 17 AXButton \"9\" @1644,539,48,48"
+    },
+    {
+     "t": 1.087,
+     "cmd": "press #21",
+     "res": "press ok 21 AXButton \"6\" @1644,593,48,48"
+    },
+    {
+     "t": 1.108,
+     "cmd": "press #30",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    },
+    {
+     "t": 1.476,
+     "cmd": "press #12",
+     "res": "press ok 12 AXButton \"All Clear\" @1590,485,48,48"
+    },
+    {
+     "t": 1.494,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 1.513,
+     "cmd": "press #24",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 1.519,
+     "cmd": "press #25",
+     "res": "press ok 25 AXButton \"3\" @1644,647,48,48"
+    },
+    {
+     "t": 1.523,
+     "cmd": "press #19",
+     "res": "press ok 19 AXButton \"4\" @1536,593,48,48"
+    },
+    {
+     "t": 1.531,
+     "cmd": "press #20",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 1.534,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 1.542,
+     "cmd": "press #21",
+     "res": "press ok 21 AXButton \"6\" @1644,593,48,48"
+    },
+    {
+     "t": 1.551,
+     "cmd": "press #15",
+     "res": "press ok 15 AXButton \"7\" @1536,539,48,48"
+    },
+    {
+     "t": 1.557,
+     "cmd": "press #16",
+     "res": "press ok 16 AXButton \"8\" @1590,539,48,48"
+    },
+    {
+     "t": 1.564,
+     "cmd": "press #17",
+     "res": "press ok 17 AXButton \"9\" @1644,539,48,48"
+    },
+    {
+     "t": 1.596,
+     "cmd": "press #30",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-big",
+   "rep": 2,
+   "pass": true,
+   "status": "done",
+   "total_s": 1.986,
+   "first_action_s": 0.513,
+   "actions": 34,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.226,
+     "usage": {
+      "prompt_tokens": 872,
+      "completion_tokens": 326
+     },
+     "reasoning_tokens": 280,
+     "server_s": 0.306227445602417,
+     "turn_s": 0.596
+    },
+    {
+     "turn": 1,
+     "first_token_s": 0.257,
+     "usage": {
+      "prompt_tokens": 1664,
+      "completion_tokens": 130
+     },
+     "reasoning_tokens": 76,
+     "server_s": 0.1726222038269043,
+     "turn_s": 0.497
+    },
+    {
+     "turn": 2,
+     "first_token_s": 0.242,
+     "usage": {
+      "prompt_tokens": 2466,
+      "completion_tokens": 130
+     },
+     "reasoning_tokens": 76,
+     "server_s": 0.15637922286987305,
+     "turn_s": 0.442
+    },
+    {
+     "turn": 3,
+     "first_token_s": 0.232,
+     "usage": {
+      "prompt_tokens": 3268,
+      "completion_tokens": 35
+     },
+     "reasoning_tokens": 29,
+     "server_s": 0.07097768783569336,
+     "turn_s": 0.243
+    }
+   ],
+   "log": [
+    {
+     "t": 0.513,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.519,
+     "cmd": "press #24",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.543,
+     "cmd": "press #25",
+     "res": "press ok 25 AXButton \"3\" @1644,647,48,48"
+    },
+    {
+     "t": 0.547,
+     "cmd": "press #19",
+     "res": "press ok 19 AXButton \"4\" @1536,593,48,48"
+    },
+    {
+     "t": 0.55,
+     "cmd": "press #20",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.553,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.556,
+     "cmd": "press #15",
+     "res": "press ok 15 AXButton \"7\" @1536,539,48,48"
+    },
+    {
+     "t": 0.562,
+     "cmd": "press #16",
+     "res": "press ok 16 AXButton \"8\" @1590,539,48,48"
+    },
+    {
+     "t": 0.566,
+     "cmd": "press #17",
+     "res": "press ok 17 AXButton \"9\" @1644,539,48,48"
+    },
+    {
+     "t": 0.596,
+     "cmd": "press #30",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    },
+    {
+     "t": 1.015,
+     "cmd": "press #12",
+     "res": "press ok 12 AXButton \"All Clear\" @1590,485,48,48"
+    },
+    {
+     "t": 1.033,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 1.053,
+     "cmd": "press #24",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 1.059,
+     "cmd": "press #25",
+     "res": "press ok 25 AXButton \"3\" @1644,647,48,48"
+    },
+    {
+     "t": 1.063,
+     "cmd": "press #19",
+     "res": "press ok 19 AXButton \"4\" @1536,593,48,48"
+    },
+    {
+     "t": 1.072,
+     "cmd": "press #20",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 1.078,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 1.087,
+     "cmd": "press #15",
+     "res": "press ok 15 AXButton \"7\" @1536,539,48,48"
+    },
+    {
+     "t": 1.098,
+     "cmd": "press #16",
+     "res": "press ok 16 AXButton \"8\" @1590,539,48,48"
+    },
+    {
+     "t": 1.104,
+     "cmd": "press #17",
+     "res": "press ok 17 AXButton \"9\" @1644,539,48,48"
+    },
+    {
+     "t": 1.11,
+     "cmd": "press #21",
+     "res": "press ok 21 AXButton \"6\" @1644,593,48,48"
+    },
+    {
+     "t": 1.154,
+     "cmd": "press #30",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    },
+    {
+     "t": 1.539,
+     "cmd": "press #12",
+     "res": "press ok 12 AXButton \"All Clear\" @1590,485,48,48"
+    },
+    {
+     "t": 1.561,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 1.579,
+     "cmd": "press #24",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 1.582,
+     "cmd": "press #25",
+     "res": "press ok 25 AXButton \"3\" @1644,647,48,48"
+    },
+    {
+     "t": 1.586,
+     "cmd": "press #19",
+     "res": "press ok 19 AXButton \"4\" @1536,593,48,48"
+    },
+    {
+     "t": 1.59,
+     "cmd": "press #20",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 1.594,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 1.602,
+     "cmd": "press #21",
+     "res": "press ok 21 AXButton \"6\" @1644,593,48,48"
+    },
+    {
+     "t": 1.609,
+     "cmd": "press #15",
+     "res": "press ok 15 AXButton \"7\" @1536,539,48,48"
+    },
+    {
+     "t": 1.618,
+     "cmd": "press #16",
+     "res": "press ok 16 AXButton \"8\" @1590,539,48,48"
+    },
+    {
+     "t": 1.625,
+     "cmd": "press #17",
+     "res": "press ok 17 AXButton \"9\" @1644,539,48,48"
+    },
+    {
+     "t": 1.653,
+     "cmd": "press #30",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-paren",
+   "rep": 0,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.788,
+   "first_action_s": 0.568,
+   "actions": 12,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.209,
+     "usage": {
+      "prompt_tokens": 873,
+      "completion_tokens": 425
+     },
+     "reasoning_tokens": 371,
+     "server_s": 0.40376782417297363,
+     "turn_s": 0.741
+    }
+   ],
+   "log": [
+    {
+     "t": 0.568,
+     "cmd": "press #12",
+     "res": "press ok 12 AXButton \"All Clear\" @1590,485,48,48"
+    },
+    {
+     "t": 0.585,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.591,
+     "cmd": "press #24",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.597,
+     "cmd": "press #20",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.603,
+     "cmd": "press #26",
+     "res": "press ok 26 AXButton \"Add\" @1698,647,48,48"
+    },
+    {
+     "t": 0.609,
+     "cmd": "press #25",
+     "res": "press ok 25 AXButton \"3\" @1644,647,48,48"
+    },
+    {
+     "t": 0.616,
+     "cmd": "press #15",
+     "res": "press ok 15 AXButton \"7\" @1536,539,48,48"
+    },
+    {
+     "t": 0.621,
+     "cmd": "press #20",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.655,
+     "cmd": "press #30",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    },
+    {
+     "t": 0.667,
+     "cmd": "press #14",
+     "res": "press ok 14 AXButton \"Divide\" @1698,485,48,48"
+    },
+    {
+     "t": 0.688,
+     "cmd": "press #19",
+     "res": "press ok 19 AXButton \"4\" @1536,593,48,48"
+    },
+    {
+     "t": 0.741,
+     "cmd": "press #30",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-paren",
+   "rep": 1,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.75,
+   "first_action_s": 0.574,
+   "actions": 12,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.217,
+     "usage": {
+      "prompt_tokens": 873,
+      "completion_tokens": 425
+     },
+     "reasoning_tokens": 371,
+     "server_s": 0.4171895980834961,
+     "turn_s": 0.704
+    }
+   ],
+   "log": [
+    {
+     "t": 0.574,
+     "cmd": "press #12",
+     "res": "press ok 12 AXButton \"All Clear\" @1590,485,48,48"
+    },
+    {
+     "t": 0.584,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.587,
+     "cmd": "press #24",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.593,
+     "cmd": "press #20",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.6,
+     "cmd": "press #26",
+     "res": "press ok 26 AXButton \"Add\" @1698,647,48,48"
+    },
+    {
+     "t": 0.604,
+     "cmd": "press #25",
+     "res": "press ok 25 AXButton \"3\" @1644,647,48,48"
+    },
+    {
+     "t": 0.608,
+     "cmd": "press #15",
+     "res": "press ok 15 AXButton \"7\" @1536,539,48,48"
+    },
+    {
+     "t": 0.613,
+     "cmd": "press #20",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.634,
+     "cmd": "press #30",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    },
+    {
+     "t": 0.64,
+     "cmd": "press #14",
+     "res": "press ok 14 AXButton \"Divide\" @1698,485,48,48"
+    },
+    {
+     "t": 0.66,
+     "cmd": "press #19",
+     "res": "press ok 19 AXButton \"4\" @1536,593,48,48"
+    },
+    {
+     "t": 0.703,
+     "cmd": "press #30",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-paren",
+   "rep": 2,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.842,
+   "first_action_s": 0.599,
+   "actions": 11,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.214,
+     "usage": {
+      "prompt_tokens": 873,
+      "completion_tokens": 464
+     },
+     "reasoning_tokens": 414,
+     "server_s": 0.415280818939209,
+     "turn_s": 0.774
+    }
+   ],
+   "log": [
+    {
+     "t": 0.599,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.609,
+     "cmd": "press #24",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.616,
+     "cmd": "press #20",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.625,
+     "cmd": "press #26",
+     "res": "press ok 26 AXButton \"Add\" @1698,647,48,48"
+    },
+    {
+     "t": 0.635,
+     "cmd": "press #25",
+     "res": "press ok 25 AXButton \"3\" @1644,647,48,48"
+    },
+    {
+     "t": 0.642,
+     "cmd": "press #15",
+     "res": "press ok 15 AXButton \"7\" @1536,539,48,48"
+    },
+    {
+     "t": 0.648,
+     "cmd": "press #20",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.692,
+     "cmd": "press #30",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    },
+    {
+     "t": 0.708,
+     "cmd": "press #14",
+     "res": "press ok 14 AXButton \"Divide\" @1698,485,48,48"
+    },
+    {
+     "t": 0.737,
+     "cmd": "press #19",
+     "res": "press ok 19 AXButton \"4\" @1536,593,48,48"
+    },
+    {
+     "t": 0.774,
+     "cmd": "press #30",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-decimal",
+   "rep": 0,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.82,
+   "first_action_s": 0.589,
+   "actions": 13,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.245,
+     "usage": {
+      "prompt_tokens": 881,
+      "completion_tokens": 435
+     },
+     "reasoning_tokens": 377,
+     "server_s": 0.4159255027770996,
+     "turn_s": 0.768
+    }
+   ],
+   "log": [
+    {
+     "t": 0.589,
+     "cmd": "press #12",
+     "res": "press ok 12 AXButton \"All Clear\" @1590,485,48,48"
+    },
+    {
+     "t": 0.604,
+     "cmd": "press #25",
+     "res": "press ok 25 AXButton \"3\" @1644,647,48,48"
+    },
+    {
+     "t": 0.611,
+     "cmd": "press #29",
+     "res": "press ok 29 AXButton \"Point\" @1644,701,48,48"
+    },
+    {
+     "t": 0.615,
+     "cmd": "press #15",
+     "res": "press ok 15 AXButton \"7\" @1536,539,48,48"
+    },
+    {
+     "t": 0.621,
+     "cmd": "press #20",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.627,
+     "cmd": "press #26",
+     "res": "press ok 26 AXButton \"Add\" @1698,647,48,48"
+    },
+    {
+     "t": 0.633,
+     "cmd": "press #19",
+     "res": "press ok 19 AXButton \"4\" @1536,593,48,48"
+    },
+    {
+     "t": 0.64,
+     "cmd": "press #29",
+     "res": "press ok 29 AXButton \"Point\" @1644,701,48,48"
+    },
+    {
+     "t": 0.648,
+     "cmd": "press #20",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.69,
+     "cmd": "press #30",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    },
+    {
+     "t": 0.702,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.728,
+     "cmd": "press #24",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.768,
+     "cmd": "press #30",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-decimal",
+   "rep": 1,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.858,
+   "first_action_s": 0.596,
+   "actions": 13,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.231,
+     "usage": {
+      "prompt_tokens": 881,
+      "completion_tokens": 435
+     },
+     "reasoning_tokens": 377,
+     "server_s": 0.4157555103302002,
+     "turn_s": 0.807
+    }
+   ],
+   "log": [
+    {
+     "t": 0.596,
+     "cmd": "press #12",
+     "res": "press ok 12 AXButton \"All Clear\" @1590,485,48,48"
+    },
+    {
+     "t": 0.61,
+     "cmd": "press #25",
+     "res": "press ok 25 AXButton \"3\" @1644,647,48,48"
+    },
+    {
+     "t": 0.615,
+     "cmd": "press #29",
+     "res": "press ok 29 AXButton \"Point\" @1644,701,48,48"
+    },
+    {
+     "t": 0.622,
+     "cmd": "press #15",
+     "res": "press ok 15 AXButton \"7\" @1536,539,48,48"
+    },
+    {
+     "t": 0.629,
+     "cmd": "press #20",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.638,
+     "cmd": "press #26",
+     "res": "press ok 26 AXButton \"Add\" @1698,647,48,48"
+    },
+    {
+     "t": 0.646,
+     "cmd": "press #19",
+     "res": "press ok 19 AXButton \"4\" @1536,593,48,48"
+    },
+    {
+     "t": 0.655,
+     "cmd": "press #29",
+     "res": "press ok 29 AXButton \"Point\" @1644,701,48,48"
+    },
+    {
+     "t": 0.663,
+     "cmd": "press #20",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.708,
+     "cmd": "press #30",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    },
+    {
+     "t": 0.72,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.738,
+     "cmd": "press #24",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.807,
+     "cmd": "press #30",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-decimal",
+   "rep": 2,
+   "pass": false,
+   "status": "done",
+   "total_s": 0.785,
+   "first_action_s": 0.642,
+   "actions": 11,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.263,
+     "usage": {
+      "prompt_tokens": 881,
+      "completion_tokens": 459
+     },
+     "reasoning_tokens": 409,
+     "server_s": 0.46294522285461426,
+     "turn_s": 0.729
+    }
+   ],
+   "log": [
+    {
+     "t": 0.642,
+     "cmd": "press #25",
+     "res": "press ok 25 AXButton \"3\" @1644,647,48,48"
+    },
+    {
+     "t": 0.648,
+     "cmd": "press #29",
+     "res": "press ok 29 AXButton \"Point\" @1644,701,48,48"
+    },
+    {
+     "t": 0.651,
+     "cmd": "press #15",
+     "res": "press ok 15 AXButton \"7\" @1536,539,48,48"
+    },
+    {
+     "t": 0.655,
+     "cmd": "press #20",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.659,
+     "cmd": "press #26",
+     "res": "press ok 26 AXButton \"Add\" @1698,647,48,48"
+    },
+    {
+     "t": 0.666,
+     "cmd": "press #19",
+     "res": "press ok 19 AXButton \"4\" @1536,593,48,48"
+    },
+    {
+     "t": 0.677,
+     "cmd": "press #29",
+     "res": "press ok 29 AXButton \"Point\" @1644,701,48,48"
+    },
+    {
+     "t": 0.693,
+     "cmd": "press #20",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.7,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.704,
+     "cmd": "press #24",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.729,
+     "cmd": "press #30",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-neg",
+   "rep": 0,
+   "pass": false,
+   "status": "done",
+   "total_s": 0.438,
+   "first_action_s": 0.329,
+   "actions": 8,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.201,
+     "usage": {
+      "prompt_tokens": 870,
+      "completion_tokens": 167
+     },
+     "reasoning_tokens": 129,
+     "server_s": 0.1636812686920166,
+     "turn_s": 0.391
+    }
+   ],
+   "log": [
+    {
+     "t": 0.329,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.333,
+     "cmd": "press #28",
+     "res": "press ok 28 AXButton \"0\" @1590,701,48,48"
+    },
+    {
+     "t": 0.338,
+     "cmd": "press #28",
+     "res": "press ok 28 AXButton \"0\" @1590,701,48,48"
+    },
+    {
+     "t": 0.343,
+     "cmd": "press #22",
+     "res": "press ok 22 AXButton \"Subtract\" @1698,593,48,48"
+    },
+    {
+     "t": 0.349,
+     "cmd": "press #15",
+     "res": "press ok 15 AXButton \"7\" @1536,539,48,48"
+    },
+    {
+     "t": 0.354,
+     "cmd": "press #16",
+     "res": "press ok 16 AXButton \"8\" @1590,539,48,48"
+    },
+    {
+     "t": 0.358,
+     "cmd": "press #28",
+     "res": "press ok 28 AXButton \"0\" @1590,701,48,48"
+    },
+    {
+     "t": 0.391,
+     "cmd": "press #30",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-neg",
+   "rep": 1,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.474,
+   "first_action_s": 0.349,
+   "actions": 8,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.209,
+     "usage": {
+      "prompt_tokens": 870,
+      "completion_tokens": 180
+     },
+     "reasoning_tokens": 142,
+     "server_s": 0.17635822296142578,
+     "turn_s": 0.415
+    }
+   ],
+   "log": [
+    {
+     "t": 0.349,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.354,
+     "cmd": "press #28",
+     "res": "press ok 28 AXButton \"0\" @1590,701,48,48"
+    },
+    {
+     "t": 0.359,
+     "cmd": "press #28",
+     "res": "press ok 28 AXButton \"0\" @1590,701,48,48"
+    },
+    {
+     "t": 0.364,
+     "cmd": "press #22",
+     "res": "press ok 22 AXButton \"Subtract\" @1698,593,48,48"
+    },
+    {
+     "t": 0.375,
+     "cmd": "press #24",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.38,
+     "cmd": "press #20",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.385,
+     "cmd": "press #28",
+     "res": "press ok 28 AXButton \"0\" @1590,701,48,48"
+    },
+    {
+     "t": 0.415,
+     "cmd": "press #30",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-neg",
+   "rep": 2,
+   "pass": false,
+   "status": "done",
+   "total_s": 0.441,
+   "first_action_s": 0.339,
+   "actions": 8,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.205,
+     "usage": {
+      "prompt_tokens": 870,
+      "completion_tokens": 167
+     },
+     "reasoning_tokens": 129,
+     "server_s": 0.16424226760864258,
+     "turn_s": 0.393
+    }
+   ],
+   "log": [
+    {
+     "t": 0.339,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.347,
+     "cmd": "press #28",
+     "res": "press ok 28 AXButton \"0\" @1590,701,48,48"
+    },
+    {
+     "t": 0.351,
+     "cmd": "press #28",
+     "res": "press ok 28 AXButton \"0\" @1590,701,48,48"
+    },
+    {
+     "t": 0.356,
+     "cmd": "press #22",
+     "res": "press ok 22 AXButton \"Subtract\" @1698,593,48,48"
+    },
+    {
+     "t": 0.36,
+     "cmd": "press #15",
+     "res": "press ok 15 AXButton \"7\" @1536,539,48,48"
+    },
+    {
+     "t": 0.367,
+     "cmd": "press #16",
+     "res": "press ok 16 AXButton \"8\" @1590,539,48,48"
+    },
+    {
+     "t": 0.371,
+     "cmd": "press #28",
+     "res": "press ok 28 AXButton \"0\" @1590,701,48,48"
+    },
+    {
+     "t": 0.393,
+     "cmd": "press #30",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-pow",
+   "rep": 0,
+   "pass": false,
+   "status": "done",
+   "total_s": 0.994,
+   "first_action_s": 0.602,
+   "actions": 20,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.22,
+     "usage": {
+      "prompt_tokens": 880,
+      "completion_tokens": 581
+     },
+     "reasoning_tokens": 495,
+     "server_s": 0.4301331043243408,
+     "turn_s": 0.915
+    }
+   ],
+   "log": [
+    {
+     "t": 0.602,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.608,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.613,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.62,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.628,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.635,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.641,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.652,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.671,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.685,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.692,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.699,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.72,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.733,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.769,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.784,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.817,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.839,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.864,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.915,
+     "cmd": "press #30",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-pow",
+   "rep": 1,
+   "pass": false,
+   "status": "done",
+   "total_s": 1.029,
+   "first_action_s": 0.655,
+   "actions": 20,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.259,
+     "usage": {
+      "prompt_tokens": 880,
+      "completion_tokens": 581
+     },
+     "reasoning_tokens": 495,
+     "server_s": 0.4301455020904541,
+     "turn_s": 0.966
+    }
+   ],
+   "log": [
+    {
+     "t": 0.655,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.663,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.67,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.677,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.69,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.697,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.706,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.719,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.727,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.736,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.759,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.768,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.793,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.805,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.827,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.84,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.865,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.879,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.914,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.966,
+     "cmd": "press #30",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-pow",
+   "rep": 2,
+   "pass": false,
+   "status": "done",
+   "total_s": 0.888,
+   "first_action_s": 0.595,
+   "actions": 20,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.211,
+     "usage": {
+      "prompt_tokens": 880,
+      "completion_tokens": 581
+     },
+     "reasoning_tokens": 495,
+     "server_s": 0.43739938735961914,
+     "turn_s": 0.828
+    }
+   ],
+   "log": [
+    {
+     "t": 0.595,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.601,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.606,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.61,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.615,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.624,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.63,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.638,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.649,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.657,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.67,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.675,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.687,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.707,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.724,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.747,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.763,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.784,
+     "cmd": "press #18",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.793,
+     "cmd": "press #23",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.828,
+     "cmd": "press #30",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  }
+ ],
+ "calc_label_expect": [
+  {
+   "id": "calc-mul",
+   "rep": 0,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.499,
+   "first_action_s": 0.384,
+   "actions": 6,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.223,
+     "usage": {
+      "prompt_tokens": 978,
+      "completion_tokens": 167
+     },
+     "reasoning_tokens": 119,
+     "server_s": 0.1926736831665039,
+     "turn_s": 0.449
+    }
+   ],
+   "log": [
+    {
+     "t": 0.384,
+     "cmd": "press button \"1\"",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.393,
+     "cmd": "press button \"7\"",
+     "res": "press ok 15 AXButton \"7\" @1536,539,48,48"
+    },
+    {
+     "t": 0.4,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.412,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.42,
+     "cmd": "press button \"3\"",
+     "res": "press ok 25 AXButton \"3\" @1644,647,48,48"
+    },
+    {
+     "t": 0.448,
+     "cmd": "press button \"Equals\"",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-mul",
+   "rep": 1,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.473,
+   "first_action_s": 0.351,
+   "actions": 6,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.217,
+     "usage": {
+      "prompt_tokens": 978,
+      "completion_tokens": 177
+     },
+     "reasoning_tokens": 129,
+     "server_s": 0.16828060150146484,
+     "turn_s": 0.412
+    }
+   ],
+   "log": [
+    {
+     "t": 0.351,
+     "cmd": "press button \"1\"",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.36,
+     "cmd": "press button \"7\"",
+     "res": "press ok 15 AXButton \"7\" @1536,539,48,48"
+    },
+    {
+     "t": 0.368,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.376,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.387,
+     "cmd": "press button \"3\"",
+     "res": "press ok 25 AXButton \"3\" @1644,647,48,48"
+    },
+    {
+     "t": 0.412,
+     "cmd": "press button \"Equals\"",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-mul",
+   "rep": 2,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.528,
+   "first_action_s": 0.41,
+   "actions": 6,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.209,
+     "usage": {
+      "prompt_tokens": 978,
+      "completion_tokens": 167
+     },
+     "reasoning_tokens": 119,
+     "server_s": 0.22986960411071777,
+     "turn_s": 0.472
+    }
+   ],
+   "log": [
+    {
+     "t": 0.41,
+     "cmd": "press button \"1\"",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.42,
+     "cmd": "press button \"7\"",
+     "res": "press ok 15 AXButton \"7\" @1536,539,48,48"
+    },
+    {
+     "t": 0.428,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.435,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.443,
+     "cmd": "press button \"3\"",
+     "res": "press ok 25 AXButton \"3\" @1644,647,48,48"
+    },
+    {
+     "t": 0.472,
+     "cmd": "press button \"Equals\"",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-big",
+   "rep": 0,
+   "pass": true,
+   "status": "done",
+   "total_s": 1.256,
+   "first_action_s": 0.766,
+   "actions": 11,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.219,
+     "usage": {
+      "prompt_tokens": 977,
+      "completion_tokens": 577
+     },
+     "reasoning_tokens": 504,
+     "server_s": 0.5837290287017822,
+     "turn_s": 0.854
+    },
+    {
+     "turn": 1,
+     "first_token_s": 0.242,
+     "usage": {
+      "prompt_tokens": 1798,
+      "completion_tokens": 62
+     },
+     "reasoning_tokens": 47,
+     "server_s": 0.11910867691040039,
+     "turn_s": 0.3
+    }
+   ],
+   "log": [
+    {
+     "t": 0.766,
+     "cmd": "press button \"1\"",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.773,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.776,
+     "cmd": "press button \"3\"",
+     "res": "press ok 25 AXButton \"3\" @1644,647,48,48"
+    },
+    {
+     "t": 0.78,
+     "cmd": "press button \"4\"",
+     "res": "press ok 19 AXButton \"4\" @1536,593,48,48"
+    },
+    {
+     "t": 0.786,
+     "cmd": "press button \"5\"",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.795,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.801,
+     "cmd": "press button \"6\"",
+     "res": "press ok 21 AXButton \"6\" @1644,593,48,48"
+    },
+    {
+     "t": 0.807,
+     "cmd": "press button \"7\"",
+     "res": "press ok 15 AXButton \"7\" @1536,539,48,48"
+    },
+    {
+     "t": 0.815,
+     "cmd": "press button \"8\"",
+     "res": "press ok 16 AXButton \"8\" @1590,539,48,48"
+    },
+    {
+     "t": 0.821,
+     "cmd": "press button \"9\"",
+     "res": "press ok 17 AXButton \"9\" @1644,539,48,48"
+    },
+    {
+     "t": 0.854,
+     "cmd": "press button \"Equals\"",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-big",
+   "rep": 1,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.582,
+   "first_action_s": 0.465,
+   "actions": 11,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.218,
+     "usage": {
+      "prompt_tokens": 977,
+      "completion_tokens": 372
+     },
+     "reasoning_tokens": 290,
+     "server_s": 0.28756165504455566,
+     "turn_s": 0.541
+    }
+   ],
+   "log": [
+    {
+     "t": 0.465,
+     "cmd": "press button \"1\"",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.472,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.494,
+     "cmd": "press button \"3\"",
+     "res": "press ok 25 AXButton \"3\" @1644,647,48,48"
+    },
+    {
+     "t": 0.499,
+     "cmd": "press button \"4\"",
+     "res": "press ok 19 AXButton \"4\" @1536,593,48,48"
+    },
+    {
+     "t": 0.505,
+     "cmd": "press button \"5\"",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.512,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.517,
+     "cmd": "press button \"6\"",
+     "res": "press ok 21 AXButton \"6\" @1644,593,48,48"
+    },
+    {
+     "t": 0.522,
+     "cmd": "press button \"7\"",
+     "res": "press ok 15 AXButton \"7\" @1536,539,48,48"
+    },
+    {
+     "t": 0.525,
+     "cmd": "press button \"8\"",
+     "res": "press ok 16 AXButton \"8\" @1590,539,48,48"
+    },
+    {
+     "t": 0.528,
+     "cmd": "press button \"9\"",
+     "res": "press ok 17 AXButton \"9\" @1644,539,48,48"
+    },
+    {
+     "t": 0.541,
+     "cmd": "press button \"Equals\"",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-big",
+   "rep": 2,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.542,
+   "first_action_s": 0.459,
+   "actions": 11,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.204,
+     "usage": {
+      "prompt_tokens": 977,
+      "completion_tokens": 372
+     },
+     "reasoning_tokens": 290,
+     "server_s": 0.2878592014312744,
+     "turn_s": 0.502
+    }
+   ],
+   "log": [
+    {
+     "t": 0.459,
+     "cmd": "press button \"1\"",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.465,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.471,
+     "cmd": "press button \"3\"",
+     "res": "press ok 25 AXButton \"3\" @1644,647,48,48"
+    },
+    {
+     "t": 0.475,
+     "cmd": "press button \"4\"",
+     "res": "press ok 19 AXButton \"4\" @1536,593,48,48"
+    },
+    {
+     "t": 0.479,
+     "cmd": "press button \"5\"",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.482,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.484,
+     "cmd": "press button \"6\"",
+     "res": "press ok 21 AXButton \"6\" @1644,593,48,48"
+    },
+    {
+     "t": 0.486,
+     "cmd": "press button \"7\"",
+     "res": "press ok 15 AXButton \"7\" @1536,539,48,48"
+    },
+    {
+     "t": 0.488,
+     "cmd": "press button \"8\"",
+     "res": "press ok 16 AXButton \"8\" @1590,539,48,48"
+    },
+    {
+     "t": 0.49,
+     "cmd": "press button \"9\"",
+     "res": "press ok 17 AXButton \"9\" @1644,539,48,48"
+    },
+    {
+     "t": 0.502,
+     "cmd": "press button \"Equals\"",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-paren",
+   "rep": 0,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.683,
+   "first_action_s": 0.47,
+   "actions": 11,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.215,
+     "usage": {
+      "prompt_tokens": 978,
+      "completion_tokens": 328
+     },
+     "reasoning_tokens": 250,
+     "server_s": 0.30367350578308105,
+     "turn_s": 0.627
+    }
+   ],
+   "log": [
+    {
+     "t": 0.47,
+     "cmd": "press button \"1\"",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.476,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.48,
+     "cmd": "press button \"5\"",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.484,
+     "cmd": "press button \"Add\"",
+     "res": "press ok 26 AXButton \"Add\" @1698,647,48,48"
+    },
+    {
+     "t": 0.489,
+     "cmd": "press button \"3\"",
+     "res": "press ok 25 AXButton \"3\" @1644,647,48,48"
+    },
+    {
+     "t": 0.497,
+     "cmd": "press button \"7\"",
+     "res": "press ok 15 AXButton \"7\" @1536,539,48,48"
+    },
+    {
+     "t": 0.503,
+     "cmd": "press button \"5\"",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.535,
+     "cmd": "press button \"Equals\"",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    },
+    {
+     "t": 0.545,
+     "cmd": "press button \"Divide\"",
+     "res": "press ok 14 AXButton \"Divide\" @1698,485,48,48"
+    },
+    {
+     "t": 0.566,
+     "cmd": "press button \"4\"",
+     "res": "press ok 19 AXButton \"4\" @1536,593,48,48"
+    },
+    {
+     "t": 0.626,
+     "cmd": "press button \"Equals\"",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-paren",
+   "rep": 1,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.713,
+   "first_action_s": 0.477,
+   "actions": 11,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.216,
+     "usage": {
+      "prompt_tokens": 978,
+      "completion_tokens": 328
+     },
+     "reasoning_tokens": 250,
+     "server_s": 0.30419492721557617,
+     "turn_s": 0.65
+    }
+   ],
+   "log": [
+    {
+     "t": 0.477,
+     "cmd": "press button \"1\"",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.485,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.493,
+     "cmd": "press button \"5\"",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.502,
+     "cmd": "press button \"Add\"",
+     "res": "press ok 26 AXButton \"Add\" @1698,647,48,48"
+    },
+    {
+     "t": 0.512,
+     "cmd": "press button \"3\"",
+     "res": "press ok 25 AXButton \"3\" @1644,647,48,48"
+    },
+    {
+     "t": 0.519,
+     "cmd": "press button \"7\"",
+     "res": "press ok 15 AXButton \"7\" @1536,539,48,48"
+    },
+    {
+     "t": 0.528,
+     "cmd": "press button \"5\"",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.559,
+     "cmd": "press button \"Equals\"",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    },
+    {
+     "t": 0.569,
+     "cmd": "press button \"Divide\"",
+     "res": "press ok 14 AXButton \"Divide\" @1698,485,48,48"
+    },
+    {
+     "t": 0.612,
+     "cmd": "press button \"4\"",
+     "res": "press ok 19 AXButton \"4\" @1536,593,48,48"
+    },
+    {
+     "t": 0.651,
+     "cmd": "press button \"Equals\"",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-paren",
+   "rep": 2,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.757,
+   "first_action_s": 0.52,
+   "actions": 11,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.197,
+     "usage": {
+      "prompt_tokens": 978,
+      "completion_tokens": 366
+     },
+     "reasoning_tokens": 288,
+     "server_s": 0.3673095703125,
+     "turn_s": 0.684
+    }
+   ],
+   "log": [
+    {
+     "t": 0.52,
+     "cmd": "press button \"1\"",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.53,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.537,
+     "cmd": "press button \"5\"",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.542,
+     "cmd": "press button \"Add\"",
+     "res": "press ok 26 AXButton \"Add\" @1698,647,48,48"
+    },
+    {
+     "t": 0.557,
+     "cmd": "press button \"3\"",
+     "res": "press ok 25 AXButton \"3\" @1644,647,48,48"
+    },
+    {
+     "t": 0.565,
+     "cmd": "press button \"7\"",
+     "res": "press ok 15 AXButton \"7\" @1536,539,48,48"
+    },
+    {
+     "t": 0.571,
+     "cmd": "press button \"5\"",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.599,
+     "cmd": "press button \"Equals\"",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    },
+    {
+     "t": 0.613,
+     "cmd": "press button \"Divide\"",
+     "res": "press ok 14 AXButton \"Divide\" @1698,485,48,48"
+    },
+    {
+     "t": 0.66,
+     "cmd": "press button \"4\"",
+     "res": "press ok 19 AXButton \"4\" @1536,593,48,48"
+    },
+    {
+     "t": 0.684,
+     "cmd": "press button \"Equals\"",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-decimal",
+   "rep": 0,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.772,
+   "first_action_s": 0.53,
+   "actions": 12,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.231,
+     "usage": {
+      "prompt_tokens": 986,
+      "completion_tokens": 382
+     },
+     "reasoning_tokens": 296,
+     "server_s": 0.3572883605957031,
+     "turn_s": 0.727
+    }
+   ],
+   "log": [
+    {
+     "t": 0.53,
+     "cmd": "press button \"3\"",
+     "res": "press ok 25 AXButton \"3\" @1644,647,48,48"
+    },
+    {
+     "t": 0.539,
+     "cmd": "press button \"Point\"",
+     "res": "press ok 29 AXButton \"Point\" @1644,701,48,48"
+    },
+    {
+     "t": 0.546,
+     "cmd": "press button \"7\"",
+     "res": "press ok 15 AXButton \"7\" @1536,539,48,48"
+    },
+    {
+     "t": 0.552,
+     "cmd": "press button \"5\"",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.557,
+     "cmd": "press button \"Add\"",
+     "res": "press ok 26 AXButton \"Add\" @1698,647,48,48"
+    },
+    {
+     "t": 0.565,
+     "cmd": "press button \"4\"",
+     "res": "press ok 19 AXButton \"4\" @1536,593,48,48"
+    },
+    {
+     "t": 0.573,
+     "cmd": "press button \"Point\"",
+     "res": "press ok 29 AXButton \"Point\" @1644,701,48,48"
+    },
+    {
+     "t": 0.585,
+     "cmd": "press button \"5\"",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.609,
+     "cmd": "press button \"Equals\"",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    },
+    {
+     "t": 0.62,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.637,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.727,
+     "cmd": "press button \"Equals\"",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-decimal",
+   "rep": 1,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.765,
+   "first_action_s": 0.587,
+   "actions": 12,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.202,
+     "usage": {
+      "prompt_tokens": 986,
+      "completion_tokens": 526
+     },
+     "reasoning_tokens": 440,
+     "server_s": 0.4317901134490967,
+     "turn_s": 0.713
+    }
+   ],
+   "log": [
+    {
+     "t": 0.587,
+     "cmd": "press button \"3\"",
+     "res": "press ok 25 AXButton \"3\" @1644,647,48,48"
+    },
+    {
+     "t": 0.594,
+     "cmd": "press button \"Point\"",
+     "res": "press ok 29 AXButton \"Point\" @1644,701,48,48"
+    },
+    {
+     "t": 0.597,
+     "cmd": "press button \"7\"",
+     "res": "press ok 15 AXButton \"7\" @1536,539,48,48"
+    },
+    {
+     "t": 0.601,
+     "cmd": "press button \"5\"",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.606,
+     "cmd": "press button \"Add\"",
+     "res": "press ok 26 AXButton \"Add\" @1698,647,48,48"
+    },
+    {
+     "t": 0.612,
+     "cmd": "press button \"4\"",
+     "res": "press ok 19 AXButton \"4\" @1536,593,48,48"
+    },
+    {
+     "t": 0.617,
+     "cmd": "press button \"Point\"",
+     "res": "press ok 29 AXButton \"Point\" @1644,701,48,48"
+    },
+    {
+     "t": 0.628,
+     "cmd": "press button \"5\"",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.669,
+     "cmd": "press button \"Equals\"",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    },
+    {
+     "t": 0.683,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.696,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.713,
+     "cmd": "press button \"Equals\"",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-decimal",
+   "rep": 2,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.831,
+   "first_action_s": 0.617,
+   "actions": 12,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.237,
+     "usage": {
+      "prompt_tokens": 986,
+      "completion_tokens": 526
+     },
+     "reasoning_tokens": 440,
+     "server_s": 0.43183302879333496,
+     "turn_s": 0.781
+    }
+   ],
+   "log": [
+    {
+     "t": 0.617,
+     "cmd": "press button \"3\"",
+     "res": "press ok 25 AXButton \"3\" @1644,647,48,48"
+    },
+    {
+     "t": 0.623,
+     "cmd": "press button \"Point\"",
+     "res": "press ok 29 AXButton \"Point\" @1644,701,48,48"
+    },
+    {
+     "t": 0.628,
+     "cmd": "press button \"7\"",
+     "res": "press ok 15 AXButton \"7\" @1536,539,48,48"
+    },
+    {
+     "t": 0.64,
+     "cmd": "press button \"5\"",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.648,
+     "cmd": "press button \"Add\"",
+     "res": "press ok 26 AXButton \"Add\" @1698,647,48,48"
+    },
+    {
+     "t": 0.656,
+     "cmd": "press button \"4\"",
+     "res": "press ok 19 AXButton \"4\" @1536,593,48,48"
+    },
+    {
+     "t": 0.66,
+     "cmd": "press button \"Point\"",
+     "res": "press ok 29 AXButton \"Point\" @1644,701,48,48"
+    },
+    {
+     "t": 0.668,
+     "cmd": "press button \"5\"",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.697,
+     "cmd": "press button \"Equals\"",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    },
+    {
+     "t": 0.707,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.731,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.781,
+     "cmd": "press button \"Equals\"",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-neg",
+   "rep": 0,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.572,
+   "first_action_s": 0.441,
+   "actions": 8,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.198,
+     "usage": {
+      "prompt_tokens": 975,
+      "completion_tokens": 275
+     },
+     "reasoning_tokens": 214,
+     "server_s": 0.26984071731567383,
+     "turn_s": 0.524
+    }
+   ],
+   "log": [
+    {
+     "t": 0.441,
+     "cmd": "press button \"1\"",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.446,
+     "cmd": "press button \"0\"",
+     "res": "press ok 28 AXButton \"0\" @1590,701,48,48"
+    },
+    {
+     "t": 0.452,
+     "cmd": "press button \"0\"",
+     "res": "press ok 28 AXButton \"0\" @1590,701,48,48"
+    },
+    {
+     "t": 0.458,
+     "cmd": "press button \"Subtract\"",
+     "res": "press ok 22 AXButton \"Subtract\" @1698,593,48,48"
+    },
+    {
+     "t": 0.469,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.477,
+     "cmd": "press button \"5\"",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.485,
+     "cmd": "press button \"0\"",
+     "res": "press ok 28 AXButton \"0\" @1590,701,48,48"
+    },
+    {
+     "t": 0.524,
+     "cmd": "press button \"Equals\"",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-neg",
+   "rep": 1,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.619,
+   "first_action_s": 0.476,
+   "actions": 8,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.233,
+     "usage": {
+      "prompt_tokens": 975,
+      "completion_tokens": 275
+     },
+     "reasoning_tokens": 214,
+     "server_s": 0.2704482078552246,
+     "turn_s": 0.564
+    }
+   ],
+   "log": [
+    {
+     "t": 0.476,
+     "cmd": "press button \"1\"",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.487,
+     "cmd": "press button \"0\"",
+     "res": "press ok 28 AXButton \"0\" @1590,701,48,48"
+    },
+    {
+     "t": 0.493,
+     "cmd": "press button \"0\"",
+     "res": "press ok 28 AXButton \"0\" @1590,701,48,48"
+    },
+    {
+     "t": 0.501,
+     "cmd": "press button \"Subtract\"",
+     "res": "press ok 22 AXButton \"Subtract\" @1698,593,48,48"
+    },
+    {
+     "t": 0.514,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.52,
+     "cmd": "press button \"5\"",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.528,
+     "cmd": "press button \"0\"",
+     "res": "press ok 28 AXButton \"0\" @1590,701,48,48"
+    },
+    {
+     "t": 0.564,
+     "cmd": "press button \"Equals\"",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-neg",
+   "rep": 2,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.5,
+   "first_action_s": 0.406,
+   "actions": 8,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.226,
+     "usage": {
+      "prompt_tokens": 975,
+      "completion_tokens": 191
+     },
+     "reasoning_tokens": 130,
+     "server_s": 0.18494415283203125,
+     "turn_s": 0.451
+    }
+   ],
+   "log": [
+    {
+     "t": 0.406,
+     "cmd": "press button \"1\"",
+     "res": "press ok 23 AXButton \"1\" @1536,647,48,48"
+    },
+    {
+     "t": 0.409,
+     "cmd": "press button \"0\"",
+     "res": "press ok 28 AXButton \"0\" @1590,701,48,48"
+    },
+    {
+     "t": 0.412,
+     "cmd": "press button \"0\"",
+     "res": "press ok 28 AXButton \"0\" @1590,701,48,48"
+    },
+    {
+     "t": 0.415,
+     "cmd": "press button \"Subtract\"",
+     "res": "press ok 22 AXButton \"Subtract\" @1698,593,48,48"
+    },
+    {
+     "t": 0.418,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.422,
+     "cmd": "press button \"5\"",
+     "res": "press ok 20 AXButton \"5\" @1590,593,48,48"
+    },
+    {
+     "t": 0.43,
+     "cmd": "press button \"0\"",
+     "res": "press ok 28 AXButton \"0\" @1590,701,48,48"
+    },
+    {
+     "t": 0.451,
+     "cmd": "press button \"Equals\"",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-pow",
+   "rep": 0,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.976,
+   "first_action_s": 0.606,
+   "actions": 20,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.215,
+     "usage": {
+      "prompt_tokens": 985,
+      "completion_tokens": 562
+     },
+     "reasoning_tokens": 421,
+     "server_s": 0.3517038822174072,
+     "turn_s": 0.918
+    }
+   ],
+   "log": [
+    {
+     "t": 0.606,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.617,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.623,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.631,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.645,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.662,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.679,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.687,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.696,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.711,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.726,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.748,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.758,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.78,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.812,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.832,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.844,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.859,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.869,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.918,
+     "cmd": "press button \"Equals\"",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-pow",
+   "rep": 1,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.951,
+   "first_action_s": 0.559,
+   "actions": 20,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.214,
+     "usage": {
+      "prompt_tokens": 985,
+      "completion_tokens": 607
+     },
+     "reasoning_tokens": 466,
+     "server_s": 0.4060373306274414,
+     "turn_s": 0.886
+    }
+   ],
+   "log": [
+    {
+     "t": 0.559,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.565,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.571,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.575,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.587,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.595,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.606,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.613,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.622,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.636,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.65,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.68,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.704,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.729,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.753,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.783,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.8,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.825,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.839,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.886,
+     "cmd": "press button \"Equals\"",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  },
+  {
+   "id": "calc-pow",
+   "rep": 2,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.802,
+   "first_action_s": 0.503,
+   "actions": 20,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.211,
+     "usage": {
+      "prompt_tokens": 985,
+      "completion_tokens": 562
+     },
+     "reasoning_tokens": 421,
+     "server_s": 0.35155677795410156,
+     "turn_s": 0.731
+    }
+   ],
+   "log": [
+    {
+     "t": 0.503,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.511,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.514,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.518,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.523,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.529,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.536,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.541,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.549,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.558,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.574,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.588,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.609,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.619,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.636,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.645,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.657,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.668,
+     "cmd": "press button \"Multiply\"",
+     "res": "press ok 18 AXButton \"Multiply\" @1698,539,48,48"
+    },
+    {
+     "t": 0.691,
+     "cmd": "press button \"2\"",
+     "res": "press ok 24 AXButton \"2\" @1590,647,48,48"
+    },
+    {
+     "t": 0.731,
+     "cmd": "press button \"Equals\"",
+     "res": "press ok 30 AXButton \"Equals\" @1698,701,48,48"
+    }
+   ]
+  }
+ ],
+ "finder_baseline": [
+  {
+   "id": "finder-open",
+   "rep": 0,
+   "pass": true,
+   "status": "max_turns",
+   "total_s": 23.031,
+   "first_action_s": 6.418,
+   "actions": 4,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 1.89,
+     "usage": {
+      "prompt_tokens": 1986,
+      "completion_tokens": 309
+     },
+     "reasoning_tokens": 296,
+     "server_s": 0.562415361404419,
+     "turn_s": 6.418
+    },
+    {
+     "turn": 1,
+     "first_token_s": 4.963,
+     "usage": {
+      "prompt_tokens": 3724,
+      "completion_tokens": 66
+     },
+     "reasoning_tokens": 53,
+     "server_s": 0.24725794792175293,
+     "turn_s": 5.736
+    },
+    {
+     "turn": 2,
+     "first_token_s": 1.841,
+     "usage": {
+      "prompt_tokens": 5442,
+      "completion_tokens": 76
+     },
+     "reasoning_tokens": 63,
+     "server_s": 0.17668795585632324,
+     "turn_s": 2.134
+    },
+    {
+     "turn": 3,
+     "first_token_s": 8.412,
+     "usage": {
+      "prompt_tokens": 7160,
+      "completion_tokens": 108
+     },
+     "reasoning_tokens": 95,
+     "server_s": 0.21257495880126953,
+     "turn_s": 8.565
+    }
+   ],
+   "log": [
+    {
+     "t": 6.418,
+     "cmd": "press group \"Reports\"",
+     "res": "err press 76 none AXError -25206"
+    },
+    {
+     "t": 12.186,
+     "cmd": "press group \"Reports\"",
+     "res": "err press 76 none AXError -25206"
+    },
+    {
+     "t": 14.317,
+     "cmd": "press group \"Reports\"",
+     "res": "err press 76 none AXError -25206"
+    },
+    {
+     "t": 22.94,
+     "cmd": "press image \"Reports\"",
+     "res": "err press 77 AXOpen AXError -25205"
+    }
+   ]
+  },
+  {
+   "id": "finder-open",
+   "rep": 1,
+   "pass": true,
+   "status": "max_turns",
+   "total_s": 5.241,
+   "first_action_s": 2.758,
+   "actions": 6,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 2.718,
+     "usage": {
+      "prompt_tokens": 1995,
+      "completion_tokens": 201
+     },
+     "reasoning_tokens": 188,
+     "server_s": 0.2923736572265625,
+     "turn_s": 2.758
+    },
+    {
+     "turn": 1,
+     "first_token_s": 0.439,
+     "usage": {
+      "prompt_tokens": 3722,
+      "completion_tokens": 65
+     },
+     "reasoning_tokens": 52,
+     "server_s": 0.1645209789276123,
+     "turn_s": 0.515
+    },
+    {
+     "turn": 2,
+     "first_token_s": 0.35,
+     "usage": {
+      "prompt_tokens": 5449,
+      "completion_tokens": 89
+     },
+     "reasoning_tokens": 69,
+     "server_s": 0.18836450576782227,
+     "turn_s": 0.45
+    },
+    {
+     "turn": 3,
+     "first_token_s": 1.158,
+     "usage": {
+      "prompt_tokens": 7183,
+      "completion_tokens": 67
+     },
+     "reasoning_tokens": 47,
+     "server_s": 0.15109658241271973,
+     "turn_s": 1.375
+    }
+   ],
+   "log": [
+    {
+     "t": 2.758,
+     "cmd": "press group \"Reports\"",
+     "res": "err press 1175 none AXError -25206"
+    },
+    {
+     "t": 3.304,
+     "cmd": "press group \"Reports\"",
+     "res": "err press 1175 none AXError -25206"
+    },
+    {
+     "t": 3.778,
+     "cmd": "press group \"Reports\"",
+     "res": "err press 1175 none AXError -25206"
+    },
+    {
+     "t": 3.78,
+     "cmd": "press group \"Reports\"",
+     "res": "err press 1175 none AXError -25206"
+    },
+    {
+     "t": 5.14,
+     "cmd": "press image \"Reports\"",
+     "res": "err press 1176 AXOpen AXError -25205"
+    },
+    {
+     "t": 5.19,
+     "cmd": "press image \"Reports\"",
+     "res": "err press 1176 AXOpen AXError -25202"
+    }
+   ]
+  },
+  {
+   "id": "finder-open",
+   "rep": 2,
+   "pass": false,
+   "status": "done",
+   "total_s": 0.961,
+   "first_action_s": 0.923,
+   "actions": 1,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.56,
+     "usage": {
+      "prompt_tokens": 1995,
+      "completion_tokens": 304
+     },
+     "reasoning_tokens": 285,
+     "server_s": 0.4164261817932129,
+     "turn_s": 0.925
+    }
+   ],
+   "log": [
+    {
+     "t": 0.923,
+     "cmd": "press group \"Reports\"",
+     "res": "err press 1190 none AXError -25206"
+    }
+   ]
+  },
+  {
+   "id": "finder-up",
+   "rep": 0,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.651,
+   "first_action_s": 0.552,
+   "actions": 1,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.42,
+     "usage": {
+      "prompt_tokens": 1883,
+      "completion_tokens": 189
+     },
+     "reasoning_tokens": 169,
+     "server_s": 0.2671630382537842,
+     "turn_s": 0.554
+    }
+   ],
+   "log": [
+    {
+     "t": 0.552,
+     "cmd": "press StaticText \"odbench\"",
+     "res": "press ok AXOpen 92 AXStaticText \"odbench\" @821,533,79,28"
+    }
+   ]
+  },
+  {
+   "id": "finder-up",
+   "rep": 1,
+   "pass": true,
+   "status": "done",
+   "total_s": 1.121,
+   "first_action_s": 1.029,
+   "actions": 1,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.382,
+     "usage": {
+      "prompt_tokens": 1883,
+      "completion_tokens": 224
+     },
+     "reasoning_tokens": 205,
+     "server_s": 0.30159783363342285,
+     "turn_s": 0.6
+    },
+    {
+     "turn": 1,
+     "first_token_s": 0.295,
+     "usage": {
+      "prompt_tokens": 3490,
+      "completion_tokens": 112
+     },
+     "reasoning_tokens": 92,
+     "server_s": 0.21180415153503418,
+     "turn_s": 0.407
+    }
+   ],
+   "log": [
+    {
+     "t": 1.029,
+     "cmd": "press StaticText \"odbench\"",
+     "res": "press ok AXOpen 92 AXStaticText \"odbench\" @821,533,79,28"
+    }
+   ]
+  },
+  {
+   "id": "finder-up",
+   "rep": 2,
+   "pass": true,
+   "status": "done",
+   "total_s": 2.029,
+   "first_action_s": 1.924,
+   "actions": 1,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.613,
+     "usage": {
+      "prompt_tokens": 1883,
+      "completion_tokens": 220
+     },
+     "reasoning_tokens": 201,
+     "server_s": 0.24707865715026855,
+     "turn_s": 0.96
+    },
+    {
+     "turn": 1,
+     "first_token_s": 0.829,
+     "usage": {
+      "prompt_tokens": 3490,
+      "completion_tokens": 92
+     },
+     "reasoning_tokens": 72,
+     "server_s": 0.19756793975830078,
+     "turn_s": 0.935
+    }
+   ],
+   "log": [
+    {
+     "t": 1.924,
+     "cmd": "press StaticText \"odbench\"",
+     "res": "press ok AXOpen 92 AXStaticText \"odbench\" @821,533,79,28"
+    }
+   ]
+  },
+  {
+   "id": "finder-sibling",
+   "rep": 0,
+   "pass": false,
+   "status": "max_turns",
+   "total_s": 5.183,
+   "first_action_s": 0.802,
+   "actions": 4,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.369,
+     "usage": {
+      "prompt_tokens": 1948,
+      "completion_tokens": 291
+     },
+     "reasoning_tokens": 279,
+     "server_s": 0.3900010585784912,
+     "turn_s": 0.802
+    },
+    {
+     "turn": 1,
+     "first_token_s": 0.436,
+     "usage": {
+      "prompt_tokens": 3683,
+      "completion_tokens": 400
+     },
+     "reasoning_tokens": 387,
+     "server_s": 0.5780932903289795,
+     "turn_s": 1.164
+    },
+    {
+     "turn": 2,
+     "first_token_s": 0.672,
+     "usage": {
+      "prompt_tokens": 5419,
+      "completion_tokens": 175
+     },
+     "reasoning_tokens": 162,
+     "server_s": 0.31556224822998047,
+     "turn_s": 0.919
+    },
+    {
+     "turn": 3,
+     "first_token_s": 2.057,
+     "usage": {
+      "prompt_tokens": 7155,
+      "completion_tokens": 87
+     },
+     "reasoning_tokens": 74,
+     "server_s": 0.18194270133972168,
+     "turn_s": 2.163
+    }
+   ],
+   "log": [
+    {
+     "t": 0.802,
+     "cmd": "press button \"back\"",
+     "res": "err press 96 AXPress AXError -25205"
+    },
+    {
+     "t": 2.005,
+     "cmd": "press group \"Reports\"",
+     "res": "err press 1241 none AXError -25206"
+    },
+    {
+     "t": 2.948,
+     "cmd": "press group \"Reports\"",
+     "res": "err press 1241 none AXError -25206"
+    },
+    {
+     "t": 5.151,
+     "cmd": "press group \"Reports\"",
+     "res": "err press 1241 none AXError -25206"
+    }
+   ]
+  },
+  {
+   "id": "finder-sibling",
+   "rep": 1,
+   "pass": false,
+   "status": "max_turns",
+   "total_s": 6.896,
+   "first_action_s": 1.653,
+   "actions": 5,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 1.254,
+     "usage": {
+      "prompt_tokens": 1948,
+      "completion_tokens": 260
+     },
+     "reasoning_tokens": 248,
+     "server_s": 0.3363473415374756,
+     "turn_s": 1.653
+    },
+    {
+     "turn": 1,
+     "first_token_s": 2.684,
+     "usage": {
+      "prompt_tokens": 3683,
+      "completion_tokens": 612
+     },
+     "reasoning_tokens": 599,
+     "server_s": 0.8149304389953613,
+     "turn_s": 3.084
+    },
+    {
+     "turn": 2,
+     "first_token_s": 0.936,
+     "usage": {
+      "prompt_tokens": 5419,
+      "completion_tokens": 108
+     },
+     "reasoning_tokens": 95,
+     "server_s": 0.21113896369934082,
+     "turn_s": 1.071
+    },
+    {
+     "turn": 3,
+     "first_token_s": 0.808,
+     "usage": {
+      "prompt_tokens": 7155,
+      "completion_tokens": 52
+     },
+     "reasoning_tokens": 32,
+     "server_s": 0.1328258514404297,
+     "turn_s": 0.951
+    }
+   ],
+   "log": [
+    {
+     "t": 1.653,
+     "cmd": "press button \"back\"",
+     "res": "err press 96 AXPress AXError -25205"
+    },
+    {
+     "t": 4.78,
+     "cmd": "press group \"Reports\"",
+     "res": "err press 1256 none AXError -25206"
+    },
+    {
+     "t": 5.881,
+     "cmd": "press group \"Reports\"",
+     "res": "err press 1256 none AXError -25206"
+    },
+    {
+     "t": 6.864,
+     "cmd": "press group \"Reports\"",
+     "res": "err press 1256 none AXError -25206"
+    },
+    {
+     "t": 6.865,
+     "cmd": "press group \"Reports\"",
+     "res": "err press 1256 none AXError -25206"
+    }
+   ]
+  },
+  {
+   "id": "finder-sibling",
+   "rep": 2,
+   "pass": false,
+   "status": "done",
+   "total_s": 11.479,
+   "first_action_s": 5.768,
+   "actions": 2,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 2.419,
+     "usage": {
+      "prompt_tokens": 1948,
+      "completion_tokens": 162
+     },
+     "reasoning_tokens": 151,
+     "server_s": 0.21188735961914062,
+     "turn_s": 2.704
+    },
+    {
+     "turn": 1,
+     "first_token_s": 2.855,
+     "usage": {
+      "prompt_tokens": 3620,
+      "completion_tokens": 231
+     },
+     "reasoning_tokens": 217,
+     "server_s": 0.40384793281555176,
+     "turn_s": 3.032
+    },
+    {
+     "turn": 2,
+     "first_token_s": 5.509,
+     "usage": {
+      "prompt_tokens": 5357,
+      "completion_tokens": 134
+     },
+     "reasoning_tokens": 115,
+     "server_s": 0.22045493125915527,
+     "turn_s": 5.587
+    }
+   ],
+   "log": [
+    {
+     "t": 5.768,
+     "cmd": "press StaticText \"odbench\"",
+     "res": "press ok AXOpen 92 AXStaticText \"odbench\" @824,533,79,28"
+    },
+    {
+     "t": 11.424,
+     "cmd": "press Group \"Reports\"",
+     "res": "err press 1271 none AXError -25206"
+    }
+   ]
+  }
+ ],
+ "finder_children_results_slow_network": [
+  {
+   "id": "finder-open",
+   "rep": 0,
+   "pass": true,
+   "status": "done",
+   "total_s": 3.686,
+   "first_action_s": 3.576,
+   "actions": 1,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 1.631,
+     "usage": {
+      "prompt_tokens": 1986,
+      "completion_tokens": 300
+     },
+     "reasoning_tokens": 281,
+     "server_s": 0.39042162895202637,
+     "turn_s": 3.576
+    }
+   ],
+   "log": [
+    {
+     "t": 3.576,
+     "turn": 0,
+     "cmd": "press group \"Reports\"",
+     "res": "err press 76 AXOpen AXError -25205"
+    }
+   ]
+  },
+  {
+   "id": "finder-open",
+   "rep": 1,
+   "pass": true,
+   "status": "done",
+   "total_s": 2.494,
+   "first_action_s": 2.391,
+   "actions": 1,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 1.787,
+     "usage": {
+      "prompt_tokens": 1995,
+      "completion_tokens": 289
+     },
+     "reasoning_tokens": 270,
+     "server_s": 0.3723030090332031,
+     "turn_s": 2.402
+    }
+   ],
+   "log": [
+    {
+     "t": 2.391,
+     "turn": 0,
+     "cmd": "press group \"Reports\"",
+     "res": "err press 1168 AXOpen AXError -25205"
+    }
+   ]
+  },
+  {
+   "id": "finder-open",
+   "rep": 2,
+   "pass": true,
+   "status": "done",
+   "total_s": 3.345,
+   "first_action_s": 3.242,
+   "actions": 1,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 2.957,
+     "usage": {
+      "prompt_tokens": 1995,
+      "completion_tokens": 309
+     },
+     "reasoning_tokens": 290,
+     "server_s": 0.42327117919921875,
+     "turn_s": 3.242
+    }
+   ],
+   "log": [
+    {
+     "t": 3.242,
+     "turn": 0,
+     "cmd": "press group \"Reports\"",
+     "res": "err press 1183 AXOpen AXError -25205"
+    }
+   ]
+  },
+  {
+   "id": "finder-up",
+   "rep": 0,
+   "pass": true,
+   "status": "done",
+   "total_s": 12.614,
+   "first_action_s": 12.518,
+   "actions": 1,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 8.243,
+     "usage": {
+      "prompt_tokens": 1883,
+      "completion_tokens": 243
+     },
+     "reasoning_tokens": 224,
+     "server_s": 0.2767176628112793,
+     "turn_s": 8.291
+    },
+    {
+     "turn": 1,
+     "first_token_s": 4.178,
+     "usage": {
+      "prompt_tokens": 3501,
+      "completion_tokens": 86
+     },
+     "reasoning_tokens": 66,
+     "server_s": 0.18672919273376465,
+     "turn_s": 4.202
+    }
+   ],
+   "log": [
+    {
+     "t": 12.518,
+     "turn": 1,
+     "cmd": "press StaticText \"odbench\"",
+     "res": "press ok AXOpen 92 AXStaticText \"odbench\" @821,533,79,28"
+    }
+   ]
+  },
+  {
+   "id": "finder-up",
+   "rep": 1,
+   "pass": true,
+   "status": "done",
+   "total_s": 2.037,
+   "first_action_s": 1.746,
+   "actions": 1,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.526,
+     "usage": {
+      "prompt_tokens": 1910,
+      "completion_tokens": 173
+     },
+     "reasoning_tokens": 154,
+     "server_s": 0.22138762474060059,
+     "turn_s": 0.756
+    },
+    {
+     "turn": 1,
+     "first_token_s": 0.604,
+     "usage": {
+      "prompt_tokens": 3555,
+      "completion_tokens": 111
+     },
+     "reasoning_tokens": 91,
+     "server_s": 0.2125566005706787,
+     "turn_s": 0.715
+    }
+   ],
+   "log": [
+    {
+     "t": 1.746,
+     "turn": 1,
+     "cmd": "press StaticText \"odbench\"",
+     "res": "press ok AXOpen 92 AXStaticText \"odbench\" @821,533,79,28"
+    }
+   ]
+  },
+  {
+   "id": "finder-up",
+   "rep": 2,
+   "pass": true,
+   "status": "done",
+   "total_s": 1.68,
+   "first_action_s": 1.497,
+   "actions": 1,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 1.139,
+     "usage": {
+      "prompt_tokens": 1910,
+      "completion_tokens": 196
+     },
+     "reasoning_tokens": 176,
+     "server_s": 0.21758317947387695,
+     "turn_s": 1.648
+    }
+   ],
+   "log": [
+    {
+     "t": 1.497,
+     "turn": 0,
+     "cmd": "press StaticText \"odbench\"",
+     "res": "press ok AXOpen 92 AXStaticText \"odbench\" @821,533,79,28"
+    }
+   ]
+  },
+  {
+   "id": "finder-sibling",
+   "rep": 0,
+   "pass": true,
+   "status": "max_turns",
+   "total_s": 4.196,
+   "first_action_s": 2.294,
+   "actions": 3,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 1.729,
+     "usage": {
+      "prompt_tokens": 1975,
+      "completion_tokens": 166
+     },
+     "reasoning_tokens": 153,
+     "server_s": 0.19462966918945312,
+     "turn_s": 1.756
+    },
+    {
+     "turn": 1,
+     "first_token_s": 0.424,
+     "usage": {
+      "prompt_tokens": 3685,
+      "completion_tokens": 108
+     },
+     "reasoning_tokens": 94,
+     "server_s": 0.21126270294189453,
+     "turn_s": 0.507
+    },
+    {
+     "turn": 2,
+     "first_token_s": 0.315,
+     "usage": {
+      "prompt_tokens": 5429,
+      "completion_tokens": 114
+     },
+     "reasoning_tokens": 102,
+     "server_s": 0.22792935371398926,
+     "turn_s": 0.801
+    },
+    {
+     "turn": 3,
+     "first_token_s": 0.589,
+     "usage": {
+      "prompt_tokens": 9681,
+      "completion_tokens": 82
+     },
+     "reasoning_tokens": 69,
+     "server_s": 0.23236966133117676,
+     "turn_s": 0.591
+    }
+   ],
+   "log": [
+    {
+     "t": 2.294,
+     "turn": 1,
+     "cmd": "press StaticText \"odbench\"",
+     "res": "press ok AXOpen 92 AXStaticText \"odbench\" @824,533,79,28"
+    },
+    {
+     "t": 3.36,
+     "turn": 2,
+     "cmd": "press button \"back\"",
+     "res": "press ok AXPress 670 AXButton \"back\" @223,47,36,36"
+    },
+    {
+     "t": 4.079,
+     "turn": 3,
+     "cmd": "press group \"Reports\"",
+     "res": "err press 1326 AXOpen AXError -25205"
+    }
+   ]
+  },
+  {
+   "id": "finder-sibling",
+   "rep": 1,
+   "pass": true,
+   "status": "done",
+   "total_s": 2.649,
+   "first_action_s": 1.904,
+   "actions": 2,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 1.06,
+     "usage": {
+      "prompt_tokens": 4526,
+      "completion_tokens": 733
+     },
+     "reasoning_tokens": 720,
+     "server_s": 0.8637514114379883,
+     "turn_s": 1.452
+    },
+    {
+     "turn": 1,
+     "first_token_s": 0.314,
+     "usage": {
+      "prompt_tokens": 8781,
+      "completion_tokens": 74
+     },
+     "reasoning_tokens": 62,
+     "server_s": 0.24347782135009766,
+     "turn_s": 0.42
+    },
+    {
+     "turn": 2,
+     "first_token_s": 0.357,
+     "usage": {
+      "prompt_tokens": 13026,
+      "completion_tokens": 98
+     },
+     "reasoning_tokens": 79,
+     "server_s": 0.2558867931365967,
+     "turn_s": 0.522
+    }
+   ],
+   "log": [
+    {
+     "t": 1.904,
+     "turn": 1,
+     "cmd": "press StaticText \"odbench\"",
+     "res": "press ok AXOpen 1342 AXStaticText \"odbench\" @853,562,79,28"
+    },
+    {
+     "t": 2.525,
+     "turn": 2,
+     "cmd": "press Group \"Reports\"",
+     "res": "err press 1470 AXOpen AXError -25205"
+    }
+   ]
+  },
+  {
+   "id": "finder-sibling",
+   "rep": 2,
+   "pass": true,
+   "status": "done",
+   "total_s": 3.231,
+   "first_action_s": 2.214,
+   "actions": 2,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.612,
+     "usage": {
+      "prompt_tokens": 4520,
+      "completion_tokens": 672
+     },
+     "reasoning_tokens": 659,
+     "server_s": 0.8103177547454834,
+     "turn_s": 1.412
+    },
+    {
+     "turn": 1,
+     "first_token_s": 0.667,
+     "usage": {
+      "prompt_tokens": 8775,
+      "completion_tokens": 62
+     },
+     "reasoning_tokens": 48,
+     "server_s": 0.2147822380065918,
+     "turn_s": 0.776
+    },
+    {
+     "turn": 2,
+     "first_token_s": 0.792,
+     "usage": {
+      "prompt_tokens": 13022,
+      "completion_tokens": 76
+     },
+     "reasoning_tokens": 57,
+     "server_s": 0.22289156913757324,
+     "turn_s": 0.84
+    }
+   ],
+   "log": [
+    {
+     "t": 2.214,
+     "turn": 1,
+     "cmd": "press StaticText \"odbench\"",
+     "res": "press ok AXOpen 1342 AXStaticText \"odbench\" @853,562,79,28"
+    },
+    {
+     "t": 3.129,
+     "turn": 2,
+     "cmd": "press Group \"Reports\"",
+     "res": "err press 1500 AXOpen AXError -25205"
+    }
+   ]
+  }
+ ],
+ "finder_final": [
+  {
+   "id": "finder-open",
+   "rep": 0,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.933,
+   "first_action_s": 0.471,
+   "actions": 1,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.212,
+     "usage": {
+      "prompt_tokens": 1935,
+      "completion_tokens": 220
+     },
+     "reasoning_tokens": 207,
+     "server_s": 0.3278791904449463,
+     "turn_s": 0.475
+    },
+    {
+     "turn": 1,
+     "first_token_s": 0.235,
+     "usage": {
+      "prompt_tokens": 3580,
+      "completion_tokens": 36
+     },
+     "reasoning_tokens": 24,
+     "server_s": 0.12944245338439941,
+     "turn_s": 0.295
+    }
+   ],
+   "log": [
+    {
+     "t": 0.471,
+     "turn": 0,
+     "cmd": "press Group \"Reports\"",
+     "res": "err press 74 AXOpen AXError -25205"
+    }
+   ]
+  },
+  {
+   "id": "finder-open",
+   "rep": 1,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.493,
+   "first_action_s": 0.369,
+   "actions": 1,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.18,
+     "usage": {
+      "prompt_tokens": 1935,
+      "completion_tokens": 174
+     },
+     "reasoning_tokens": 155,
+     "server_s": 0.23528027534484863,
+     "turn_s": 0.37
+    }
+   ],
+   "log": [
+    {
+     "t": 0.369,
+     "turn": 0,
+     "cmd": "press group \"Reports\"",
+     "res": "err press 889 AXOpen AXError -25205"
+    }
+   ]
+  },
+  {
+   "id": "finder-open",
+   "rep": 2,
+   "pass": true,
+   "status": "done",
+   "total_s": 1.197,
+   "first_action_s": 0.456,
+   "actions": 1,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.179,
+     "usage": {
+      "prompt_tokens": 1935,
+      "completion_tokens": 248
+     },
+     "reasoning_tokens": 235,
+     "server_s": 0.3197917938232422,
+     "turn_s": 0.457
+    },
+    {
+     "turn": 1,
+     "first_token_s": 0.221,
+     "usage": {
+      "prompt_tokens": 3580,
+      "completion_tokens": 28
+     },
+     "reasoning_tokens": 17,
+     "server_s": 0.12030887603759766,
+     "turn_s": 0.257
+    },
+    {
+     "turn": 2,
+     "first_token_s": 0.249,
+     "usage": {
+      "prompt_tokens": 5203,
+      "completion_tokens": 39
+     },
+     "reasoning_tokens": 27,
+     "server_s": 0.13023734092712402,
+     "turn_s": 0.295
+    }
+   ],
+   "log": [
+    {
+     "t": 0.456,
+     "turn": 0,
+     "cmd": "press group \"Reports\"",
+     "res": "err press 904 AXOpen AXError -25205"
+    }
+   ]
+  },
+  {
+   "id": "finder-sibling",
+   "rep": 0,
+   "pass": false,
+   "status": "max_turns",
+   "total_s": 1.626,
+   "first_action_s": null,
+   "actions": 0,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.201,
+     "usage": {
+      "prompt_tokens": 1891,
+      "completion_tokens": 166
+     },
+     "reasoning_tokens": 153,
+     "server_s": 0.20235967636108398,
+     "turn_s": 0.342
+    },
+    {
+     "turn": 1,
+     "first_token_s": 0.224,
+     "usage": {
+      "prompt_tokens": 3517,
+      "completion_tokens": 125
+     },
+     "reasoning_tokens": 111,
+     "server_s": 0.2549002170562744,
+     "turn_s": 0.401
+    },
+    {
+     "turn": 2,
+     "first_token_s": 0.255,
+     "usage": {
+      "prompt_tokens": 5143,
+      "completion_tokens": 98
+     },
+     "reasoning_tokens": 79,
+     "server_s": 0.20476818084716797,
+     "turn_s": 0.357
+    },
+    {
+     "turn": 3,
+     "first_token_s": 0.234,
+     "usage": {
+      "prompt_tokens": 6769,
+      "completion_tokens": 130
+     },
+     "reasoning_tokens": 117,
+     "server_s": 0.22831487655639648,
+     "turn_s": 0.402
+    }
+   ],
+   "log": []
+  },
+  {
+   "id": "finder-sibling",
+   "rep": 1,
+   "pass": true,
+   "status": "done",
+   "total_s": 1.584,
+   "first_action_s": 0.857,
+   "actions": 2,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.169,
+     "usage": {
+      "prompt_tokens": 1891,
+      "completion_tokens": 230
+     },
+     "reasoning_tokens": 217,
+     "server_s": 0.25940537452697754,
+     "turn_s": 0.4
+    },
+    {
+     "turn": 1,
+     "first_token_s": 0.23,
+     "usage": {
+      "prompt_tokens": 3517,
+      "completion_tokens": 104
+     },
+     "reasoning_tokens": 90,
+     "server_s": 0.21246075630187988,
+     "turn_s": 0.427
+    },
+    {
+     "turn": 2,
+     "first_token_s": 0.293,
+     "usage": {
+      "prompt_tokens": 5230,
+      "completion_tokens": 75
+     },
+     "reasoning_tokens": 56,
+     "server_s": 0.15381312370300293,
+     "turn_s": 0.451
+    }
+   ],
+   "log": [
+    {
+     "t": 0.857,
+     "turn": 1,
+     "cmd": "press StaticText \"odbench\"",
+     "res": "press ok AXOpen 90 AXStaticText \"odbench\" @853,562,79,28"
+    },
+    {
+     "t": 1.42,
+     "turn": 2,
+     "cmd": "press Group \"Reports\"",
+     "res": "err press 949 AXOpen AXError -25205"
+    }
+   ]
+  },
+  {
+   "id": "finder-sibling",
+   "rep": 2,
+   "pass": true,
+   "status": "done",
+   "total_s": 5.804,
+   "first_action_s": 2.201,
+   "actions": 2,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.187,
+     "usage": {
+      "prompt_tokens": 1891,
+      "completion_tokens": 230
+     },
+     "reasoning_tokens": 219,
+     "server_s": 0.31172919273376465,
+     "turn_s": 0.915
+    },
+    {
+     "turn": 1,
+     "first_token_s": 1.071,
+     "usage": {
+      "prompt_tokens": 3517,
+      "completion_tokens": 59
+     },
+     "reasoning_tokens": 45,
+     "server_s": 0.1457836627960205,
+     "turn_s": 1.256
+    },
+    {
+     "turn": 2,
+     "first_token_s": 2.946,
+     "usage": {
+      "prompt_tokens": 5230,
+      "completion_tokens": 81
+     },
+     "reasoning_tokens": 68,
+     "server_s": 0.1666114330291748,
+     "turn_s": 2.966
+    },
+    {
+     "turn": 3,
+     "first_token_s": 0.318,
+     "usage": {
+      "prompt_tokens": 6884,
+      "completion_tokens": 28
+     },
+     "reasoning_tokens": 16,
+     "server_s": 0.10120010375976562,
+     "turn_s": 0.348
+    }
+   ],
+   "log": [
+    {
+     "t": 2.201,
+     "turn": 1,
+     "cmd": "press StaticText \"odbench\"",
+     "res": "press ok AXOpen 90 AXStaticText \"odbench\" @853,562,79,28"
+    },
+    {
+     "t": 5.29,
+     "turn": 2,
+     "cmd": "press Group \"Reports\"",
+     "res": "err press 979 AXOpen AXError -25205"
+    }
+   ]
+  },
+  {
+   "id": "finder-up",
+   "rep": 0,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.897,
+   "first_action_s": 0.758,
+   "actions": 1,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.42,
+     "usage": {
+      "prompt_tokens": 1830,
+      "completion_tokens": 358
+     },
+     "reasoning_tokens": 338,
+     "server_s": 0.4010891914367676,
+     "turn_s": 0.761
+    }
+   ],
+   "log": [
+    {
+     "t": 0.758,
+     "turn": 0,
+     "cmd": "press StaticText \"odbench\"",
+     "res": "press ok AXOpen 90 AXStaticText \"odbench\" @850,562,79,28"
+    }
+   ]
+  },
+  {
+   "id": "finder-up",
+   "rep": 1,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.586,
+   "first_action_s": 0.467,
+   "actions": 1,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.164,
+     "usage": {
+      "prompt_tokens": 1832,
+      "completion_tokens": 199
+     },
+     "reasoning_tokens": 179,
+     "server_s": 0.21403765678405762,
+     "turn_s": 0.471
+    }
+   ],
+   "log": [
+    {
+     "t": 0.467,
+     "turn": 0,
+     "cmd": "press StaticText \"odbench\"",
+     "res": "press ok AXOpen 90 AXStaticText \"odbench\" @850,562,79,28"
+    }
+   ]
+  },
+  {
+   "id": "finder-up",
+   "rep": 2,
+   "pass": true,
+   "status": "done",
+   "total_s": 0.711,
+   "first_action_s": 0.586,
+   "actions": 1,
+   "turns": [
+    {
+     "turn": 0,
+     "first_token_s": 0.167,
+     "usage": {
+      "prompt_tokens": 1832,
+      "completion_tokens": 225
+     },
+     "reasoning_tokens": 205,
+     "server_s": 0.24519062042236328,
+     "turn_s": 0.585
+    }
+   ],
+   "log": [
+    {
+     "t": 0.586,
+     "turn": 0,
+     "cmd": "press StaticText \"odbench\"",
+     "res": "press ok AXOpen 90 AXStaticText \"odbench\" @850,562,79,28"
+    }
+   ]
+  }
+ ]
+}
