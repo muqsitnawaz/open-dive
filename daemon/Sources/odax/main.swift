@@ -119,7 +119,9 @@ func handleLine(_ tree: AXTree, _ line: String) -> String {
         } else {
             err = AXUIElementSetAttributeValue(n.el, "AXValue" as CFString, (tok.count > rest ? tok[rest] : "") as CFString)
         }
-        body = [err == .success ? "\(tok[0]) ok \(via) \(acted.line)" : "err \(tok[0]) \(n.id) \(via) AXError \(err.rawValue)"]
+        // Finder answers AXOpen with cannotComplete and then opens anyway.
+        let sent = err == .success || (via == "AXOpen" && err == .cannotComplete)
+        body = [sent ? "\(tok[0]) ok \(via) \(acted.line)" : "err \(tok[0]) \(n.id) \(via) AXError \(err.rawValue)"]
     case "find":
         guard tok.count >= 2 else { return "err usage: find [role] \"text\"\n" }
         let role = tok.count >= 3 ? tok[1] : nil
