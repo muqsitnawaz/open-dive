@@ -2,10 +2,12 @@ import AppKit
 import ApplicationServices
 import Foundation
 
-// odax: warm Accessibility daemon for open-dive. Measures only, never presses.
+// odax: warm Accessibility daemon for open-dive. Acts only when served with --act.
 //
 //   odax bench  <app> [--web] [--n 300] [--watch 10]   in-process timing report
-//   odax serve  <app> [--web] [--sock /tmp/odax.sock]   long-running daemon
+//   odax serve  <app> [--web] [--act] [--window TITLE] [--sock /tmp/odax.sock]
+//                                                       long-running daemon; --window confines
+//                                                       render, find and actions to one window
 //   odax q      '<command>' [--sock ...]                one command to a daemon
 //   odax qbench '<command>' [--n 200] [--sock ...]      socket round-trip timing
 //   odax pressbench <title> <other> [--n 40]            Finder only: AXPress back and
@@ -17,8 +19,17 @@ import Foundation
 //   render [budget]      pruned LM-readable tree
 //   refresh              full re-walk
 //   stats                node count, revision, notification and flush timings
+//   get TARGET           live label of one element
+// With --act, also:
+//   press TARGET         AXPress, else AXOpen, else select, on the element or up to 3
+//                        ancestors; no pointer movement or focus change
+//   set TARGET "text"    set AXValue
+// TARGET is `#REF` or `ROLE "LABEL"` (exact label first, then substring, as find).
+//   settle MS            run the observer until no AX change for MS (max 1s), then flush
+// Several commands may be sent at once, one per line; replies are concatenated.
 
 setvbuf(stdout, nil, _IOLBF, 0)
+var acting = false
 var args = Array(CommandLine.arguments.dropFirst())
 
 func flag(_ name: String) -> Bool {
@@ -65,11 +76,50 @@ func tokenize(_ s: String) -> [String] {
     return out
 }
 
-func handle(_ tree: AXTree, _ line: String) -> String {
+func handle(_ tree: AXTree, _ text: String) -> String {
+    text.split(separator: "\n").map { handleLine(tree, String($0)) }.joined()
+}
+
+/// Target of an action: `#REF`, or `ROLE "LABEL"` resolved through `find`.
+/// Returns the node and the index of the first token after the target.
+func target(_ tree: AXTree, _ tok: [String]) -> (Node, Int)? {
+    guard tok.count >= 2 else { return nil }
+    if tok[1].hasPrefix("#") {
+        return Int(tok[1].dropFirst()).flatMap { tree.nodes[$0] }.flatMap { tree.inScope($0.id) ? ($0, 2) : nil }
+    }
+    guard tok.count >= 3, let h = tree.find(role: tok[1], text: tok[2]) else { return nil }
+    return (h.node, 3)
+}
+
+func handleLine(_ tree: AXTree, _ line: String) -> String {
     let t0 = nowNs()
     let tok = tokenize(line.trimmingCharacters(in: .whitespacesAndNewlines))
     var body: [String]
     switch tok.first ?? "" {
+    case "get":
+        guard let (n, _) = target(tree, tok) else { return "err no such element\n" }
+        if let v = fetchAttrs(n.el) { _ = n.apply(v) }
+        body = [n.line]
+    case "press", "set", "settle":
+        guard acting else { return "err actions are off, serve with --act\n" }
+        if tok[0] == "settle" {
+            let quiet = UInt64(min(Int(tok.count > 1 ? tok[1] : "") ?? 30, 1000)) * 1_000_000
+            let start = nowNs()
+            while nowNs() - max(start, tree.lastNotifyAt) < quiet && nowNs() - start < 1_000_000_000 {
+                CFRunLoopRunInMode(.defaultMode, 0.001, true)
+            }
+            tree.flush()
+            body = ["settled rev=\(tree.revision)"]
+            break
+        }
+        guard let (n, rest) = target(tree, tok) else { return "err no such element\n" }
+        var err: AXError, via = "AXValue", acted = n
+        if tok[0] == "press" {
+            (err, acted, via) = tree.activate(n)
+        } else {
+            err = AXUIElementSetAttributeValue(n.el, "AXValue" as CFString, (tok.count > rest ? tok[rest] : "") as CFString)
+        }
+        body = [err == .success ? "\(tok[0]) ok \(via) \(acted.line)" : "err \(tok[0]) \(n.id) \(via) AXError \(err.rawValue)"]
     case "find":
         guard tok.count >= 2 else { return "err usage: find [role] \"text\"\n" }
         let role = tok.count >= 3 ? tok[1] : nil
@@ -309,9 +359,17 @@ case "bench":
     bench(attach(target, web: web), n: n, watch: watch)
 case "serve":
     let web = flag("--web")
-    guard let target = args.first else { die("usage: odax serve <app> [--web] [--sock path]") }
+    acting = flag("--act")
+    let window = option("--window", "")
+    guard let target = args.first else { die("usage: odax serve <app> [--web] [--act] [--window TITLE] [--sock path]") }
     let tree = attach(target, web: web)
     tree.build()
+    if !window.isEmpty {
+        guard let w = tree.nodes.values.first(where: { $0.role == "AXWindow" && $0.title == window }) else {
+            die("odax: no \(tree.name) window titled \(window)")
+        }
+        tree.scopeEl = w.el
+    }
     _ = tree.observe()
     serve(tree, sock: sock)
 case "pressbench":

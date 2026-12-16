@@ -104,6 +104,11 @@ final class AXTree {
     let app: AXUIElement
     private(set) var nodes: [Int: Node] = [:]
     private var byKey: [Key: Int] = [:]
+    /// When set, render, find and ref targets are confined to this element's subtree,
+    /// for example one window, so an agent cannot act on the user's other windows.
+    var scopeEl: AXUIElement?
+    var scopeId: Int? { scopeEl.flatMap { byKey[Key(el: $0)] } }
+    func inScope(_ id: Int) -> Bool { scopeId.map { isDescendant(id, of: $0) } ?? true }
     private var labelIndex: [String: Set<Int>] = [:]
     private var nextId = 1
     private(set) var rootId = 0
@@ -286,7 +291,7 @@ final class AXTree {
             if keep { out.append(String(repeating: " ", count: indent * 2) + n.line) }
             for c in n.children { visit(c, keep ? indent + 1 : indent) }
         }
-        visit(rootId, 0)
+        visit(scopeId ?? rootId, 0)
         return out
     }
 
@@ -340,7 +345,8 @@ final class AXTree {
 
     /// Lookup plus one live AX round trip to confirm the element still exists
     /// and to read its current frame. Stale hits refresh the parent and retry once.
-    func find(role: String?, text: String, within scope: Int? = nil) -> Hit? {
+    func find(role: String?, text: String, within: Int? = nil) -> Hit? {
+        let scope = within ?? scopeId
         let t0 = nowNs()
         guard var n = lookup(role: role, text: text, within: scope) else { return nil }
         let t1 = nowNs()
@@ -362,6 +368,30 @@ final class AXTree {
 
     /// Semantic press by element, no pointer movement. Returns the AX result.
     func press(_ n: Node) -> AXError { AXUIElementPerformAction(n.el, kAXPressAction as CFString) }
+
+    /// What a click on this element would do, without a pointer: AXPress, else AXOpen
+    /// (Finder sidebar cells, file icons), else select it. The action is often on a
+    /// neighbour of the labeled element: a static text inside a cell, or an icon group
+    /// whose image child opens. So the element is tried first, then its children, then
+    /// up to three ancestors.
+    func activate(_ n: Node) -> (AXError, Node, String) {
+        var candidates = [n] + n.children.compactMap { nodes[$0] }
+        var up = n.parent.flatMap { nodes[$0] }
+        for _ in 0..<3 { guard let u = up else { break }; candidates.append(u); up = u.parent.flatMap { nodes[$0] } }
+        for c in candidates where inScope(c.id) {
+            var names: CFArray?
+            AXUIElementCopyActionNames(c.el, &names)
+            let acts = (names as? [String]) ?? []
+            for a in [kAXPressAction as String, "AXOpen"] where acts.contains(a) {
+                return (AXUIElementPerformAction(c.el, a as CFString), c, a)
+            }
+            var settable: DarwinBoolean = false
+            if AXUIElementIsAttributeSettable(c.el, "AXSelected" as CFString, &settable) == .success, settable.boolValue {
+                return (AXUIElementSetAttributeValue(c.el, "AXSelected" as CFString, kCFBooleanTrue), c, "AXSelected")
+            }
+        }
+        return (.actionUnsupported, n, "none")
+    }
 
     // MARK: Change notifications
 

@@ -8,3 +8,4 @@ screenshots/
 .DS_Store
 *.jpg
 *.jpeg
+.agents/
