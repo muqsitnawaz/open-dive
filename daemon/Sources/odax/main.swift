@@ -9,6 +9,7 @@ import Foundation
 //                                                       long-running daemon; --window confines
 //                                                       render, find and actions to one window
 //   odax q      '<command>' [--sock ...]                one command to a daemon
+//   odax front                                          bundle id of the frontmost app
 //   odax qbench '<command>' [--n 200] [--sock ...]      socket round-trip timing
 //   odax pressbench <title> <other> [--n 40]            Finder only: AXPress back and
 //                                                       forward, timed to the AX change
@@ -98,12 +99,12 @@ func handleLine(_ tree: AXTree, _ line: String) -> String {
     switch tok.first ?? "" {
     case "get":
         guard let (n, _) = target(tree, tok) else { return "err no such element\n" }
-        if let v = fetchAttrs(n.el) { _ = n.apply(v) }
+        tree.refreshAttrs(n.id)
         body = [n.line]
     case "press", "set", "settle":
         guard acting else { return "err actions are off, serve with --act\n" }
         if tok[0] == "settle" {
-            let quiet = UInt64(min(Int(tok.count > 1 ? tok[1] : "") ?? 30, 1000)) * 1_000_000
+            let quiet = UInt64(max(0, min(Int(tok.count > 1 ? tok[1] : "") ?? 30, 1000))) * 1_000_000
             let start = nowNs()
             while nowNs() - max(start, tree.lastNotifyAt) < quiet && nowNs() - start < 1_000_000_000 {
                 CFRunLoopRunInMode(.defaultMode, 0.001, true)
@@ -367,8 +368,9 @@ case "serve":
     let tree = attach(target, web: web)
     tree.build()
     if !window.isEmpty {
-        guard let w = tree.nodes.values.first(where: { $0.role == "AXWindow" && $0.title == window }) else {
-            die("odax: no \(tree.name) window titled \(window)")
+        let matches = tree.nodes.values.filter { $0.role == "AXWindow" && $0.title == window }
+        guard matches.count == 1, let w = matches.first else {
+            die("odax: \(matches.count) \(tree.name) windows titled \(window), need exactly one")
         }
         tree.scopeEl = w.el
     }
@@ -380,6 +382,9 @@ case "pressbench":
     guard args.count >= 2 else { die("usage: odax pressbench <window title> <other title> [--n 40], Finder only") }
     let tree = attach("com.apple.finder", web: false)
     pressbench(tree, window: args[0], other: args[1], n: n)
+case "front":
+    // Bundle id of the frontmost app, for drivers that must not type into the wrong one.
+    print(NSWorkspace.shared.frontmostApplication?.bundleIdentifier ?? "")
 case "q":
     guard let c = args.first else { die("usage: odax q '<command>'") }
     guard let r = query(c, sock: sock) else { die("odax: no daemon on \(sock)") }

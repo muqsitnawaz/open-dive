@@ -2,9 +2,10 @@
 """
 h2h: the same tasks, the same Mac, the same stopwatch, for every contestant.
 
-A read-only odax daemon watches the task's app. The clock starts when the
-goal is submitted and stops when the task's expected text appears in the
-app's accessibility tree, so no contestant grades itself. First change is the
+An odax daemon watches the task's app; it presses only to reset the task's
+starting state before the clock starts. The clock starts when the goal is
+submitted and stops when the task's expected text appears in the app's
+accessibility tree, so no contestant grades itself. First change is the
 first moment the tree differs from the starting state.
 
 Contestants:
@@ -12,9 +13,11 @@ Contestants:
   computer  computer-cli's own loop, `computer run` (needs the app allow-listed
             for computer-cli and ANTHROPIC_API_KEY)
   skydive   OpenAI Skydive in the ChatGPT Mac app: posts its launcher hotkey,
-            types the goal and presses Return. It takes the keyboard, so it
-            refuses to start unless the Mac has been idle for --idle seconds,
-            and stops if anyone touches the mouse or keyboard mid-run.
+            checks that a Skydive process is now frontmost, then types the
+            goal and presses Return. It takes the keyboard, so it refuses to
+            start unless the Mac has been idle for --idle seconds. There is
+            no mid-run abort from this script; Skydive's own stop (Esc twice,
+            or moving the mouse) is the way to interrupt it.
 
     secrets exec cerebras.ai -- python3 agent/h2h.py --contestant odrun --only calc
     python3 agent/h2h.py --contestant skydive --only calc-mul
@@ -24,6 +27,7 @@ import argparse
 import ctypes
 import ctypes.util
 import json
+import os
 import re
 import subprocess
 import sys
@@ -76,7 +80,7 @@ def type_text(text):
 
 
 class Watch:
-    """Polls a read-only odax render until the expected text shows up."""
+    """Polls the odax render until the expected text shows up."""
 
     def __init__(self, odax, expect):
         self.odax, self.expect = odax, re.compile(expect)
@@ -92,7 +96,7 @@ class Watch:
             if self.expect.search(tree):
                 return {"pass": True, "total_s": round(now - t0, 3), "first_change_s": first and round(first, 3)}
             if abort and abort():
-                return {"pass": False, "aborted": "user input", "total_s": round(now - t0, 3)}
+                return {"pass": False, "aborted": True, "total_s": round(now - t0, 3)}
             time.sleep(0.02)
         return {"pass": False, "timeout_s": timeout, "first_change_s": first and round(first, 3)}
 
@@ -110,34 +114,43 @@ def contestant_computer(task, odax, args):
     cmd = ["computer", "run", "--bundle", BUNDLES[task["app"]], "--task", task["goal"],
            "--model", args.computer_model, "--json"]
     t0 = time.perf_counter()
-    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-    res = w.until(t0, args.timeout, abort=lambda: proc.poll() is not None and not w.expect.search(odax.render(400)))
-    res["exit_s"] = round(time.perf_counter() - t0, 3) if proc.poll() is not None else None
-    if proc.poll() is None:
-        proc.wait(timeout=args.timeout)
+    proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+    try:
+        def exited():
+            if proc.poll() is None:
+                return False
+            odax.q("settle 200")  # let the last action reach the tree before calling it a miss
+            return not w.expect.search(odax.render(400))
+        res = w.until(t0, args.timeout, abort=exited)
+        if res.get("aborted"):
+            res["aborted"] = "computer run exited without the expected result"
+    finally:
+        if proc.poll() is None:
+            proc.kill()
+        proc.wait()
     res["exit"] = proc.returncode
     res["stderr"] = proc.stderr.read()[-300:]
     return res
 
 
+SKYDIVE = "com.openai.sky.dive"
+
+
 def contestant_skydive(task, odax, args):
     idle = idle_seconds()
     if idle < args.idle:
-        raise SystemExit(f"skydive: the Mac was used {idle:.0f}s ago; it takes the keyboard, so it needs "
-                         f"{args.idle}s idle. Rerun when nobody is at the keyboard.")
+        return {"pass": False, "skipped": f"Mac used {idle:.0f}s ago, needs {args.idle:.0f}s idle"}
     w = Watch(odax, task["expect"])
     key(SPACE, OPTION | SHIFT)
     time.sleep(args.launcher_wait)
+    front = subprocess.run([str(odrun.ODAX), "front"], capture_output=True, text=True).stdout.strip()
+    if not front.startswith(SKYDIVE):
+        # The launcher did not take focus: typing now would land in whatever app is in front.
+        return {"pass": False, "skipped": f"launcher not frontmost, frontmost is {front or 'unknown'}"}
     type_text(task["goal"])
-    last_post = time.perf_counter()
     key(RETURN)
     t0 = time.perf_counter()
-    # Skydive moves the pointer and types, which also resets the idle clock; only a
-    # long untouched stretch before the run proves nobody was there, so mid-run
-    # aborts are left to Skydive's own instant stop (Esc twice, or moving the mouse).
-    res = w.until(t0, args.timeout)
-    res["typed_s"] = round(t0 - last_post, 3)
-    return res
+    return w.until(t0, args.timeout)
 
 
 def main():
@@ -155,6 +168,8 @@ def main():
     ap.add_argument("--out")
     args = ap.parse_args()
     if args.contestant == "odrun":
+        if "CEREBRAS_API_KEY" not in os.environ:
+            raise SystemExit("run under: secrets exec cerebras.ai -- python3 agent/h2h.py ...")
         odrun.MODEL.connect()
 
     tasks = [t for t in json.loads(Path(args.tasks).read_text()) if not args.only or re.search(args.only, t["id"])]
@@ -171,11 +186,13 @@ def main():
                 r.update(id=task["id"], rep=i, contestant=args.contestant)
                 print(json.dumps(r), flush=True)
                 results.append(r)
+                if "skipped" in r and args.contestant == "skydive":
+                    break
     finally:
         for d in daemons.values():
             d.close()
-    if args.out:
-        Path(args.out).write_text(json.dumps(results, indent=1))
+        if args.out:
+            Path(args.out).write_text(json.dumps(results, indent=1))
 
 
 if __name__ == "__main__":

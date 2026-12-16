@@ -108,7 +108,12 @@ final class AXTree {
     /// for example one window, so an agent cannot act on the user's other windows.
     var scopeEl: AXUIElement?
     var scopeId: Int? { scopeEl.flatMap { byKey[Key(el: $0)] } }
-    func inScope(_ id: Int) -> Bool { scopeId.map { isDescendant(id, of: $0) } ?? true }
+    /// Fails closed: once a scope is set, a vanished scope window matches nothing.
+    var scopeLost: Bool { scopeEl != nil && scopeId == nil }
+    func inScope(_ id: Int) -> Bool {
+        guard scopeEl != nil else { return true }
+        return scopeId.map { isDescendant(id, of: $0) } ?? false
+    }
     private var labelIndex: [String: Set<Int>] = [:]
     private var nextId = 1
     private(set) var rootId = 0
@@ -222,7 +227,7 @@ final class AXTree {
     }
 
     /// Attribute-only refresh for value and title changes.
-    private func refreshAttrs(_ id: Int) -> [String] {
+    func refreshAttrs(_ id: Int) -> [String] {
         guard let n = nodes[id] else { return [] }
         guard let v = fetchAttrs(n.el) else { return refreshParent(of: id) }
         let oldLabel = n.label
@@ -291,6 +296,7 @@ final class AXTree {
             if keep { out.append(String(repeating: " ", count: indent * 2) + n.line) }
             for c in n.children { visit(c, keep ? indent + 1 : indent) }
         }
+        if scopeLost { return ["scope window is gone"] }
         visit(scopeId ?? rootId, 0)
         return out
     }
@@ -346,6 +352,7 @@ final class AXTree {
     /// Lookup plus one live AX round trip to confirm the element still exists
     /// and to read its current frame. Stale hits refresh the parent and retry once.
     func find(role: String?, text: String, within: Int? = nil) -> Hit? {
+        if scopeLost { return nil }
         let scope = within ?? scopeId
         let t0 = nowNs()
         guard var n = lookup(role: role, text: text, within: scope) else { return nil }

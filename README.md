@@ -224,7 +224,9 @@ Experiment 8 has the details.
   far under that once the plan streams (about 10ms per press after the
   first). Per task, the first press waits for the model, 0.4s to 0.6s.
 - `agent/h2h.py` runs the same tasks against Skydive and `computer run`
-  with one shared AX stopwatch. No Skydive number yet, see experiment 8.
+  with one shared AX stopwatch. The Skydive driver types only after
+  checking that Skydive is frontmost. No Skydive number yet, see
+  experiment 8.
 
 ```bash
 swift build -c release --package-path daemon
