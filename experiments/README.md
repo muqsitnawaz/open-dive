@@ -72,3 +72,42 @@ sub-second see-to-click loop this project is aiming at, so the next
 work is latency: smaller crops, faster providers, and using the
 Accessibility tree to avoid asking the model at all when the element
 is already known.
+
+### Experiment 3: Cerebras speed test, same targets (2026-12-15)
+
+Same screenshot setup and same two targets as experiment 2, now via
+Cerebras `inkling-2-small` with the key from `secrets exec cerebras.ai`.
+Exactly two API calls were made, one per target, with no retries.
+Screenshot: `experiments/screenshot-exp3.jpg`, 1800x1169, not committed.
+Token counts were not returned by the grounding script, so cost per call
+was not recorded.
+
+Target A: the Star button in the repo header.
+
+- Predicted center: x=858, y=183, confidence 0.95
+- Accessibility ground truth: bounds [1508, 201, 88, 28] pixels,
+  center x=862, y=184 normalized
+- Error: dx=-4, dy=-1, about 4 normalized units. Inside the bounds.
+- Latency: 1.722s API, 2.150s total including secrets injection
+- OpenRouter comparison: 7.4s total in experiment 2, so about 3.4x
+  faster end to end on this run
+- Actions per minute upper bound: about 35 by API time, about 28 by
+  total time, before click execution and verification
+
+Target B: the Wiki link in the repo navigation bar.
+
+- Predicted center: x=505, y=134, confidence 0.95
+- Accessibility ground truth: bounds [865, 141, 70, 32] pixels,
+  center x=500, y=134 normalized
+- Error: dx=+5, dy=0, about 5 normalized units. Inside the bounds.
+- Latency: 0.940s API, 1.390s total including secrets injection
+- OpenRouter comparison: 3.4s total in experiment 2, so about 2.4x
+  faster end to end on this run
+- Actions per minute upper bound: about 64 by API time, about 43 by
+  total time, before click execution and verification
+
+Takeaway: Cerebras cut total latency from 3.4 to 7.4s down to 1.4 to
+2.2s on the same targets, with similar grounding error. That is a real
+improvement and still far from a sub-second see-to-click loop. Next
+latency work is smaller crops, downscaled frames, and using the
+Accessibility tree to skip the model call when the element is known.

@@ -132,9 +132,10 @@ python3 experiments/grounding.py screenshot.png "the Send button"
 
 ## Grounding results so far
 
-Two runs on 2026-12-15, Inkling 2 Small via OpenRouter, scored against
-Accessibility bounds from computer-cli. Full detail in
-`experiments/README.md`.
+Runs on 2026-12-15, Inkling 2 Small, scored against Accessibility
+bounds from computer-cli. Experiments 1 and 2 used OpenRouter.
+Experiment 3 repeated the experiment 2 targets via Cerebras, exactly
+two API calls. Full detail in `experiments/README.md`.
 
 - Experiment 1, File menu in the macOS menu bar: predicted 79,16 vs
   ground truth 79,17. Error about 1 normalized unit, 5.3s.
@@ -142,8 +143,15 @@ Accessibility bounds from computer-cli. Full detail in
   predicted 858,185 vs ground truth 862,184. Error about 4 normalized
   units, 7.4s. The Wiki link in the same page: predicted 506,134 vs
   ground truth 500,134. Error about 6 normalized units, 3.4s.
+- Experiment 3, same targets via Cerebras: Star predicted 858,183 vs
+  ground truth 862,184, error about 4 normalized units, 1.722s API and
+  2.150s total. Wiki predicted 505,134 vs ground truth 500,134, error
+  about 5 normalized units, 0.940s API and 1.390s total. That is about
+  3.4x and 2.4x faster end to end than experiment 2. Token counts were
+  not returned, so cost per call was not recorded.
 
-Accuracy looks usable. Latency does not, yet.
+Accuracy looks usable. Cerebras latency is much better and still not
+sub-second end to end, yet.
 
 ## Roadmap
 
