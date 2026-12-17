@@ -66,7 +66,7 @@ model loop on top.
 
 ### Measured on the author's laptop, 2026-12-15
 
-M5 Max, macOS 26.4. 300 targeted finds per app, cycling through up to
+Apple Silicon. 300 targeted finds per app, cycling through up to
 40 labeled interactive elements per app.
 
 | App | Nodes | Cold full walk | find p50 | find p95 | find max | Hits |

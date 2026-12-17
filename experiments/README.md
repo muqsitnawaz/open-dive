@@ -29,13 +29,13 @@ the streaming harness.
 ### Experiment 1: macOS menu bar (2026-12-15)
 
 - Model: Thinking Machines Lab Inkling 2 Small (`thinkingmachines/inkling-2-small`)
-- Provider: OpenRouter, using the existing key via `secrets exec openrouter.ai`
+- Provider: OpenRouter, with the API key from the environment
 - Screenshot: whole display on the author's laptop, 1800x1169, frontmost app ChatGPT
 - Target: the File menu in the top menu bar
 - Predicted center: x=79, y=16 (normalized 0-1000), confidence 0.98
 - Accessibility ground truth: bounds [122, 0, 42, 39], center x=79, y=17
 - Error: about 1 normalized unit. Inside the element bounds.
-- Latency: 5.3s total, including secrets injection and the API call
+- Latency: 5.3s total, including key loading and the API call
 - Nothing was clicked. The screenshot was not committed.
 
 ### Experiment 2: small elements inside a web page (2026-12-15)
@@ -54,7 +54,7 @@ page, next to Fork and Watch.
 - Accessibility ground truth: bounds [1508, 201, 88, 28] pixels,
   center x=862, y=184 normalized
 - Error: dx=-4, dy=+1, about 4 normalized units. Inside the bounds.
-- Latency: 7.4s total, including secrets injection and the API call
+- Latency: 7.4s total, including key loading and the API call
 
 Target B: the Wiki link in the GitHub repository navigation bar,
 between Projects and Security.
@@ -63,7 +63,7 @@ between Projects and Security.
 - Accessibility ground truth: bounds [865, 141, 70, 32] pixels,
   center x=500, y=134 normalized
 - Error: dx=+6, dy=0, about 6 normalized units. Inside the bounds.
-- Latency: 3.4s total, including secrets injection and the API call
+- Latency: 3.4s total, including key loading and the API call
 
 Takeaway so far: sampled frame grounding with Inkling 2 Small is
 accurate enough to land inside small in-page elements on these tests.
@@ -76,7 +76,7 @@ is already known.
 ### Experiment 3: Cerebras speed test, same targets (2026-12-15)
 
 Same screenshot setup and same two targets as experiment 2, now via
-Cerebras `inkling-2-small` with the key from `secrets exec cerebras.ai`.
+Cerebras `inkling-2-small` with the API key from the environment.
 Exactly two API calls were made, one per target, with no retries.
 Screenshot: `experiments/screenshot-exp3.jpg`, 1800x1169, not committed.
 Token counts were not returned by the grounding script, so cost per call
@@ -88,7 +88,7 @@ Target A: the Star button in the repo header.
 - Accessibility ground truth: bounds [1508, 201, 88, 28] pixels,
   center x=862, y=184 normalized
 - Error: dx=-4, dy=-1, about 4 normalized units. Inside the bounds.
-- Latency: 1.722s API, 2.150s total including secrets injection
+- Latency: 1.722s API, 2.150s total including key loading
 - OpenRouter comparison: 7.4s total in experiment 2, so about 3.4x
   faster end to end on this run
 - Actions per minute upper bound: about 35 by API time, about 28 by
@@ -100,7 +100,7 @@ Target B: the Wiki link in the repo navigation bar.
 - Accessibility ground truth: bounds [865, 141, 70, 32] pixels,
   center x=500, y=134 normalized
 - Error: dx=+5, dy=0, about 5 normalized units. Inside the bounds.
-- Latency: 0.940s API, 1.390s total including secrets injection
+- Latency: 0.940s API, 1.390s total including key loading
 - OpenRouter comparison: 3.4s total in experiment 2, so about 2.4x
   faster end to end on this run
 - Actions per minute upper bound: about 64 by API time, about 43 by
@@ -355,7 +355,7 @@ It refuses to start unless the Mac has been idle for 60s, and has no
 mid-run abort of its own: Skydive's stop (Esc twice, or moving the mouse)
 interrupts it. One attempt on `calc-mul` timed out at 120s with no change
 in Calculator: Skydive was showing a macOS prompt, "Allow Skydive to find
-devices on local networks?", which is the owner's decision and was left
+devices on local networks?", which needs a person to answer and was left
 unanswered. No Skydive number yet. `computer run` (computer-cli's own
 loop) is wired as a third contestant but Calculator and Finder are not
 on its app allowlist yet.
@@ -423,9 +423,9 @@ Results in `experiments/results-exp10.json`.
 That is one passing Skydive run. The rest of the attempts did not produce
 a number, and each failure is recorded:
 
-- Speech played into wired EarPods, the default output, so Skydive's mic
-  (the MacBook Pro Microphone) never heard it. Two runs, no change in 90s.
-- `say -a "MacBook Pro Speakers"` aborts inside `say`; the numeric device
+- Speech played into wired headphones, the default output, so Skydive's
+  mic (the built-in microphone) never heard it. Two runs, no change in 90s.
+- `say -a` with a device name aborts inside `say`; the numeric device
   id works, so the driver resolves the name through `say -a ?`.
 - A run over the six Calculator tasks got through three before stopping.
   17 x 23 changed the tree at once but never showed 391, 12345 x 6789

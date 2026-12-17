@@ -129,8 +129,8 @@ Current loop: full screenshot, one API call, parse JSON, done. 3.4s to
    per-call connection and auth overhead saves real milliseconds.
 9. Local Mini for the hot path. Inkling 2 Mini locally removes network
    round trip entirely for simple grounding, with Cerebras as the
-   escalation path for hard frames. Measure Mini on the author's laptop
-   and on DGX Spark.
+   escalation path for hard frames. Measure Mini on a laptop and on a
+   local GPU machine.
 10. Voice in parallel, never in series. Streaming speech-to-text runs
     alongside the vision loop, and partial transcripts steer the goal
     mid-task. The user should never wait for transcription to finish
@@ -162,17 +162,17 @@ live.
 
 ## Milestones
 
-- Week 1 (by 2026-12-22): Cerebras key live, Exp 2 rerun on Cerebras,
+- Step 1: Cerebras key live, Exp 2 rerun on Cerebras,
   frame downscale sweep, latency breakdown logging. Publish numbers.
-- Week 2 (by 2026-12-29): AX-first router, diff-frame sampler at 2 to
+- Step 2: AX-first router, diff-frame sampler at 2 to
   5 fps, crop grounding, streaming output with coordinates first.
   First multi-step task end to end on the author's laptop, with confirmation gates.
-- Week 3 (by 2027-01-05): overlay window (circles, arrows, notes),
+- Step 3: overlay window (circles, arrows, notes),
   instant stop, action log with replay, voice steering via streaming
   STT. OSWorld 20-task run published.
-- Week 4 (by 2027-01-12): local Inkling 2 Mini hot path, Windows over
+- Step 4: local Inkling 2 Mini hot path, Windows over
   SSH and VNC targets, fleet mode across several Macs, cost per
-  task dashboard. Public launch post with head-to-head video.
+  task dashboard.
 
 ## Risks
 
@@ -201,7 +201,7 @@ live.
 5. Multi-step loop with confirmation gates and action log.
 6. Overlay window and instant stop.
 7. OSWorld 20-task harness and published results.
-8. Local Mini evaluation on the author's laptop and DGX Spark.
+8. Local Mini evaluation on a laptop and a local GPU machine.
 
 Win condition: a developer can clone OpenDive, point it at Cerebras
 or a local model, and run a real task on their Mac in under five
