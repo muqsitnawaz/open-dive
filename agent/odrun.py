@@ -160,6 +160,7 @@ def stream_lines(messages, model, effort, max_tokens):
 
 
 CMD = re.compile(r'^(press\s+(#\d+|[A-Za-z]+\s+"[^"]*")|(set|type)\s+(#\d+|[A-Za-z]+\s+"[^"]*")\s+"[^"]*"(\s+enter)?)$')
+SPACED_ROLE = re.compile(r'^(press|set|type)\s+([A-Za-z]+(?: [A-Za-z]+)+)\s+"')  # `text field "x"` means textField
 EXPECT = re.compile(r'^expect\s+"(.*)"$')
 
 
@@ -191,6 +192,8 @@ def run(app, goal, model, effort, max_turns=4, max_tokens=2048, odax=None, windo
                     if not line:
                         continue
                     reply.append(line)
+                    if m := SPACED_ROLE.match(line):
+                        line = f'{m[1]} {m[2].replace(" ", "")} "' + line[m.end():]
                     if m := EXPECT.match(line):
                         expect = m[1]
                     elif CMD.match(line):
