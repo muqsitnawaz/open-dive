@@ -139,7 +139,10 @@ SKYDIVE = "com.openai.sky.dive"
 
 
 def focused_app():
-    return subprocess.run([str(odrun.ODAX), "focus"], capture_output=True, text=True).stdout.strip()
+    r = subprocess.run([str(odrun.ODAX), "focus"], capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit(r.stderr.strip())
+    return r.stdout.strip()
 
 
 def skydive_windows():
@@ -175,7 +178,11 @@ def contestant_skydive(task, odax, args):
         else:
             state = "no launcher window appeared"
         return {"pass": False, "skipped": f"Skydive did not take keyboard focus ({focused_app() or 'unknown'} has it), {state}"}
-    type_text(task["goal"])
+    goal = task["goal"]
+    for i in range(0, len(goal), 8):  # a focus change can leak at most one chunk
+        if not focused_app().startswith(SKYDIVE):
+            return {"pass": False, "skipped": "Skydive lost keyboard focus while typing, Return not pressed"}
+        type_text(goal[i:i + 8])
     if not focused_app().startswith(SKYDIVE):
         return {"pass": False, "skipped": "Skydive lost keyboard focus while typing, Return not pressed"}
     key(RETURN)
