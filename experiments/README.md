@@ -350,7 +350,7 @@ Skydive head to head: `agent/h2h.py` times every contestant with the same
 AX watcher (it presses only to reset a task's starting state, before the
 clock starts), from goal submit to the expected text appearing. The
 Skydive driver posts its launcher hotkey (Option+Shift+Space), checks that
-a Skydive process is frontmost, then types the goal and presses Return.
+Skydive has keyboard focus, then types the goal and presses Return.
 It refuses to start unless the Mac has been idle for 60s, and has no
 mid-run abort of its own: Skydive's stop (Esc twice, or moving the mouse)
 interrupts it. One attempt on `calc-mul` timed out at 120s with no change

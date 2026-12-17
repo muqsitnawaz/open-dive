@@ -13,9 +13,11 @@ Contestants:
   computer  computer-cli's own loop, `computer run` (needs the app allow-listed
             for computer-cli and ANTHROPIC_API_KEY)
   skydive   OpenAI Skydive in the ChatGPT Mac app: posts its launcher hotkey,
-            checks that a Skydive process is now frontmost, then types the
-            goal and presses Return. It takes the keyboard, so it refuses to
-            start unless the Mac has been idle for --idle seconds. There is
+            checks that Skydive now has keyboard focus, then types the goal
+            and presses Return. Without focus it posts the hotkey again to
+            close the launcher and stops. It takes the keyboard, so it refuses
+            to start unless the Mac has been idle for --idle seconds; the check
+            runs once per session, since Skydive's own input resets the clock. There is
             no mid-run abort from this script; Skydive's own stop (Esc twice,
             or moving the mouse) is the way to interrupt it.
 
@@ -136,17 +138,24 @@ def contestant_computer(task, odax, args):
 SKYDIVE = "com.openai.sky.dive"
 
 
+def focused_app():
+    return subprocess.run([str(odrun.ODAX), "focus"], capture_output=True, text=True).stdout.strip()
+
+
 def contestant_skydive(task, odax, args):
-    idle = idle_seconds()
-    if idle < args.idle:
-        return {"pass": False, "skipped": f"Mac used {idle:.0f}s ago, needs {args.idle:.0f}s idle"}
+    if not args.idle_checked:
+        idle = idle_seconds()
+        if idle < args.idle:
+            return {"pass": False, "skipped": f"Mac used {idle:.0f}s ago, needs {args.idle:.0f}s idle"}
+        args.idle_checked = True
     w = Watch(odax, task["expect"])
     key(SPACE, OPTION | SHIFT)
     time.sleep(args.launcher_wait)
-    front = subprocess.run([str(odrun.ODAX), "front"], capture_output=True, text=True).stdout.strip()
-    if not front.startswith(SKYDIVE):
-        # The launcher did not take focus: typing now would land in whatever app is in front.
-        return {"pass": False, "skipped": f"launcher not frontmost, frontmost is {front or 'unknown'}"}
+    focus = focused_app()
+    if not focus.startswith(SKYDIVE):
+        # Typing now would land in whatever app has focus. Toggle the launcher shut again.
+        key(SPACE, OPTION | SHIFT)
+        return {"pass": False, "skipped": f"Skydive did not take keyboard focus, {focus or 'unknown'} has it"}
     type_text(task["goal"])
     key(RETURN)
     t0 = time.perf_counter()
@@ -167,6 +176,7 @@ def main():
     ap.add_argument("--computer-model", default="claude-sonnet-5-5")
     ap.add_argument("--out")
     args = ap.parse_args()
+    args.idle_checked = False
     if args.contestant == "odrun":
         if "CEREBRAS_API_KEY" not in os.environ:
             raise SystemExit("run under: secrets exec cerebras.ai -- python3 agent/h2h.py ...")
@@ -186,8 +196,8 @@ def main():
                 r.update(id=task["id"], rep=i, contestant=args.contestant)
                 print(json.dumps(r), flush=True)
                 results.append(r)
-                if "skipped" in r and args.contestant == "skydive":
-                    break
+                if "skipped" in r:
+                    return
     finally:
         for d in daemons.values():
             d.close()
