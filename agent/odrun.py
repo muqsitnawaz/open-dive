@@ -44,7 +44,6 @@ Reply with command lines only, one per line, no prose, no code fences:
   done                      the goal is complete
   fail REASON               the goal cannot be done
 Copy ROLE without the AX prefix and LABEL exactly as the tree shows it.
-If the label is empty, write the element's REF instead, e.g. press #42.
 Plan every press needed for the goal in this one reply, in order. Commands run
 the instant each line arrives, and the app reacts exactly as it would to a
 person pressing the same controls. Before `done`, give one `expect` line with

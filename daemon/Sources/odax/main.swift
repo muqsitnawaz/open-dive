@@ -27,7 +27,8 @@ import Foundation
 //   type TARGET "text" [enter]
 //                        focus the element and type real keystrokes to this app only
 //                        (web inputs ignore AXValue); `enter` presses Return after
-// TARGET is `#REF` or `ROLE "LABEL"` (exact label first, then substring, as find).
+// TARGET is `#REF` or `ROLE "LABEL"` (exact label first, then substring, as find;
+// `ROLE ""` is the first unlabeled element of that role).
 //   settle MS            run the observer until no AX change for MS (max 1s), then flush
 // Several commands may be sent at once, one per line; replies are concatenated.
 
