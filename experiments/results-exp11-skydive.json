@@ -1,0 +1,146 @@
+[
+ {
+  "pass": true,
+  "total_s": 1.181,
+  "first_change_s": 1.023,
+  "id": "calc-mul",
+  "rep": 0,
+  "contestant": "skydive"
+ },
+ {
+  "pass": true,
+  "total_s": 1.172,
+  "first_change_s": 1.003,
+  "id": "calc-mul",
+  "rep": 1,
+  "contestant": "skydive"
+ },
+ {
+  "pass": true,
+  "total_s": 0.453,
+  "first_change_s": 0.284,
+  "id": "calc-mul",
+  "rep": 2,
+  "contestant": "skydive"
+ },
+ {
+  "pass": true,
+  "total_s": 0.498,
+  "first_change_s": 0.001,
+  "id": "calc-big",
+  "rep": 0,
+  "contestant": "skydive"
+ },
+ {
+  "pass": true,
+  "total_s": 0.64,
+  "first_change_s": 0.001,
+  "id": "calc-big",
+  "rep": 1,
+  "contestant": "skydive"
+ },
+ {
+  "pass": true,
+  "total_s": 0.301,
+  "first_change_s": 0.001,
+  "id": "calc-big",
+  "rep": 2,
+  "contestant": "skydive"
+ },
+ {
+  "pass": true,
+  "total_s": 0.304,
+  "first_change_s": 0.001,
+  "id": "calc-paren",
+  "rep": 0,
+  "contestant": "skydive"
+ },
+ {
+  "pass": true,
+  "total_s": 0.571,
+  "first_change_s": 0.003,
+  "id": "calc-paren",
+  "rep": 1,
+  "contestant": "skydive"
+ },
+ {
+  "pass": true,
+  "total_s": 0.639,
+  "first_change_s": 0.001,
+  "id": "calc-paren",
+  "rep": 2,
+  "contestant": "skydive"
+ },
+ {
+  "pass": true,
+  "total_s": 0.501,
+  "first_change_s": 0.001,
+  "id": "calc-decimal",
+  "rep": 0,
+  "contestant": "skydive"
+ },
+ {
+  "pass": true,
+  "total_s": 0.502,
+  "first_change_s": 0.001,
+  "id": "calc-decimal",
+  "rep": 1,
+  "contestant": "skydive"
+ },
+ {
+  "pass": true,
+  "total_s": 0.219,
+  "first_change_s": 0.001,
+  "id": "calc-decimal",
+  "rep": 2,
+  "contestant": "skydive"
+ },
+ {
+  "pass": true,
+  "total_s": 0.998,
+  "first_change_s": 0.762,
+  "id": "calc-neg",
+  "rep": 0,
+  "contestant": "skydive"
+ },
+ {
+  "pass": true,
+  "total_s": 1.284,
+  "first_change_s": 1.042,
+  "id": "calc-neg",
+  "rep": 1,
+  "contestant": "skydive"
+ },
+ {
+  "pass": true,
+  "total_s": 0.966,
+  "first_change_s": 0.73,
+  "id": "calc-neg",
+  "rep": 2,
+  "contestant": "skydive"
+ },
+ {
+  "pass": true,
+  "total_s": 7.214,
+  "first_change_s": 0.001,
+  "id": "calc-pow",
+  "rep": 0,
+  "contestant": "skydive"
+ },
+ {
+  "pass": true,
+  "total_s": 7.06,
+  "first_change_s": 0.001,
+  "id": "calc-pow",
+  "rep": 1,
+  "contestant": "skydive"
+ },
+ {
+  "pass": true,
+  "total_s": 5.344,
+  "first_change_s": 0.001,
+  "id": "calc-pow",
+  "rep": 2,
+  "contestant": "skydive"
+ }
+]

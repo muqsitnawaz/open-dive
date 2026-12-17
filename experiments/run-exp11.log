@@ -1,0 +1,36 @@
+{"pass": true, "total_s": 1.181, "first_change_s": 1.023, "id": "calc-mul", "rep": 0, "contestant": "skydive"}
+{"pass": true, "total_s": 1.172, "first_change_s": 1.003, "id": "calc-mul", "rep": 1, "contestant": "skydive"}
+{"pass": true, "total_s": 0.453, "first_change_s": 0.284, "id": "calc-mul", "rep": 2, "contestant": "skydive"}
+{"pass": true, "total_s": 0.498, "first_change_s": 0.001, "id": "calc-big", "rep": 0, "contestant": "skydive"}
+{"pass": true, "total_s": 0.64, "first_change_s": 0.001, "id": "calc-big", "rep": 1, "contestant": "skydive"}
+{"pass": true, "total_s": 0.301, "first_change_s": 0.001, "id": "calc-big", "rep": 2, "contestant": "skydive"}
+{"pass": true, "total_s": 0.304, "first_change_s": 0.001, "id": "calc-paren", "rep": 0, "contestant": "skydive"}
+{"pass": true, "total_s": 0.571, "first_change_s": 0.003, "id": "calc-paren", "rep": 1, "contestant": "skydive"}
+{"pass": true, "total_s": 0.639, "first_change_s": 0.001, "id": "calc-paren", "rep": 2, "contestant": "skydive"}
+{"pass": true, "total_s": 0.501, "first_change_s": 0.001, "id": "calc-decimal", "rep": 0, "contestant": "skydive"}
+{"pass": true, "total_s": 0.502, "first_change_s": 0.001, "id": "calc-decimal", "rep": 1, "contestant": "skydive"}
+{"pass": true, "total_s": 0.219, "first_change_s": 0.001, "id": "calc-decimal", "rep": 2, "contestant": "skydive"}
+{"pass": true, "total_s": 0.998, "first_change_s": 0.762, "id": "calc-neg", "rep": 0, "contestant": "skydive"}
+{"pass": true, "total_s": 1.284, "first_change_s": 1.042, "id": "calc-neg", "rep": 1, "contestant": "skydive"}
+{"pass": true, "total_s": 0.966, "first_change_s": 0.73, "id": "calc-neg", "rep": 2, "contestant": "skydive"}
+{"pass": true, "total_s": 7.214, "first_change_s": 0.001, "id": "calc-pow", "rep": 0, "contestant": "skydive"}
+{"pass": true, "total_s": 7.06, "first_change_s": 0.001, "id": "calc-pow", "rep": 1, "contestant": "skydive"}
+{"pass": true, "total_s": 5.344, "first_change_s": 0.001, "id": "calc-pow", "rep": 2, "contestant": "skydive"}
+{"pass": true, "total_s": 0.432, "first_change_s": 0.359, "turns": 1, "actions": 6, "id": "calc-mul", "rep": 0, "contestant": "odrun"}
+{"pass": true, "total_s": 0.423, "first_change_s": 0.351, "turns": 1, "actions": 6, "id": "calc-mul", "rep": 1, "contestant": "odrun"}
+{"pass": true, "total_s": 0.413, "first_change_s": 0.348, "turns": 1, "actions": 6, "id": "calc-mul", "rep": 2, "contestant": "odrun"}
+{"pass": true, "total_s": 0.694, "first_change_s": 0.615, "turns": 1, "actions": 11, "id": "calc-big", "rep": 0, "contestant": "odrun"}
+{"pass": true, "total_s": 0.718, "first_change_s": 0.642, "turns": 1, "actions": 11, "id": "calc-big", "rep": 1, "contestant": "odrun"}
+{"pass": true, "total_s": 0.749, "first_change_s": 0.676, "turns": 1, "actions": 11, "id": "calc-big", "rep": 2, "contestant": "odrun"}
+{"pass": true, "total_s": 0.575, "first_change_s": 0.486, "turns": 1, "actions": 11, "id": "calc-paren", "rep": 0, "contestant": "odrun"}
+{"pass": true, "total_s": 0.623, "first_change_s": 0.516, "turns": 1, "actions": 11, "id": "calc-paren", "rep": 1, "contestant": "odrun"}
+{"pass": true, "total_s": 0.576, "first_change_s": 0.48, "turns": 1, "actions": 11, "id": "calc-paren", "rep": 2, "contestant": "odrun"}
+{"pass": true, "total_s": 0.882, "first_change_s": 0.782, "turns": 1, "actions": 12, "id": "calc-decimal", "rep": 0, "contestant": "odrun"}
+{"pass": true, "total_s": 0.756, "first_change_s": 0.66, "turns": 1, "actions": 12, "id": "calc-decimal", "rep": 1, "contestant": "odrun"}
+{"pass": true, "total_s": 0.763, "first_change_s": 0.667, "turns": 1, "actions": 12, "id": "calc-decimal", "rep": 2, "contestant": "odrun"}
+{"pass": true, "total_s": 0.475, "first_change_s": 0.405, "turns": 1, "actions": 8, "id": "calc-neg", "rep": 0, "contestant": "odrun"}
+{"pass": true, "total_s": 0.52, "first_change_s": 0.465, "turns": 1, "actions": 8, "id": "calc-neg", "rep": 1, "contestant": "odrun"}
+{"pass": true, "total_s": 0.533, "first_change_s": 0.462, "turns": 1, "actions": 8, "id": "calc-neg", "rep": 2, "contestant": "odrun"}
+{"pass": true, "total_s": 0.616, "first_change_s": 0.504, "turns": 1, "actions": 20, "id": "calc-pow", "rep": 0, "contestant": "odrun"}
+{"pass": true, "total_s": 0.614, "first_change_s": 0.507, "turns": 1, "actions": 20, "id": "calc-pow", "rep": 1, "contestant": "odrun"}
+{"pass": true, "total_s": 0.651, "first_change_s": 0.54, "turns": 1, "actions": 20, "id": "calc-pow", "rep": 2, "contestant": "odrun"}
