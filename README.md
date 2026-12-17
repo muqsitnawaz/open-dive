@@ -225,7 +225,7 @@ Experiment 8 has the details.
   first). Per task, the first press waits for the model, 0.4s to 0.6s.
 - `agent/h2h.py` runs the same tasks against Skydive and `computer run`
   with one shared AX stopwatch. The Skydive driver types only after
-  checking that Skydive is frontmost. No Skydive number yet, see
+  checking that Skydive has keyboard focus. No Skydive number yet, see
   experiment 8.
 
 ```bash

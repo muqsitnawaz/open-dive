@@ -9,7 +9,7 @@ import Foundation
 //                                                       long-running daemon; --window confines
 //                                                       render, find and actions to one window
 //   odax q      '<command>' [--sock ...]                one command to a daemon
-//   odax front                                          bundle id of the frontmost app
+//   odax focus                                          bundle id of the app that has keyboard focus
 //   odax qbench '<command>' [--n 200] [--sock ...]      socket round-trip timing
 //   odax pressbench <title> <other> [--n 40]            Finder only: AXPress back and
 //                                                       forward, timed to the AX change
@@ -382,9 +382,18 @@ case "pressbench":
     guard args.count >= 2 else { die("usage: odax pressbench <window title> <other title> [--n 40], Finder only") }
     let tree = attach("com.apple.finder", web: false)
     pressbench(tree, window: args[0], other: args[1], n: n)
-case "front":
-    // Bundle id of the frontmost app, for drivers that must not type into the wrong one.
-    print(NSWorkspace.shared.frontmostApplication?.bundleIdentifier ?? "")
+case "focus":
+    // Where keystrokes land right now, for drivers that must not type into the wrong app.
+    // Not the frontmost app: a non-activating panel (a launcher) can hold keyboard focus
+    // while another app stays frontmost.
+    var f: CFTypeRef?
+    var pid: pid_t = 0
+    _ = NSApplication.shared  // the system-wide focus query fails (-25204) without a window server connection
+    if AXUIElementCopyAttributeValue(AXUIElementCreateSystemWide(), "AXFocusedApplication" as CFString, &f) == .success,
+       let f, CFGetTypeID(f) == AXUIElementGetTypeID() {
+        AXUIElementGetPid(f as! AXUIElement, &pid)
+    }
+    print(NSRunningApplication(processIdentifier: pid)?.bundleIdentifier ?? "")
 case "q":
     guard let c = args.first else { die("usage: odax q '<command>'") }
     guard let r = query(c, sock: sock) else { die("odax: no daemon on \(sock)") }
