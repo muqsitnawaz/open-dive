@@ -226,9 +226,10 @@ Experiment 8 has the details.
 - Head to head on the same tasks and stopwatch (experiments 9 and 10):
   open-dive 18/18 at median 0.74s, computer-cli's `computer run` with
   Claude Sonnet 5.5 6/6 at median 5.45s (one run per task, 3.6x to 15.7x
-  slower). Skydive, driven by voice, finished 17 x 23 in 3.67s from the
-  end of speech against open-dive's 0.48s, but that is one passing run;
-  its other attempts did not finish.
+  slower). Skydive, driven by voice, completed three tasks: 17 x 23 in
+  3.67s and 12345 x 6789 in 2.58s from the end of speech, against
+  open-dive's 0.48s and 0.68s. Its third, 0.23s, came from acting while
+  the goal was still being spoken. Other attempts did not finish.
 
 ```bash
 swift build -c release --package-path daemon

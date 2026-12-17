@@ -441,3 +441,24 @@ Read it as: on the one task Skydive completed, open-dive finished in about
 an eighth of the time, while Skydive got its listening time for free.
 That is n=1 for Skydive. A fair Skydive number needs supervised runs, a
 person present and either speaking or watching, across all six tasks.
+
+Guarded batch, 2026-12-17 01:03 to 01:15 UTC: each task run alone, only
+after two idle minutes, with a confirmed stop after each.
+
+| Task | Skydive, voice, from end of speech | open-dive, median of 3 | computer-cli |
+|---|---|---|---|
+| 17 x 23 (earlier run) | 3.67s | 0.48s | 5.31s |
+| 12345 x 6789 | 2.58s (first change 1.88s) | 0.68s | 5.60s |
+| (125 + 375) / 4 | 0.23s (first change 0.001s) | 0.75s | 2.68s |
+
+The (125 + 375) / 4 number is not Skydive being faster. The spoken goal
+was a long sentence, Skydive started pressing keys while it was still
+being spoken, and the clock only starts when speech ends. It shows the
+streaming advantage of a voice session, not see-to-click speed. 17 x 23
+could not start a session in this batch, and Calculator had quit before
+the last three tasks, so they did not run. Skydive's main app had also
+exited by then.
+
+So Skydive completed three Calculator tasks in total. Where its time is
+comparable (17 x 23, 12345 x 6789), open-dive finished in about 13 to 26
+percent of Skydive's time.
