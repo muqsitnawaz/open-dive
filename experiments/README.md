@@ -490,7 +490,12 @@ the old paren task was most likely that false pass.
 | (3.75 + 4.5) x 2 | 0.76s | 0.50s | 3 of 3 | 6.0s |
 | 100 - 250 | 0.52s | 1.00s | 0 of 3 | 3.7s |
 | 2 to the 10th, keypad only | 0.62s | 7.06s | 3 of 3 | 4.8s |
-| All 18 runs | 18/18, p50 0.62s, p90 0.78s, max 0.88s | 18/18, p50 0.64s, p90 7.08s, max 7.21s | | |
+| All 18 runs | 18/18, p50 0.62s, p90 0.76s, max 0.88s | 18/18, p50 0.64s, p90 7.06s, max 7.21s | | |
+
+p90 is nearest rank (17th of 18). "Acted before speech ended" is inferred
+from a first AX change 0.001s to 0.003s after speech ended. The macOS 27
+layout is the only one run here; the checks still accept the older
+Calculator's layout, but that was not re-run.
 
 Read it as:
 
@@ -501,8 +506,11 @@ Read it as:
   Skydive's time.
 - On the long goals Skydive starts pressing keys while the goal is still
   being spoken, so most of its work is done before its clock starts.
-  There it finishes 0.2s to 0.3s sooner than open-dive, which only gets
-  the text once the sentence is complete.
+  It finishes 0.22s and 0.26s sooner on 12345 x 6789 and the decimal
+  task, ties on the paren task, and loses badly on 2 to the 10th.
+- The clocks are not symmetric: open-dive gets typed text and pays no
+  speech recognition; Skydive's time includes its own recognition, but
+  not the 3.6s to 6.3s of speaking.
 - 2 to the 10th is ten keypad steps; Skydive took 5.3s to 7.2s, open-dive
   0.6s in one model call.
 - Overall medians are level (0.62s against 0.64s); open-dive's worst run
