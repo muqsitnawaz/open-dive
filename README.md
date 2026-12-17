@@ -223,17 +223,18 @@ Experiment 8 has the details.
 - Skydive claims about 276ms see-to-click on Default. Per press, odrun is
   far under that once the plan streams (about 10ms per press after the
   first). Per task, the first press waits for the model, 0.4s to 0.6s.
-- Head to head on the same tasks and stopwatch (experiment 9): open-dive
-  18/18 at median 0.74s, computer-cli's `computer run` with Claude Sonnet
-  5.5 6/6 at median 5.45s (one run per task), 3.6x to 15.7x slower per task. No Skydive
-  number: it cannot be started by synthetic input, so
-  `h2h.py --contestant manual` times a person handing it the goal.
+- Head to head on the same tasks and stopwatch (experiments 9 and 10):
+  open-dive 18/18 at median 0.74s, computer-cli's `computer run` with
+  Claude Sonnet 5.5 6/6 at median 5.45s (one run per task, 3.6x to 15.7x
+  slower). Skydive, driven by voice, finished 17 x 23 in 3.67s from the
+  end of speech against open-dive's 0.48s, but that is one passing run;
+  its other attempts did not finish.
 
 ```bash
 swift build -c release --package-path daemon
 secrets exec cerebras.ai -- python3 agent/odrun.py --app Calculator --task "What is 17 x 23?"
 secrets exec cerebras.ai -- python3 agent/odrun.py --bench agent/testdata/tasks.json --repeat 3
-python3 agent/h2h.py --contestant manual --only calc   # you give Skydive each goal
+python3 agent/h2h.py --contestant skydive --only calc-mul   # speaks the goal; Mac idle 60s
 ```
 
 ## Roadmap

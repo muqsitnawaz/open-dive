@@ -59,10 +59,11 @@ def clean(s):
 
 
 class Odax:
-    def __init__(self, app, sock, window=None):
+    def __init__(self, app, sock, window=None, web=False):
         self.sock = sock
         scope = ["--window", window] if window else []
-        self.proc = subprocess.Popen([str(ODAX), "serve", app, "--act", "--sock", sock, *scope],
+        flags = ["--web"] if web else []
+        self.proc = subprocess.Popen([str(ODAX), "serve", app, "--act", "--sock", sock, *scope, *flags],
                                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         first = self.proc.stdout.readline()
         if "serving" not in first:

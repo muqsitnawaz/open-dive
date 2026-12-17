@@ -9,8 +9,6 @@ import Foundation
 //                                                       long-running daemon; --window confines
 //                                                       render, find and actions to one window
 //   odax q      '<command>' [--sock ...]                one command to a daemon
-//   odax focus                                          bundle id of the app that has keyboard focus
-//   odax windows <owner>                                on-screen window bounds owned by that process name
 //   odax qbench '<command>' [--n 200] [--sock ...]      socket round-trip timing
 //   odax pressbench <title> <other> [--n 40]            Finder only: AXPress back and
 //                                                       forward, timed to the AX change
@@ -383,28 +381,6 @@ case "pressbench":
     guard args.count >= 2 else { die("usage: odax pressbench <window title> <other title> [--n 40], Finder only") }
     let tree = attach("com.apple.finder", web: false)
     pressbench(tree, window: args[0], other: args[1], n: n)
-case "focus":
-    // Where keystrokes land right now, for drivers that must not type into the wrong app.
-    // Not the frontmost app: a non-activating panel (a launcher) can hold keyboard focus
-    // while another app stays frontmost.
-    var f: CFTypeRef?
-    var pid: pid_t = 0
-    _ = NSApplication.shared  // the system-wide focus query fails (-25204) without a window server connection
-    if AXUIElementCopyAttributeValue(AXUIElementCreateSystemWide(), "AXFocusedApplication" as CFString, &f) == .success,
-       let f, CFGetTypeID(f) == AXUIElementGetTypeID() {
-        AXUIElementGetPid(f as! AXUIElement, &pid)
-    } else {
-        die("odax: system-wide focus query failed\(AXIsProcessTrusted() ? "" : ", Accessibility is not granted")")
-    }
-    print(NSRunningApplication(processIdentifier: pid)?.bundleIdentifier ?? "")
-case "windows":
-    // Window server list; needs no Screen Recording grant for owner and bounds.
-    guard let owner = args.first else { die("usage: odax windows <owner name>") }
-    let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] ?? []
-    for w in list where (w[kCGWindowOwnerName as String] as? String) == owner {
-        let b = w[kCGWindowBounds as String] as? [String: Double] ?? [:]
-        print("\(w[kCGWindowNumber as String] ?? 0) \(Int(b["X"] ?? 0)),\(Int(b["Y"] ?? 0)),\(Int(b["Width"] ?? 0)),\(Int(b["Height"] ?? 0))")
-    }
 case "q":
     guard let c = args.first else { die("usage: odax q '<command>'") }
     guard let r = query(c, sock: sock) else { die("odax: no daemon on \(sock)") }

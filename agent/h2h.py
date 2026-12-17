@@ -12,23 +12,23 @@ Contestants:
   odrun     open-dive: Inkling 2 Small on Cerebras -> odax semantic actions
   computer  computer-cli's own loop, `computer run` (needs the app allow-listed
             for computer-cli and ANTHROPIC_API_KEY)
-  skydive   OpenAI Skydive in the ChatGPT Mac app: posts its launcher hotkey,
-            waits for Skydive to take keyboard focus, types the goal, checks
-            focus again and presses Return. Without focus it stops, closing
-            the launcher again only if a new Skydive window appeared. It takes the keyboard, so it refuses
-            to start unless the Mac has been idle for --idle seconds; the check
-            runs once per session, since Skydive's own input resets the clock. There is
-            no mid-run abort from this script; Skydive's own stop (Esc twice,
-            or moving the mouse) is the way to interrupt it.
-  manual    a person gives the goal to any agent (Skydive by voice or text,
-            for example), since Skydive cannot be started by synthetic input.
+  skydive   OpenAI Skydive in the ChatGPT Mac app, by voice, its native input.
+            Presses ChatGPT's "Open Skydive" button through AX (no pointer, no
+            focus change) to start a live session, speaks the task's
+            "spoken" goal with `say` through --say-device (the Mac's speakers,
+            so Skydive's microphone hears it), and always presses "Stop
+            Skydive" afterwards. The clock starts when the speech ends, so
+            anything Skydive does while still listening is free. It plays
+            audio and drives the screen, so it refuses to start unless the
+            Mac has been idle for --idle seconds.
+  manual    a person gives the goal to any agent by voice or text.
             The clock starts at the person's last keyboard or mouse input
             before the app first changes. For a spoken goal there is no such
             input, so it starts at the first change, which flatters the agent;
             the result says which start it used.
 
     secrets exec cerebras.ai -- python3 agent/h2h.py --contestant odrun --only calc
-    python3 agent/h2h.py --contestant skydive --only calc-mul
+    python3 agent/h2h.py --contestant skydive --only calc --say-device "MacBook Pro Speakers"
 """
 
 import argparse
@@ -48,43 +48,14 @@ import odrun  # noqa: E402
 BUNDLES = {"Calculator": "com.apple.calculator", "Finder": "com.apple.finder"}
 
 cg = ctypes.CDLL(ctypes.util.find_library("CoreGraphics"))
-cg.CGEventCreateKeyboardEvent.restype = ctypes.c_void_p
-cg.CGEventCreateKeyboardEvent.argtypes = [ctypes.c_void_p, ctypes.c_uint16, ctypes.c_bool]
-cg.CGEventSetFlags.argtypes = [ctypes.c_void_p, ctypes.c_uint64]
-cg.CGEventKeyboardSetUnicodeString.argtypes = [ctypes.c_void_p, ctypes.c_ulong, ctypes.c_wchar_p]
-cg.CGEventPost.argtypes = [ctypes.c_uint32, ctypes.c_void_p]
 cg.CGEventSourceSecondsSinceLastEventType.restype = ctypes.c_double
 cg.CGEventSourceSecondsSinceLastEventType.argtypes = [ctypes.c_int32, ctypes.c_uint32]
-cf = ctypes.CDLL(ctypes.util.find_library("CoreFoundation"))
-cf.CFRelease.argtypes = [ctypes.c_void_p]
-
-OPTION, SHIFT = 0x80000, 0x20000
-SPACE, RETURN = 49, 36
-HID, ANY_EVENT = 0, 0xFFFFFFFF
+ANY_EVENT = 0xFFFFFFFF
 
 
 def idle_seconds():
-    """Seconds since the last real user input (HID state, so our own posts count too)."""
+    """Seconds since the last keyboard or mouse input (HID state, synthetic input counts too)."""
     return cg.CGEventSourceSecondsSinceLastEventType(1, ANY_EVENT)
-
-
-def key(code, flags=0):
-    for down in (True, False):
-        e = cg.CGEventCreateKeyboardEvent(None, code, down)
-        cg.CGEventSetFlags(e, flags)
-        cg.CGEventPost(HID, e)
-        cf.CFRelease(e)
-        time.sleep(0.01)
-
-
-def type_text(text):
-    for ch in text:
-        for down in (True, False):
-            e = cg.CGEventCreateKeyboardEvent(None, 0, down)
-            cg.CGEventKeyboardSetUnicodeString(e, 1, ch)
-            cg.CGEventPost(HID, e)
-            cf.CFRelease(e)
-        time.sleep(0.005)
 
 
 class Watch:
@@ -141,28 +112,37 @@ def contestant_computer(task, odax, args):
     return res
 
 
-SKYDIVE = "com.openai.sky.dive"
+class ChatGPT:
+    """AX handle on the ChatGPT app, for its Open/Stop Skydive button."""
+
+    def __init__(self):
+        self.odax = odrun.Odax("com.openai.codex", f"/tmp/h2h-chatgpt-{os.getpid()}.sock", web=True)
+
+    def press(self, label):
+        return (self.odax.q(f'press button "{label}"').splitlines() or ["no reply"])[0]
+
+    def label(self):
+        self.odax.q("refresh")
+        hit = self.odax.q('find button "Skydive"').splitlines()[0]
+        return "open" if '"Open Skydive"' in hit else "live" if '"Stop Skydive"' in hit else hit
+
+    def stop(self):
+        """Press Stop until the button reads Open again; a session that starts late can swallow one press."""
+        for _ in range(3):
+            if self.label() == "open":
+                return True
+            self.press("Stop Skydive")
+            time.sleep(2)
+        return self.label() == "open"
 
 
-def focused_app():
-    r = subprocess.run([str(odrun.ODAX), "focus"], capture_output=True, text=True)
-    if r.returncode:
-        raise SystemExit(r.stderr.strip())
-    return r.stdout.strip()
-
-
-def skydive_windows():
-    out = subprocess.run([str(odrun.ODAX), "windows", "Skydive"], capture_output=True, text=True).stdout
-    return {l.split()[0] for l in out.splitlines() if l.strip()}
-
-
-def poll(cond, timeout):
-    end = time.perf_counter() + timeout
-    while time.perf_counter() < end:
-        if cond():
-            return True
-        time.sleep(0.05)
-    return cond()
+def say_device_id(name):
+    """`say -a NAME` aborts on some names, so pass the numeric id `say -a ?` lists."""
+    for line in subprocess.run(["say", "-a", "?"], capture_output=True, text=True).stdout.splitlines():
+        num, _, dev = line.strip().partition(" ")
+        if dev.strip() == name:
+            return num
+    raise SystemExit(f"no audio output named {name!r}; see `say -a ?`")
 
 
 def contestant_skydive(task, odax, args):
@@ -171,29 +151,19 @@ def contestant_skydive(task, odax, args):
         if idle < args.idle:
             return {"pass": False, "skipped": f"Mac used {idle:.0f}s ago, needs {args.idle:.0f}s idle"}
         args.idle_checked = True
+    args.chatgpt = args.chatgpt or ChatGPT()
     w = Watch(odax, task["expect"])
-    before = skydive_windows()
-    key(SPACE, OPTION | SHIFT)
-    if not poll(lambda: focused_app().startswith(SKYDIVE), args.launcher_wait):
-        # Typing now would land in another app. The hotkey toggles, so close the launcher
-        # only if a new Skydive window really appeared, and confirm it went away.
-        if skydive_windows() - before:
-            key(SPACE, OPTION | SHIFT)
-            closed = poll(lambda: not (skydive_windows() - before), 2)
-            state = "launcher closed again" if closed else "launcher may still be open"
-        else:
-            state = "no launcher window appeared"
-        return {"pass": False, "skipped": f"Skydive did not take keyboard focus ({focused_app() or 'unknown'} has it), {state}"}
-    goal = task["goal"]
-    for i in range(0, len(goal), 8):  # a focus change can leak at most one chunk
-        if not focused_app().startswith(SKYDIVE):
-            return {"pass": False, "skipped": "Skydive lost keyboard focus while typing, Return not pressed"}
-        type_text(goal[i:i + 8])
-    if not focused_app().startswith(SKYDIVE):
-        return {"pass": False, "skipped": "Skydive lost keyboard focus while typing, Return not pressed"}
-    key(RETURN)
-    t0 = time.perf_counter()
-    return w.until(t0, args.timeout)
+    started = args.chatgpt.press("Open Skydive")
+    if not started.startswith("press ok"):
+        return {"pass": False, "skipped": f"could not start a Skydive session: {started}"}
+    try:
+        time.sleep(args.session_wait)
+        subprocess.run(["say", "-a", say_device_id(args.say_device), task.get("spoken", task["goal"])], check=True)
+        t0 = time.perf_counter()
+        return w.until(t0, args.timeout)
+    finally:
+        if not args.chatgpt.stop():
+            raise SystemExit("Skydive session would not stop; press Stop Skydive in ChatGPT")
 
 
 def contestant_manual(task, odax, args):
@@ -228,13 +198,15 @@ def main():
     ap.add_argument("--repeat", type=int, default=1)
     ap.add_argument("--timeout", type=float, default=180)
     ap.add_argument("--idle", type=float, default=60, help="skydive: required seconds without user input")
-    ap.add_argument("--launcher-wait", type=float, default=2.0, help="skydive: max seconds for the launcher to take focus")
+    ap.add_argument("--say-device", default="MacBook Pro Speakers", help="skydive: `say -a` output Skydive's mic can hear")
+    ap.add_argument("--session-wait", type=float, default=2.0, help="skydive: seconds for a new session to start listening")
     ap.add_argument("--model", default="inkling-2-small")
     ap.add_argument("--effort", default="low")
     ap.add_argument("--computer-model", default="claude-sonnet-5-5")
     ap.add_argument("--out")
     args = ap.parse_args()
     args.idle_checked = False
+    args.chatgpt = None
     if args.contestant == "odrun":
         if "CEREBRAS_API_KEY" not in os.environ:
             raise SystemExit("run under: secrets exec cerebras.ai -- python3 agent/h2h.py ...")
@@ -259,6 +231,8 @@ def main():
     finally:
         for d in daemons.values():
             d.close()
+        if args.chatgpt:
+            args.chatgpt.odax.close()
         if args.out:
             Path(args.out).write_text(json.dumps(results, indent=1))
 

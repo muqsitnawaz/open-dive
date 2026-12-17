@@ -1,0 +1,37 @@
+{
+ "skydive_voice": [
+  {
+   "id": "calc-mul",
+   "pass": true,
+   "total_s": 3.669,
+   "first_change_s": 0.98,
+   "clock_start": "end of speech",
+   "utc": "2026-12-17T00:45:43Z",
+   "note": "say through MacBook Pro Speakers, session started 2s earlier with Open Skydive"
+  },
+  {
+   "id": "calc-mul",
+   "pass": false,
+   "timeout_s": 90,
+   "first_change_s": 0.001,
+   "utc": "2026-12-17T00:55:13Z",
+   "note": "tree changed at once but 391 never appeared"
+  },
+  {
+   "id": "calc-big",
+   "pass": false,
+   "timeout_s": 90,
+   "first_change_s": null,
+   "utc": "2026-12-17T00:56:45Z"
+  },
+  {
+   "id": "calc-paren",
+   "skipped": "could not start a Skydive session: Open Skydive button missing, previous session was still live",
+   "utc": "2026-12-17T00:58:20Z"
+  }
+ ],
+ "earlier_failures": [
+  "say played into EarPods (default output), MacBook Pro Microphone never heard it: 2 runs, no change in 90s",
+  "say -a with a device name aborted (NSInvalidArgumentException); numeric id works"
+ ]
+}
