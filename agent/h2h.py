@@ -58,6 +58,9 @@ def idle_seconds():
     return cg.CGEventSourceSecondsSinceLastEventType(1, ANY_EVENT)
 
 
+LOAD_GRACE_S = 10  # after an agent finishes acting, how long its result may take to show
+
+
 class Watch:
     """Polls the odax render until the expected text shows up."""
 
@@ -81,11 +84,13 @@ class Watch:
 
 
 def contestant_odrun(task, odax, args):
+    w = Watch(odax, task["expect"])
     t0 = time.perf_counter()
     r = odrun.run(task["app"], task["goal"], args.model, args.effort, odax=odax, verbose=False)
-    ok = bool(re.search(task["expect"], r["final_tree"]))
-    return {"pass": ok, "total_s": round(time.perf_counter() - t0, 3), "first_change_s": r["first_action_s"],
-            "turns": len(r["turns"]), "actions": r["actions"]}
+    # Same stopwatch as the other contestants: a page may still be loading when the model says done.
+    res = w.until(t0, time.perf_counter() - t0 + LOAD_GRACE_S)
+    return {**res, "first_change_s": r["first_action_s"], "turns": len(r["turns"]), "actions": r["actions"],
+            "status": r["status"]}
 
 
 def contestant_computer(task, odax, args):

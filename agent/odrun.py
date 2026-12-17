@@ -242,15 +242,26 @@ def daemon_for(task, daemons, prefix):
     return daemons[key]
 
 
+def navigate(app, url):
+    """Loads url in the app's current tab; `open` would add a tab per run."""
+    if app != "Safari":
+        raise SystemExit(f"tasks with a url support Safari only, not {app}")
+    subprocess.run(["osascript", "-e", f'tell application "Safari" to set URL of front document to "{url}"'],
+                   check=True, capture_output=True)
+
+
 def prepare(task, odax, timeout=20):
-    """Puts the app in the task's start state: open its URL until `ready` shows, then run setup."""
+    """Puts the app in the task's start state: load its URL until `ready` shows, then run setup.
+    A blank page goes first, so `ready` cannot match the previous run's page."""
     if url := task.get("url"):
-        subprocess.run(["open", "-a", task["app"], url], check=True)
-        ready, t0 = re.compile(task["ready"]), time.perf_counter()
-        while not ready.search(odax.q("refresh\nrender 400")):
-            if time.perf_counter() - t0 > timeout:
-                raise SystemExit(f"{task['id']}: {url} did not show {task['ready']!r} in {timeout}s")
-            time.sleep(0.25)
+        ready = re.compile(task["ready"])
+        for target, want in (("about:blank", False), (url, True)):
+            navigate(task["app"], target)
+            t0 = time.perf_counter()
+            while bool(ready.search(odax.q("refresh\nrender 400"))) != want:
+                if time.perf_counter() - t0 > timeout:
+                    raise SystemExit(f"{task['id']}: {target} never {'showed' if want else 'cleared'} {task['ready']!r}")
+                time.sleep(0.25)
     odax.q("\n".join(task.get("setup", []) + ["settle 200"]))
 
 
