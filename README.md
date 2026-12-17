@@ -223,13 +223,14 @@ Experiment 8 has the details.
 - Skydive claims about 276ms see-to-click on Default. Per press, odrun is
   far under that once the plan streams (about 10ms per press after the
   first). Per task, the first press waits for the model, 0.4s to 0.6s.
-- Head to head on the same tasks and stopwatch (experiments 9 and 10):
+- Head to head on the same tasks and stopwatch (experiments 9 to 11):
   open-dive 18/18 at median 0.74s, computer-cli's `computer run` with
   Claude Sonnet 5.5 6/6 at median 5.45s (one run per task, 3.6x to 15.7x
-  slower). Skydive, driven by voice, completed three tasks: 17 x 23 in
-  3.67s and 12345 x 6789 in 2.58s from the end of speech, against
-  open-dive's 0.48s and 0.68s. Its third, 0.23s, came from acting while
-  the goal was still being spoken. Other attempts did not finish.
+  slower). Against Skydive on a quiet Mac mini, voice fed through a
+  virtual mic: both 18/18, medians level (open-dive 0.62s, Skydive 0.64s
+  from end of speech), worst run 0.88s against 7.21s. Skydive wins the
+  long spoken goals by 0.2s to 0.3s because it acts while the goal is
+  still being spoken; open-dive wins the short ones by 2x to 3x.
 
 ```bash
 swift build -c release --package-path daemon
@@ -245,7 +246,8 @@ python3 agent/h2h.py --contestant skydive --only calc-mul   # speaks the goal; M
 - [x] Streaming shell sketch: ScreenCaptureKit, zero B frame H.264, frame fence, text command syntax, dry run (`odstream`)
 - [x] Semantic press by AX ref or label, scoped to one window (`odax serve --act --window`)
 - [x] Multi-command plans per model call, streamed and executed line by line (`agent/odrun.py`)
-- [ ] Skydive and computer-cli head to head on the same tasks (`agent/h2h.py`, harness ready)
+- [x] Skydive and computer-cli head to head on the same tasks (`agent/h2h.py`, experiments 9 to 11)
+- [ ] Plan from partial input (streamed speech or keystrokes) to match Skydive acting mid-sentence
 - [ ] Live capture on Zion (Screen Recording grant), then WebRTC or WebSocket transport
 - [ ] WebSocket action/overlay channel + transparent overlay window
 - [ ] Streaming STT voice path, mid-task steering

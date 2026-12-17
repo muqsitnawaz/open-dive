@@ -462,3 +462,53 @@ exited by then.
 So Skydive completed three Calculator tasks in total. Where its time is
 comparable (17 x 23, 12345 x 6789), open-dive finished in about 13 to 26
 percent of Skydive's time.
+
+### Experiment 11: full Skydive head to head on a quiet Mac (2026-12-17)
+
+Same harness and stopwatch as experiments 9 and 10, run on a Mac mini
+(macOS 27.3, nobody at it) instead of the author's laptop. The spoken goal
+goes from `say` into the BlackHole 2ch virtual device, which is also
+Skydive's microphone, so there is no speaker-to-mic path and no room noise.
+Skydive's clock starts when speech ends; open-dive's clock starts when the
+goal text is submitted. Both stop when the answer shows in Calculator's AX
+tree. Six Calculator tasks, three runs each, raw output in
+`results-exp11-skydive.json`, `results-exp11-odrun.json` and
+`run-exp11.log`.
+
+Two task fixes came first. macOS 27's Calculator shows its number in the
+`StandardInputView;value:...` label and calls its clear key "Clear" until
+the display is empty, so the checks now accept both layouts. And the paren
+task's old answer, 125, was also its first typed operand, so typing it
+passed; the task is now (125 + 375) / 8 = 62.5. Experiment 10's 0.23s on
+the old paren task was most likely that false pass.
+
+| Task | open-dive, median of 3 | Skydive, median of 3, from end of speech | Skydive acted before speech ended | Spoken goal length |
+|---|---|---|---|---|
+| 17 x 23 | 0.42s | 1.17s | 0 of 3 | 3.6s |
+| 12345 x 6789 | 0.72s | 0.50s | 3 of 3 | 6.2s |
+| (125 + 375) / 8 | 0.58s | 0.57s | 3 of 3 | 6.3s |
+| (3.75 + 4.5) x 2 | 0.76s | 0.50s | 3 of 3 | 6.0s |
+| 100 - 250 | 0.52s | 1.00s | 0 of 3 | 3.7s |
+| 2 to the 10th, keypad only | 0.62s | 7.06s | 3 of 3 | 4.8s |
+| All 18 runs | 18/18, p50 0.62s, p90 0.78s, max 0.88s | 18/18, p50 0.64s, p90 7.08s, max 7.21s | | |
+
+Read it as:
+
+- On a clean audio path Skydive is far faster than on the laptop
+  (experiment 10 had 2.6s to 3.7s). Both systems now pass every run.
+- On the two short goals, where Skydive waits for the sentence to end
+  before acting, open-dive finishes in about 36 to 52 percent of
+  Skydive's time.
+- On the long goals Skydive starts pressing keys while the goal is still
+  being spoken, so most of its work is done before its clock starts.
+  There it finishes 0.2s to 0.3s sooner than open-dive, which only gets
+  the text once the sentence is complete.
+- 2 to the 10th is ten keypad steps; Skydive took 5.3s to 7.2s, open-dive
+  0.6s in one model call.
+- Overall medians are level (0.62s against 0.64s); open-dive's worst run
+  is 0.88s, Skydive's is 7.21s.
+
+So per-task speed is at parity or better, and open-dive is far more
+consistent. Skydive's remaining edge is streaming: it acts on the goal as
+it arrives. Matching that means open-dive planning from partial input
+(streamed speech or keystrokes) instead of waiting for the full goal.
