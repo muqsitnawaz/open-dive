@@ -1,0 +1,19 @@
+# Skydive voice, single task, say through MacBook Pro Speakers (id 80)
+start 00:45:43 idle=131
+press ok AXPress 236 AXButton "Open Skydive" @272,1062,37,36
+windows after speech: 37933 0,0,1800,1169
+37934 1795,-5,28,40
+{'pass': True, 'total_s': 3.669, 'first_change_s': 0.98}
+stop: press ok AXPress 236 AXButton "Stop Skydive" @272,1062,37,36
+end 00:45:55
+
+[exited with code 0]
+
+# Skydive voice, six task run through agent/h2h.py
+start 00:55:13 idle=131
+{"pass": false, "timeout_s": 90.0, "first_change_s": 0.001, "id": "calc-mul", "rep": 0, "contestant": "skydive"}
+{"pass": false, "timeout_s": 90.0, "first_change_s": null, "id": "calc-big", "rep": 0, "contestant": "skydive"}
+{"pass": false, "skipped": "could not start a Skydive session: err no such element", "id": "calc-paren", "rep": 0, "contestant": "skydive"}
+end 00:58:30
+
+[exited with code 0]

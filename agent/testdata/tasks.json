@@ -1,10 +1,10 @@
 [
- {"id": "calc-mul", "app": "Calculator", "setup": ["press button \"All Clear\""], "goal": "Open Calculator and work out 17 x 23.", "expect": "AXStaticText \"391\" @"},
- {"id": "calc-big", "app": "Calculator", "setup": ["press button \"All Clear\""], "goal": "What is 12345 times 6789?", "expect": "AXStaticText \"83,810,205\" @"},
- {"id": "calc-paren", "app": "Calculator", "setup": ["press button \"All Clear\""], "goal": "Compute (125 + 375) / 4.", "expect": "AXStaticText \"125\" @"},
- {"id": "calc-decimal", "app": "Calculator", "setup": ["press button \"All Clear\""], "goal": "Add 3.75 and 4.5, then multiply the result by 2.", "expect": "AXStaticText \"16.5\" @"},
- {"id": "calc-neg", "app": "Calculator", "setup": ["press button \"All Clear\""], "goal": "Subtract 250 from 100.", "expect": "AXStaticText \"-150\" @"},
- {"id": "calc-pow", "app": "Calculator", "setup": ["press button \"All Clear\""], "goal": "What is 2 to the power of 10? Use only the basic keypad.", "expect": "AXStaticText \"1,024\" @"},
+ {"id": "calc-mul", "app": "Calculator", "setup": ["press button \"All Clear\""], "goal": "Open Calculator and work out 17 x 23.", "expect": "AXStaticText \"391\" @", "spoken": "Open Calculator and work out 17 times 23."},
+ {"id": "calc-big", "app": "Calculator", "setup": ["press button \"All Clear\""], "goal": "What is 12345 times 6789?", "expect": "AXStaticText \"83,810,205\" @", "spoken": "In Calculator, what is 12345 times 6789?"},
+ {"id": "calc-paren", "app": "Calculator", "setup": ["press button \"All Clear\""], "goal": "Compute (125 + 375) / 4.", "expect": "AXStaticText \"125\" @", "spoken": "In Calculator, compute 125 plus 375, then divide that by 4."},
+ {"id": "calc-decimal", "app": "Calculator", "setup": ["press button \"All Clear\""], "goal": "Add 3.75 and 4.5, then multiply the result by 2.", "expect": "AXStaticText \"16.5\" @", "spoken": "In Calculator, add 3.75 and 4.5, then multiply the result by 2."},
+ {"id": "calc-neg", "app": "Calculator", "setup": ["press button \"All Clear\""], "goal": "Subtract 250 from 100.", "expect": "AXStaticText \"-150\" @", "spoken": "In Calculator, subtract 250 from 100."},
+ {"id": "calc-pow", "app": "Calculator", "setup": ["press button \"All Clear\""], "goal": "What is 2 to the power of 10? Use only the basic keypad.", "expect": "AXStaticText \"1,024\" @", "spoken": "In Calculator, work out 2 to the power of 10 using only the basic keypad."},
  {"id": "finder-open", "app": "Finder", "window": "odbench", "setup": ["press statictext \"odbench\""], "goal": "Open the Reports folder.", "expect": "AXWindow \"Reports\" @"},
  {"id": "finder-sibling", "app": "Finder", "window": "odbench", "setup": ["press statictext \"odbench\"", "settle 150", "press image \"Photos\""], "goal": "Switch to the Reports folder, which sits next to this one.", "expect": "AXWindow \"Reports\" @"},
  {"id": "finder-up", "app": "Finder", "window": "odbench", "setup": ["press statictext \"odbench\"", "settle 150", "press image \"Archive\""], "goal": "Go back up to the folder that contains this one.", "expect": "AXWindow \"odbench\" @"}

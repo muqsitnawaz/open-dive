@@ -402,3 +402,38 @@ last keyboard or mouse input before Calculator first changes (or at the
 first change for a spoken goal, which flatters Skydive). Skydive moving
 the pointer before its first click also counts as input, which can only
 shorten its measured time.
+
+### Experiment 10: Skydive by voice (2026-12-17)
+
+Skydive is voice first, so `h2h.py --contestant skydive` now drives it the
+way a person does: press ChatGPT's "Open Skydive" button through AX to
+start a live session, wait 2s, speak the task's `spoken` goal with `say`
+through the Mac's speakers so Skydive's microphone hears it, then press
+"Stop Skydive" until the button reads "Open Skydive" again. The clock
+starts when the speech ends, so anything Skydive does while still
+listening is free. The hotkey driver and `odax focus` and `odax windows`
+are removed: posted hotkeys never opened anything.
+Results in `experiments/results-exp10.json`.
+
+| 17 x 23 | Skydive, voice | open-dive | computer-cli |
+|---|---|---|---|
+| Goal given to 391 shown | 3.67s (1 run) | 0.48s (median of 3) | 5.31s (1 run) |
+| First visible change | 0.98s | 0.35s | 5.11s |
+
+That is one passing Skydive run. The rest of the attempts did not produce
+a number, and each failure is recorded:
+
+- Speech played into wired EarPods, the default output, so Skydive's mic
+  (the MacBook Pro Microphone) never heard it. Two runs, no change in 90s.
+- `say -a "MacBook Pro Speakers"` aborts inside `say`; the numeric device
+  id works, so the driver resolves the name through `say -a ?`.
+- In the six task run, 17 x 23 changed the tree at once but never showed
+  391, 12345 x 6789 changed nothing, and the third task found the session
+  still live: one Stop press had been swallowed. The driver now confirms
+  the stop and retries. During that session ChatGPT's window also moved,
+  so unattended Skydive runs were stopped there.
+
+Read it as: on the one task Skydive completed, open-dive finished in about
+an eighth of the time, while Skydive got its listening time for free.
+That is n=1 for Skydive. A fair Skydive number needs supervised runs, a
+person present and either speaking or watching, across all six tasks.
