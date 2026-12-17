@@ -13,9 +13,9 @@ Contestants:
   computer  computer-cli's own loop, `computer run` (needs the app allow-listed
             for computer-cli and ANTHROPIC_API_KEY)
   skydive   OpenAI Skydive in the ChatGPT Mac app: posts its launcher hotkey,
-            checks that Skydive now has keyboard focus, then types the goal
-            and presses Return. Without focus it posts the hotkey again to
-            close the launcher and stops. It takes the keyboard, so it refuses
+            waits for Skydive to take keyboard focus, types the goal, checks
+            focus again and presses Return. Without focus it stops, closing
+            the launcher again only if a new Skydive window appeared. It takes the keyboard, so it refuses
             to start unless the Mac has been idle for --idle seconds; the check
             runs once per session, since Skydive's own input resets the clock. There is
             no mid-run abort from this script; Skydive's own stop (Esc twice,
@@ -142,6 +142,20 @@ def focused_app():
     return subprocess.run([str(odrun.ODAX), "focus"], capture_output=True, text=True).stdout.strip()
 
 
+def skydive_windows():
+    out = subprocess.run([str(odrun.ODAX), "windows", "Skydive"], capture_output=True, text=True).stdout
+    return {l.split()[0] for l in out.splitlines() if l.strip()}
+
+
+def poll(cond, timeout):
+    end = time.perf_counter() + timeout
+    while time.perf_counter() < end:
+        if cond():
+            return True
+        time.sleep(0.05)
+    return cond()
+
+
 def contestant_skydive(task, odax, args):
     if not args.idle_checked:
         idle = idle_seconds()
@@ -149,14 +163,21 @@ def contestant_skydive(task, odax, args):
             return {"pass": False, "skipped": f"Mac used {idle:.0f}s ago, needs {args.idle:.0f}s idle"}
         args.idle_checked = True
     w = Watch(odax, task["expect"])
+    before = skydive_windows()
     key(SPACE, OPTION | SHIFT)
-    time.sleep(args.launcher_wait)
-    focus = focused_app()
-    if not focus.startswith(SKYDIVE):
-        # Typing now would land in whatever app has focus. Toggle the launcher shut again.
-        key(SPACE, OPTION | SHIFT)
-        return {"pass": False, "skipped": f"Skydive did not take keyboard focus, {focus or 'unknown'} has it"}
+    if not poll(lambda: focused_app().startswith(SKYDIVE), args.launcher_wait):
+        # Typing now would land in another app. The hotkey toggles, so close the launcher
+        # only if a new Skydive window really appeared, and confirm it went away.
+        if skydive_windows() - before:
+            key(SPACE, OPTION | SHIFT)
+            closed = poll(lambda: not (skydive_windows() - before), 2)
+            state = "launcher closed again" if closed else "launcher may still be open"
+        else:
+            state = "no launcher window appeared"
+        return {"pass": False, "skipped": f"Skydive did not take keyboard focus ({focused_app() or 'unknown'} has it), {state}"}
     type_text(task["goal"])
+    if not focused_app().startswith(SKYDIVE):
+        return {"pass": False, "skipped": "Skydive lost keyboard focus while typing, Return not pressed"}
     key(RETURN)
     t0 = time.perf_counter()
     return w.until(t0, args.timeout)
@@ -170,7 +191,7 @@ def main():
     ap.add_argument("--repeat", type=int, default=1)
     ap.add_argument("--timeout", type=float, default=180)
     ap.add_argument("--idle", type=float, default=60, help="skydive: required seconds without user input")
-    ap.add_argument("--launcher-wait", type=float, default=0.6, help="skydive: seconds for the launcher to open")
+    ap.add_argument("--launcher-wait", type=float, default=2.0, help="skydive: max seconds for the launcher to take focus")
     ap.add_argument("--model", default="inkling-2-small")
     ap.add_argument("--effort", default="low")
     ap.add_argument("--computer-model", default="claude-sonnet-5-5")
@@ -196,7 +217,7 @@ def main():
                 r.update(id=task["id"], rep=i, contestant=args.contestant)
                 print(json.dumps(r), flush=True)
                 results.append(r)
-                if "skipped" in r:
+                if "skipped" in r and args.contestant == "skydive":
                     return
     finally:
         for d in daemons.values():
