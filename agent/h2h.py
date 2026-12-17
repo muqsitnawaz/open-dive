@@ -128,12 +128,15 @@ class ChatGPT:
 
     def stop(self):
         """Press Stop until the button reads Open again; a session that starts late can swallow one press."""
-        for _ in range(3):
-            if self.label() == "open":
-                return True
-            self.press("Stop Skydive")
-            time.sleep(2)
-        return self.label() == "open"
+        try:
+            for _ in range(3):
+                if self.label() == "open":
+                    return True
+                self.press("Stop Skydive")
+                time.sleep(2)
+            return self.label() == "open"
+        except (OSError, IndexError):  # the ChatGPT odax daemon died
+            return False
 
 
 def say_device_id(name):
@@ -151,19 +154,24 @@ def contestant_skydive(task, odax, args):
         if idle < args.idle:
             return {"pass": False, "skipped": f"Mac used {idle:.0f}s ago, needs {args.idle:.0f}s idle"}
         args.idle_checked = True
+    device = say_device_id(args.say_device)  # before a session exists
     args.chatgpt = args.chatgpt or ChatGPT()
     w = Watch(odax, task["expect"])
     started = args.chatgpt.press("Open Skydive")
     if not started.startswith("press ok"):
-        return {"pass": False, "skipped": f"could not start a Skydive session: {started}"}
+        # The press can still have opened a session; make sure none is left live.
+        stopped = args.chatgpt.stop()
+        return {"pass": False, "skipped": f"could not start a Skydive session: {started}"
+                + ("" if stopped else "; a session may still be live, press Stop Skydive in ChatGPT")}
     try:
         time.sleep(args.session_wait)
-        subprocess.run(["say", "-a", say_device_id(args.say_device), task.get("spoken", task["goal"])], check=True)
+        subprocess.run(["say", "-a", device, task.get("spoken", task["goal"])], check=True)
         t0 = time.perf_counter()
         return w.until(t0, args.timeout)
     finally:
         if not args.chatgpt.stop():
-            raise SystemExit("Skydive session would not stop; press Stop Skydive in ChatGPT")
+            # Printed, not raised, so an exception already in flight keeps its traceback.
+            print("Skydive session would not stop; press Stop Skydive in ChatGPT", file=sys.stderr, flush=True)
 
 
 def contestant_manual(task, odax, args):

@@ -427,11 +427,15 @@ a number, and each failure is recorded:
   (the MacBook Pro Microphone) never heard it. Two runs, no change in 90s.
 - `say -a "MacBook Pro Speakers"` aborts inside `say`; the numeric device
   id works, so the driver resolves the name through `say -a ?`.
-- In the six task run, 17 x 23 changed the tree at once but never showed
-  391, 12345 x 6789 changed nothing, and the third task found the session
-  still live: one Stop press had been swallowed. The driver now confirms
-  the stop and retries. During that session ChatGPT's window also moved,
-  so unattended Skydive runs were stopped there.
+- A run over the six Calculator tasks got through three before stopping.
+  17 x 23 changed the tree at once but never showed 391, 12345 x 6789
+  changed nothing, and the third could not find "Open Skydive"
+  (`err no such element`). Afterwards ChatGPT still showed "Stop
+  Skydive", so a Stop press had most likely been swallowed and the
+  session was still live; it took two more presses to stop. The driver now
+  confirms the stop, retries, and also stops on a failed start. The author
+  also saw ChatGPT's window move during that session (not in the log),
+  and stopped unattended Skydive runs there.
 
 Read it as: on the one task Skydive completed, open-dive finished in about
 an eighth of the time, while Skydive got its listening time for free.

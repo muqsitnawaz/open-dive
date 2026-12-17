@@ -26,8 +26,9 @@
   },
   {
    "id": "calc-paren",
-   "skipped": "could not start a Skydive session: Open Skydive button missing, previous session was still live",
-   "utc": "2026-12-17T00:58:20Z"
+   "skipped": "could not start a Skydive session: err no such element",
+   "utc": "2026-12-17T00:58:20Z",
+   "note": "inferred: the previous session was still live (ChatGPT showed Stop Skydive afterwards), so the Open button was missing"
   }
  ],
  "earlier_failures": [
