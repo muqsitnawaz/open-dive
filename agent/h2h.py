@@ -95,8 +95,10 @@ def contestant_odrun(task, odax, args):
     r = odrun.run(task["app"], task["goal"], args.model, args.effort, odax=odax, verbose=False)
     stop_at[0] = time.perf_counter() + LOAD_GRACE_S
     watcher.join()
+    ignored = [e["ignored"] for e in r["log"] if "ignored" in e]
+    failed = [e["cmd"] + " -> " + e["res"] for e in r["log"] if e.get("res", "").startswith("err")]
     return {**out, "first_change_s": r["first_action_s"], "turns": len(r["turns"]), "actions": r["actions"],
-            "status": r["status"]}
+            "status": r["status"], **({"ignored": ignored} if ignored else {}), **({"failed": failed} if failed else {})}
 
 
 def contestant_computer(task, odax, args):
