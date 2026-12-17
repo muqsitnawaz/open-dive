@@ -520,3 +520,58 @@ So per-task speed is at parity or better, and open-dive is far more
 consistent. Skydive's remaining edge is streaming: it acts on the goal as
 it arrives. Matching that means open-dive planning from partial input
 (streamed speech or keystrokes) instead of waiting for the full goal.
+
+### Experiment 12: YouTube in Safari, open-dive against Skydive (2026-12-17)
+
+The Calculator tasks are easy for open-dive: clean labels, one plan per
+task. This one is a real website. Same Mac mini, harness and voice setup
+as experiment 11; Safari, not signed in to YouTube, so the homepage has no
+recommendations and the tasks start from search. Four tasks, three runs
+each, raw output in `results-exp12-odrun.json`,
+`results-exp12-skydive.json` and `run-exp12.log`.
+
+Every run starts from the same page: the harness loads a blank page, then
+the task URL, in Safari's current tab, and waits for a ready element.
+Both contestants are timed by the same watcher, which polls the AX tree
+from the moment the goal is given; for open-dive it runs alongside the
+agent, so neither the model's extra checking turns nor a page still
+loading after `done` is miscounted.
+
+What open-dive needed first:
+
+- `type`: YouTube ignores a search box value set through AX, so odax now
+  focuses the element and posts real keystrokes to Safari's process only.
+- `ROLE ""`: the search box has no label; the model wrote
+  `type comboBox "" "lofi hip hop" enter`, which now resolves to the
+  first unlabeled combo box.
+- `text field "..."`: the model sometimes writes a role with a space; the
+  parser joins it instead of dropping the line.
+
+| Task | open-dive, median (runs) | Skydive, median from end of speech (runs) | Spoken goal |
+|---|---|---|---|
+| Search YouTube for lofi hip hop | 0.87s (0.71, 0.87, 0.94) | 0.93s (0.82, 0.93, 1.53) | 3.1s |
+| Open one of the videos in the results | 1.00s (0.99, 1.00, 1.45) | 0.13s (0.00, 0.13, 0.26) | 4.1s |
+| Pause the video | 0.66s (0.60, 0.66, 0.69) | 6.35s (3.21, 6.35, 6.85) | 2.5s |
+| Go to the YouTube home page | 1.76s (1.01, 1.76, 2.73) | 1.42s (1.25, 1.42, 2.00) | 2.8s |
+| All 12 runs | 12/12, p50 0.97s, max 2.73s | 12/12, p50 1.33s, max 6.85s | |
+
+Read it as:
+
+- Both pass every run. Medians favour open-dive overall (0.97s against
+  1.33s), but per task it is split.
+- Opening a video: Skydive had usually clicked one before the sentence
+  ended (0.00s once). open-dive waits for the whole goal and then spends
+  about 0.6s on the model and 0.3s on the page load.
+- Pausing: Skydive took 3.2s to 6.9s after speech ended; open-dive
+  presses "Pause (k)" in one call, about 0.66s.
+- Going home: in the runs traced, open-dive typed `youtube.com` into Safari's address field
+  or pressed the YouTube logo; the page load dominates both.
+- Search is level (0.87s against 0.93s). Skydive heard "lo-fi hip hop"
+  and searched that, so the check accepts both spellings.
+- The clocks still differ: open-dive gets typed text, Skydive's time
+  includes speech recognition but not the 2.5s to 4.1s of speaking.
+  "First change" is not meaningful here, since a playing video's time
+  display changes the tree on its own.
+- odrun often used extra turns after the result was already showing
+  (status `max_turns` on yt-open): its `expect` text did not match the
+  page exactly. That costs model calls, not time to result.
