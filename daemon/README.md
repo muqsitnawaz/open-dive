@@ -41,10 +41,14 @@ so a targeted query never pays for a full tree dump.
   (Arc, Slack, VSCodium) expose their web content. This changes no
   visible state.
 
-With `--act`, the daemon also takes `press TARGET`, `set TARGET "text"`
-and `settle MS`. TARGET is `#REF` or `ROLE "LABEL"`. `press` does what a
-click would without a pointer: AXPress, else AXOpen, else select, on the
-element, its children, then up to three ancestors. `--window TITLE`
+With `--act`, the daemon also takes `press TARGET`, `set TARGET "text"`,
+`type TARGET "text" [enter]` and `settle MS`. TARGET is `#REF` or
+`ROLE "LABEL"`; `ROLE ""` is the first unlabeled element of that role.
+`press` does what a click would without a pointer: AXPress, else AXOpen,
+else select, on the element, its children, then up to three ancestors.
+`type` focuses the element and posts real keystrokes to that app's
+process only, for web inputs that ignore a set AXValue (YouTube's search
+box); `enter` presses Return after. `--window TITLE`
 confines render, find and actions to one window. `agent/odrun.py` is the
 model loop on top.
 
