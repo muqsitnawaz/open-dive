@@ -20,6 +20,12 @@ Contestants:
             runs once per session, since Skydive's own input resets the clock. There is
             no mid-run abort from this script; Skydive's own stop (Esc twice,
             or moving the mouse) is the way to interrupt it.
+  manual    a person gives the goal to any agent (Skydive by voice or text,
+            for example), since Skydive cannot be started by synthetic input.
+            The clock starts at the person's last keyboard or mouse input
+            before the app first changes. For a spoken goal there is no such
+            input, so it starts at the first change, which flatters the agent;
+            the result says which start it used.
 
     secrets exec cerebras.ai -- python3 agent/h2h.py --contestant odrun --only calc
     python3 agent/h2h.py --contestant skydive --only calc-mul
@@ -190,9 +196,31 @@ def contestant_skydive(task, odax, args):
     return w.until(t0, args.timeout)
 
 
+def contestant_manual(task, odax, args):
+    w = Watch(odax, task["expect"])
+    print(f"\n>>> Give the agent this goal now: {task['goal']}", file=sys.stderr, flush=True)
+    shown = time.perf_counter()
+    end = shown + args.timeout
+    last_input, first = None, None
+    while time.perf_counter() < end:
+        now = time.perf_counter()
+        event = now - idle_seconds()  # when the latest keyboard or mouse input happened
+        if first is None and event > shown:
+            last_input = event
+        tree = odax.render(400)
+        if first is None and tree != w.start_tree:
+            first = time.perf_counter()
+        if w.expect.search(tree):
+            t0, start = (last_input, "last input") if last_input else (first, "first change")
+            return {"pass": True, "total_s": round(time.perf_counter() - t0, 3), "clock_start": start,
+                    "first_change_s": round(first - t0, 3) if first else None}
+        time.sleep(0.02)
+    return {"pass": False, "timeout_s": args.timeout}
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--contestant", required=True, choices=["odrun", "computer", "skydive"])
+    ap.add_argument("--contestant", required=True, choices=["odrun", "computer", "skydive", "manual"])
     ap.add_argument("--tasks", default=str(Path(__file__).parent / "testdata/tasks.json"))
     ap.add_argument("--only", help="regex on task ids")
     ap.add_argument("--repeat", type=int, default=1)
