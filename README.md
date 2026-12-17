@@ -50,7 +50,8 @@ OpenDive asks how close open components can get.
   process per app keeps the AX tree cached and updated from AX
   notifications. It answers `find`, `render` (a pruned, model-readable
   tree), `diff`, and with `--act` also `press`, `set`, `type` and
-  `settle`. `--window TITLE` confines it to one window; `--web` exposes web
+  `settle`. `--window TITLE` confines finds and presses to one window (keys
+  from `type` still go to the app's key window); `--web` exposes web
   content in Safari, Chromium and Electron apps.
 - **Semantic actions by label:** the model writes `press button "7"`,
   `set ROLE "LABEL" "TEXT"` or `type ROLE "LABEL" "TEXT" enter`, and odax
@@ -100,8 +101,9 @@ None of these works end to end yet.
 
 Full method, raw results and every caveat are in
 [experiments/README.md](experiments/README.md) (experiments 1 to 12). In
-short: on these tasks OpenDive is consistent, and per-task results against
-Skydive are mixed.
+short: on these tasks OpenDive's worst runs stay close to its median, it
+missed one of nine Finder runs, and per-task results against Skydive are
+mixed.
 
 - **Calculator and Finder, OpenDive alone** (experiment 8, three runs per
   task): Calculator 18/18, total p50 0.71s, p90 0.98s, first press p50
@@ -162,7 +164,7 @@ model, harness, or code.
 | Hearing | Raw audio tokens, no STT step | Typed text only | Separate fast STT, streamed in parallel |
 | Acting | Continuous action and overlay stream | Semantic AX commands, streamed line by line | Plus overlay events over WebSocket |
 | Model | GPT-6.1 Terra (closed) | Inkling 2 Small via Cerebras | Inkling 2 Small or Mini (Apache 2.0 weights), Cerebras or self-hosted |
-| Safety | Two-stage internal-activation probes plus a reasoning monitor | Window scoping only; a research harness, not a sandbox | Action classifier, confirmation gates, action log |
+| Safety | Two-stage internal-activation probes plus a reasoning monitor | Window scoping for finds and presses only; a research harness, not a sandbox | Action classifier, confirmation gates, action log |
 
 ## Target architecture
 
