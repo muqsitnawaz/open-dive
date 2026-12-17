@@ -366,3 +366,36 @@ daemon fails closed, rendering "scope window is gone" and matching
 nothing. AX labels such as file names and page text go straight into the
 prompt, so a hostile label could steer presses inside the scoped window.
 This is a research harness, not a sandbox.
+
+### Experiment 9: head to head on the same Mac and stopwatch (2026-12-17)
+
+`agent/h2h.py`, six Calculator tasks. Every contestant was timed by the same
+odax watcher, from goal submit until the expected result appears in
+Calculator's AX tree. Results in `experiments/results-exp9.json`.
+
+| Task | computer-cli `computer run` (Claude Sonnet 5.5), 1 rep | open-dive odrun (Inkling 2 Small on Cerebras), median of 3 | Ratio |
+|---|---|---|---|
+| 17 x 23 | 5.31s | 0.48s | 11.1x |
+| 12345 x 6789 | 5.60s | 0.68s | 8.2x |
+| (125 + 375) / 4 | 2.68s | 0.75s | 3.6x |
+| (3.75 + 4.5) x 2 | 6.11s | 0.78s | 7.8x |
+| 100 - 250 | 4.72s | 0.51s | 9.2x |
+| 2^10, keypad only | 14.27s | 0.91s | 15.7x |
+| All | 6/6, median 5.45s | 18/18, median 0.74s | |
+
+First visible change: median 4.87s for computer-cli, 0.50s for open-dive.
+computer-cli drives Calculator with `key` and `type-text` sent to its
+process, about one model turn per step. open-dive presses AX elements
+straight from one streamed plan.
+
+Skydive: no number. It cannot be started by synthetic input on this
+Mac. Its launcher is set to voice (`skydive.launcherInput = voice`),
+Option+Shift+Space posted as a CGEvent, with or without separate modifier
+key-down events, produced no launcher window and no change of keyboard
+focus, and walking Skydive's AX tree crashes both odax and the
+computer-cli helper. `h2h.py --contestant manual` covers this: a person
+gives Skydive the goal by voice or text, and the clock starts at their
+last keyboard or mouse input before Calculator first changes (or at the
+first change for a spoken goal, which flatters Skydive). Skydive moving
+the pointer before its first click also counts as input, which can only
+shorten its measured time.

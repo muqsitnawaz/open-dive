@@ -1,0 +1,246 @@
+{
+ "computer": [
+  {
+   "pass": true,
+   "total_s": 5.311,
+   "first_change_s": 5.112,
+   "exit": -9,
+   "stderr": "",
+   "id": "calc-mul",
+   "rep": 0,
+   "contestant": "computer"
+  },
+  {
+   "pass": true,
+   "total_s": 5.596,
+   "first_change_s": 4.637,
+   "exit": -9,
+   "stderr": "",
+   "id": "calc-big",
+   "rep": 0,
+   "contestant": "computer"
+  },
+  {
+   "pass": true,
+   "total_s": 2.683,
+   "first_change_s": 2.497,
+   "exit": -9,
+   "stderr": "",
+   "id": "calc-paren",
+   "rep": 0,
+   "contestant": "computer"
+  },
+  {
+   "pass": true,
+   "total_s": 6.108,
+   "first_change_s": 5.598,
+   "exit": -9,
+   "stderr": "",
+   "id": "calc-decimal",
+   "rep": 0,
+   "contestant": "computer"
+  },
+  {
+   "pass": true,
+   "total_s": 4.715,
+   "first_change_s": 4.36,
+   "exit": -9,
+   "stderr": "",
+   "id": "calc-neg",
+   "rep": 0,
+   "contestant": "computer"
+  },
+  {
+   "pass": true,
+   "total_s": 14.272,
+   "first_change_s": 7.365,
+   "exit": -9,
+   "stderr": "",
+   "id": "calc-pow",
+   "rep": 0,
+   "contestant": "computer"
+  }
+ ],
+ "odrun": [
+  {
+   "pass": true,
+   "total_s": 0.515,
+   "first_change_s": 0.352,
+   "turns": 1,
+   "actions": 6,
+   "id": "calc-mul",
+   "rep": 0,
+   "contestant": "odrun"
+  },
+  {
+   "pass": true,
+   "total_s": 0.468,
+   "first_change_s": 0.346,
+   "turns": 1,
+   "actions": 6,
+   "id": "calc-mul",
+   "rep": 1,
+   "contestant": "odrun"
+  },
+  {
+   "pass": true,
+   "total_s": 0.478,
+   "first_change_s": 0.356,
+   "turns": 1,
+   "actions": 6,
+   "id": "calc-mul",
+   "rep": 2,
+   "contestant": "odrun"
+  },
+  {
+   "pass": true,
+   "total_s": 1.135,
+   "first_change_s": 0.701,
+   "turns": 2,
+   "actions": 11,
+   "id": "calc-big",
+   "rep": 0,
+   "contestant": "odrun"
+  },
+  {
+   "pass": true,
+   "total_s": 0.683,
+   "first_change_s": 0.524,
+   "turns": 1,
+   "actions": 11,
+   "id": "calc-big",
+   "rep": 1,
+   "contestant": "odrun"
+  },
+  {
+   "pass": true,
+   "total_s": 0.612,
+   "first_change_s": 0.447,
+   "turns": 1,
+   "actions": 11,
+   "id": "calc-big",
+   "rep": 2,
+   "contestant": "odrun"
+  },
+  {
+   "pass": true,
+   "total_s": 0.752,
+   "first_change_s": 0.524,
+   "turns": 1,
+   "actions": 11,
+   "id": "calc-paren",
+   "rep": 0,
+   "contestant": "odrun"
+  },
+  {
+   "pass": true,
+   "total_s": 0.722,
+   "first_change_s": 0.504,
+   "turns": 1,
+   "actions": 11,
+   "id": "calc-paren",
+   "rep": 1,
+   "contestant": "odrun"
+  },
+  {
+   "pass": true,
+   "total_s": 0.778,
+   "first_change_s": 0.529,
+   "turns": 1,
+   "actions": 11,
+   "id": "calc-paren",
+   "rep": 2,
+   "contestant": "odrun"
+  },
+  {
+   "pass": true,
+   "total_s": 0.779,
+   "first_change_s": 0.545,
+   "turns": 1,
+   "actions": 12,
+   "id": "calc-decimal",
+   "rep": 0,
+   "contestant": "odrun"
+  },
+  {
+   "pass": true,
+   "total_s": 0.843,
+   "first_change_s": 0.601,
+   "turns": 1,
+   "actions": 12,
+   "id": "calc-decimal",
+   "rep": 1,
+   "contestant": "odrun"
+  },
+  {
+   "pass": true,
+   "total_s": 0.753,
+   "first_change_s": 0.505,
+   "turns": 1,
+   "actions": 12,
+   "id": "calc-decimal",
+   "rep": 2,
+   "contestant": "odrun"
+  },
+  {
+   "pass": true,
+   "total_s": 0.444,
+   "first_change_s": 0.32,
+   "turns": 1,
+   "actions": 8,
+   "id": "calc-neg",
+   "rep": 0,
+   "contestant": "odrun"
+  },
+  {
+   "pass": true,
+   "total_s": 0.513,
+   "first_change_s": 0.37,
+   "turns": 1,
+   "actions": 8,
+   "id": "calc-neg",
+   "rep": 1,
+   "contestant": "odrun"
+  },
+  {
+   "pass": true,
+   "total_s": 0.543,
+   "first_change_s": 0.408,
+   "turns": 1,
+   "actions": 8,
+   "id": "calc-neg",
+   "rep": 2,
+   "contestant": "odrun"
+  },
+  {
+   "pass": true,
+   "total_s": 0.907,
+   "first_change_s": 0.485,
+   "turns": 1,
+   "actions": 20,
+   "id": "calc-pow",
+   "rep": 0,
+   "contestant": "odrun"
+  },
+  {
+   "pass": true,
+   "total_s": 0.988,
+   "first_change_s": 0.569,
+   "turns": 1,
+   "actions": 20,
+   "id": "calc-pow",
+   "rep": 1,
+   "contestant": "odrun"
+  },
+  {
+   "pass": true,
+   "total_s": 0.885,
+   "first_change_s": 0.501,
+   "turns": 1,
+   "actions": 20,
+   "id": "calc-pow",
+   "rep": 2,
+   "contestant": "odrun"
+  }
+ ]
+}
