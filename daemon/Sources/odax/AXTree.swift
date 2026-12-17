@@ -334,6 +334,11 @@ final class AXTree {
     func lookup(role: String?, text: String, within scope: Int? = nil) -> Node? {
         func inScope(_ n: Node) -> Bool { scope.map { isDescendant(n.id, of: $0) } ?? true }
         let t = text.lowercased()
+        // `comboBox ""` names the first unlabeled element of that role, as the tree lists it.
+        if t.isEmpty {
+            guard role != nil else { return nil }
+            return nodes.values.filter { $0.label.isEmpty && roleMatches($0, role) && inScope($0) }.min { $0.id < $1.id }
+        }
         if let ids = labelIndex[t] {
             let c = ids.compactMap { nodes[$0] }.filter { roleMatches($0, role) && inScope($0) }
             if let best = c.max(by: { rank($0) < rank($1) }) { return best }

@@ -35,7 +35,10 @@ PROMPT = """You operate the macOS app {app} through its accessibility tree.
 Each tree line is `REF ROLE "LABEL" @X,Y,W,H`.
 Reply with command lines only, one per line, no prose, no code fences:
   press ROLE "LABEL"        press the element with that role and label, e.g. press button "7"
-  set ROLE "LABEL" "TEXT"   replace the value of a text field
+  set ROLE "LABEL" "TEXT"   replace the value of a native text field
+  type ROLE "LABEL" "TEXT" enter
+                            type into a web page field and press Return; drop
+                            `enter` to type without submitting
   expect "TEXT"             text that must appear in the tree once the goal is met
   check                     stop and show me the updated tree before continuing
   done                      the goal is complete
@@ -156,7 +159,8 @@ def stream_lines(messages, model, effort, max_tokens):
         yield "line", buf
 
 
-CMD = re.compile(r'^(press\s+(#\d+|[A-Za-z]+\s+"[^"]*")|set\s+(#\d+|[A-Za-z]+\s+"[^"]*")\s+"[^"]*")$')
+CMD = re.compile(r'^(press\s+(#\d+|[A-Za-z]+\s+"[^"]*")|(set|type)\s+(#\d+|[A-Za-z]+\s+"[^"]*")\s+"[^"]*"(\s+enter)?)$')
+SPACED_ROLE = re.compile(r'^(press|set|type)\s+([A-Za-z]+(?: [A-Za-z]+)+)\s+"')  # `text field "x"` means textField
 EXPECT = re.compile(r'^expect\s+"(.*)"$')
 
 
@@ -188,6 +192,8 @@ def run(app, goal, model, effort, max_turns=4, max_tokens=2048, odax=None, windo
                     if not line:
                         continue
                     reply.append(line)
+                    if m := SPACED_ROLE.match(line):
+                        line = f'{m[1]} {m[2].replace(" ", "")} "' + line[m.end():]
                     if m := EXPECT.match(line):
                         expect = m[1]
                     elif CMD.match(line):
@@ -230,17 +236,45 @@ def run(app, goal, model, effort, max_turns=4, max_tokens=2048, odax=None, windo
             "actions": sum(1 for e in log if "cmd" in e), "turns": turns, "log": log, "final_tree": final}
 
 
+def daemon_for(task, daemons, prefix):
+    """One odax per (app, window), shared across a task's reps."""
+    key = (task["app"], task.get("window"))
+    if key not in daemons:
+        daemons[key] = Odax(task["app"], f"{prefix}-{len(daemons)}.sock", task.get("window"), web=task.get("web", False))
+    return daemons[key]
+
+
+def navigate(app, url):
+    """Loads url in the app's current tab; `open` would add a tab per run."""
+    if app != "Safari":
+        raise SystemExit(f"tasks with a url support Safari only, not {app}")
+    subprocess.run(["osascript", "-e", f'tell application "Safari" to set URL of front document to "{url}"'],
+                   check=True, capture_output=True)
+
+
+def prepare(task, odax, timeout=20):
+    """Puts the app in the task's start state: load its URL until `ready` shows, then run setup.
+    A blank page goes first, so `ready` cannot match the previous run's page."""
+    if url := task.get("url"):
+        ready = re.compile(task["ready"])
+        for target, want in (("about:blank", False), (url, True)):
+            navigate(task["app"], target)
+            t0 = time.perf_counter()
+            while bool(ready.search(odax.q("refresh\nrender 400"))) != want:
+                if time.perf_counter() - t0 > timeout:
+                    raise SystemExit(f"{task['id']}: {target} never {'showed' if want else 'cleared'} {task['ready']!r}")
+                time.sleep(0.25)
+    odax.q("\n".join(task.get("setup", []) + ["settle 200"]))
+
+
 def bench(path, model, effort, repeat, only=None):
     tasks = [t for t in json.loads(Path(path).read_text()) if not only or re.search(only, t["id"])]
     results, daemons = [], {}
     try:
         for task in tasks:
-            key = (task["app"], task.get("window"))
-            if key not in daemons:
-                daemons[key] = Odax(task["app"], f"/tmp/odrun-{os.getpid()}-{len(daemons)}.sock", task.get("window"))
-            odax = daemons[key]
+            odax = daemon_for(task, daemons, f"/tmp/odrun-{os.getpid()}")
             for i in range(repeat):
-                odax.q("\n".join(task.get("setup", []) + ["settle 200"]))
+                prepare(task, odax)
                 r = run(task["app"], task["goal"], model, effort, odax=odax, verbose=False)
                 r["id"], r["rep"] = task["id"], i
                 r["pass"] = bool(re.search(task["expect"], r["final_tree"]))

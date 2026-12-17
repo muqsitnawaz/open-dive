@@ -234,6 +234,10 @@ Experiment 8 has the details.
   3x and 2 to the 10th by 11x. open-dive was given typed text, so its
   time has no speech recognition in it; Skydive's has, minus the speaking
   itself.
+- YouTube in Safari (experiment 12), four tasks, three runs: both 12/12,
+  open-dive median 0.97s, Skydive 1.33s. Skydive opens a video from
+  results before the sentence ends (0.13s); open-dive pauses a video in
+  0.66s against Skydive's 6.35s. Search and going home are close.
 
 ```bash
 swift build -c release --package-path daemon
