@@ -1,9 +1,13 @@
-# How open-dive beats Skydive
+# How OpenDive aims to match Skydive
 
 Date: 2026-12-15. Status: plan, not a claim. Skydive shipped 2026-12-14 and
 is ahead on raw see-to-click latency today. This plan says where it is
-structurally weak, where an open stack can win outright, and the build
+structurally weak, where an open stack could win, and the build
 order to close the latency gap enough that the open advantages matter.
+Later head-to-head runs are in experiments/README.md (experiments 9 to
+12). Read them with their caveats: OpenDive gets typed text while Skydive
+pays for speech recognition, Skydive's clock starts when speech ends,
+each task ran three times, and results are mixed per task.
 
 ## Where we stand, measured
 
@@ -51,7 +55,7 @@ None of these are bugs OpenAI forgot. They follow from a closed,
 hosted, consumer product. That is exactly the surface an open project
 can own.
 
-## Where open-dive can win outright
+## Where OpenDive could win
 
 1. Any model, including local. Inkling 2 Small via Cerebras for speed,
    Inkling 2 Mini locally for privacy, or any vision model behind an
@@ -61,7 +65,7 @@ can own.
    the user configured, named in config, never hardcoded. Local mode
    sends nothing off the machine. That is a feature Skydive cannot
    copy without changing its business.
-3. Scriptable and fleet-native. open-dive is a CLI and a library on
+3. Scriptable and fleet-native. OpenDive is a CLI and a library on
    top of computer-cli, so it runs in agent fleets, CI, and cron, in
    parallel across machines, with logs and replay. Skydive is a human
    watching one screen.
@@ -125,8 +129,8 @@ Current loop: full screenshot, one API call, parse JSON, done. 3.4s to
    per-call connection and auth overhead saves real milliseconds.
 9. Local Mini for the hot path. Inkling 2 Mini locally removes network
    round trip entirely for simple grounding, with Cerebras as the
-   escalation path for hard frames. Measure Mini on Zion and on the
-   DGX Sparks.
+   escalation path for hard frames. Measure Mini on the author's laptop
+   and on DGX Spark.
 10. Voice in parallel, never in series. Streaming speech-to-text runs
     alongside the vision loop, and partial transcripts steer the goal
     mid-task. The user should never wait for transcription to finish
@@ -135,8 +139,9 @@ Current loop: full screenshot, one API call, parse JSON, done. 3.4s to
 Target ladder, publish each rung: under 2s per step on Cerebras, under
 1s with crops plus AX routing, under 500 ms median see-to-click on
 common tasks, then compare honestly against Skydive Default at about
-276 ms. We may not beat Fastest on raw latency. We beat it on openness,
-privacy, cost, and fleet use while being close enough to feel live.
+276 ms. We may not beat Fastest on raw latency. The aim is to compete on
+openness, privacy, cost, and fleet use while being close enough to feel
+live.
 
 ## Benchmark plan
 
@@ -151,8 +156,8 @@ privacy, cost, and fleet use while being close enough to feel live.
 3. Latency budget breakdown. For every step, log frame capture, encode,
    network, model time to first token, parse, action, and verify.
    No optimizing blind.
-4. Head to head, same tasks, same machine. Skydive on Zion versus
-   open-dive on Zion, screen recorded, timings published. If Skydive
+4. Head to head, same tasks, same machine. Skydive versus OpenDive
+   on the same Mac, screen recorded, timings published. If Skydive
    wins a task, say so and say why.
 
 ## Milestones
@@ -161,12 +166,12 @@ privacy, cost, and fleet use while being close enough to feel live.
   frame downscale sweep, latency breakdown logging. Publish numbers.
 - Week 2 (by 2026-12-29): AX-first router, diff-frame sampler at 2 to
   5 fps, crop grounding, streaming output with coordinates first.
-  First multi-step task end to end on Zion, with confirmation gates.
+  First multi-step task end to end on the author's laptop, with confirmation gates.
 - Week 3 (by 2027-01-05): overlay window (circles, arrows, notes),
   instant stop, action log with replay, voice steering via streaming
   STT. OSWorld 20-task run published.
 - Week 4 (by 2027-01-12): local Inkling 2 Mini hot path, Windows over
-  SSH and VNC targets, fleet mode across s0, s1, and Zion, cost per
+  SSH and VNC targets, fleet mode across several Macs, cost per
   task dashboard. Public launch post with head-to-head video.
 
 ## Risks
@@ -196,12 +201,12 @@ privacy, cost, and fleet use while being close enough to feel live.
 5. Multi-step loop with confirmation gates and action log.
 6. Overlay window and instant stop.
 7. OSWorld 20-task harness and published results.
-8. Local Mini evaluation on Zion and DGX Spark.
+8. Local Mini evaluation on the author's laptop and DGX Spark.
 
-Win condition: a developer can clone open-dive, point it at Cerebras
+Win condition: a developer can clone OpenDive, point it at Cerebras
 or a local model, and run a real task on their Mac in under five
 minutes, with published latency, cost, and success numbers next to
-Skydive's. Open beats closed when it is good enough and honest.
+Skydive's. Open can beat closed when it is good enough and honest.
 
 ## Competitive landscape, checked 2026-12-15 evening
 
@@ -230,7 +235,7 @@ Direct clones with public code:
 - localdive, EschatiaLabs, repo created 2026-12-15, Apache-2.0, about
   200 stars. Fully local, no account or API key, separate Deixis
   grounding model, accessibility boxes first, visual fallback. Closest
-  to open-dive on separate grounding, but local-first.
+  to OpenDive on separate grounding, but local-first.
   https://github.com/EschatiaLabs/localdive
 - icode-dive, about 375 stars, Apache-2.0, local-first, push-to-talk
   whisper.cpp, strong safety surface (confirm pill, dry-run, replay).

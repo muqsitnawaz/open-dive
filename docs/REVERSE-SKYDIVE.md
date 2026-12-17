@@ -303,7 +303,7 @@ Not replicable without OpenAI internals:
   bounded KV per user, priced into Pro quotas. Our Cerebras calls
   are per request and measured 0.94 s to 5.95 s. Local Mini removes
   network and per call cost but pointing latency is unmeasured on
-  Zion and likely over 500 ms per fresh grounding.
+  the author's laptop and likely over 500 ms per fresh grounding.
 
 ## What to build next, in order
 
@@ -318,8 +318,8 @@ Not replicable without OpenAI internals:
    preemption, generation counter. Even with a 1 fps model behind
    it, freshness and interruption feel like Skydive.
 3. Sampled frame vision fallback: Cerebras Inkling for cold
-   grounding on canvas apps, local Inkling 2 Mini measured on Zion
-   for the private path. Cache grounding results against AX and
+   grounding on canvas apps, local Inkling 2 Mini measured on the
+   author's laptop for the private path. Cache grounding results against AX and
    frame generation so repeat clicks on known controls skip the
    model entirely.
 4. Voice path with speculative partials: start AX lookup and
@@ -333,8 +333,8 @@ Not replicable without OpenAI internals:
 
 The honest claim to aim for: 200 to 250 clicks per minute open
 source on AX structured apps, measured end to end, with vision
-fallback at 30 to 60 per minute on canvas apps. That beats every
-clone's published numbers and matches Skydive where most real work
+fallback at 30 to 60 per minute on canvas apps. That would beat
+every clone's published numbers and match Skydive where most real work
 happens, without pretending a cloud API call fits in 200 ms.
 
 ## Sources
@@ -362,5 +362,5 @@ happens, without pretending a cloud API call fits in 200 ms.
   1.14 s pointing, generation counter
 - Freefall and localdive READMEs and benchmarks, via prior clone
   research in docs/BEAT-SKYDIVE.md and docs/HOW-OTHERS-DO-IT.md
-- open-dive experiments 1 to 4 in experiments/README.md: Cerebras
+- OpenDive experiments 1 to 4 in experiments/README.md: Cerebras
   0.94 s to 5.95 s per call, AX describe about 440 ms full dump
