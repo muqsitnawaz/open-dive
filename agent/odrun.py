@@ -35,12 +35,16 @@ PROMPT = """You operate the macOS app {app} through its accessibility tree.
 Each tree line is `REF ROLE "LABEL" @X,Y,W,H`.
 Reply with command lines only, one per line, no prose, no code fences:
   press ROLE "LABEL"        press the element with that role and label, e.g. press button "7"
-  set ROLE "LABEL" "TEXT"   replace the value of a text field
+  set ROLE "LABEL" "TEXT"   replace the value of a native text field
+  type ROLE "LABEL" "TEXT" enter
+                            type into a web page field and press Return; drop
+                            `enter` to type without submitting
   expect "TEXT"             text that must appear in the tree once the goal is met
   check                     stop and show me the updated tree before continuing
   done                      the goal is complete
   fail REASON               the goal cannot be done
 Copy ROLE without the AX prefix and LABEL exactly as the tree shows it.
+If the label is empty, write the element's REF instead, e.g. press #42.
 Plan every press needed for the goal in this one reply, in order. Commands run
 the instant each line arrives, and the app reacts exactly as it would to a
 person pressing the same controls. Before `done`, give one `expect` line with
@@ -156,7 +160,7 @@ def stream_lines(messages, model, effort, max_tokens):
         yield "line", buf
 
 
-CMD = re.compile(r'^(press\s+(#\d+|[A-Za-z]+\s+"[^"]*")|set\s+(#\d+|[A-Za-z]+\s+"[^"]*")\s+"[^"]*")$')
+CMD = re.compile(r'^(press\s+(#\d+|[A-Za-z]+\s+"[^"]*")|(set|type)\s+(#\d+|[A-Za-z]+\s+"[^"]*")\s+"[^"]*"(\s+enter)?)$')
 EXPECT = re.compile(r'^expect\s+"(.*)"$')
 
 
@@ -230,17 +234,34 @@ def run(app, goal, model, effort, max_turns=4, max_tokens=2048, odax=None, windo
             "actions": sum(1 for e in log if "cmd" in e), "turns": turns, "log": log, "final_tree": final}
 
 
+def daemon_for(task, daemons, prefix):
+    """One odax per (app, window), shared across a task's reps."""
+    key = (task["app"], task.get("window"))
+    if key not in daemons:
+        daemons[key] = Odax(task["app"], f"{prefix}-{len(daemons)}.sock", task.get("window"), web=task.get("web", False))
+    return daemons[key]
+
+
+def prepare(task, odax, timeout=20):
+    """Puts the app in the task's start state: open its URL until `ready` shows, then run setup."""
+    if url := task.get("url"):
+        subprocess.run(["open", "-a", task["app"], url], check=True)
+        ready, t0 = re.compile(task["ready"]), time.perf_counter()
+        while not ready.search(odax.q("refresh\nrender 400")):
+            if time.perf_counter() - t0 > timeout:
+                raise SystemExit(f"{task['id']}: {url} did not show {task['ready']!r} in {timeout}s")
+            time.sleep(0.25)
+    odax.q("\n".join(task.get("setup", []) + ["settle 200"]))
+
+
 def bench(path, model, effort, repeat, only=None):
     tasks = [t for t in json.loads(Path(path).read_text()) if not only or re.search(only, t["id"])]
     results, daemons = [], {}
     try:
         for task in tasks:
-            key = (task["app"], task.get("window"))
-            if key not in daemons:
-                daemons[key] = Odax(task["app"], f"/tmp/odrun-{os.getpid()}-{len(daemons)}.sock", task.get("window"))
-            odax = daemons[key]
+            odax = daemon_for(task, daemons, f"/tmp/odrun-{os.getpid()}")
             for i in range(repeat):
-                odax.q("\n".join(task.get("setup", []) + ["settle 200"]))
+                prepare(task, odax)
                 r = run(task["app"], task["goal"], model, effort, odax=odax, verbose=False)
                 r["id"], r["rep"] = task["id"], i
                 r["pass"] = bool(re.search(task["expect"], r["final_tree"]))

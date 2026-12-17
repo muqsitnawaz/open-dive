@@ -224,12 +224,9 @@ def main():
     results, daemons = [], {}
     try:
         for task in tasks:
-            key_ = (task["app"], task.get("window"))
-            if key_ not in daemons:
-                daemons[key_] = odrun.Odax(task["app"], f"/tmp/h2h-{len(daemons)}.sock", task.get("window"))
-            odax = daemons[key_]
+            odax = odrun.daemon_for(task, daemons, "/tmp/h2h")
             for i in range(args.repeat):
-                odax.q("\n".join(task.get("setup", []) + ["settle 200"]))
+                odrun.prepare(task, odax)
                 r = globals()["contestant_" + args.contestant](task, odax, args)
                 r.update(id=task["id"], rep=i, contestant=args.contestant)
                 print(json.dumps(r), flush=True)

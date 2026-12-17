@@ -24,6 +24,9 @@ import Foundation
 //   press TARGET         AXPress, else AXOpen, else select, on the element or up to 3
 //                        ancestors; no pointer movement or focus change
 //   set TARGET "text"    set AXValue
+//   type TARGET "text" [enter]
+//                        focus the element and type real keystrokes to this app only
+//                        (web inputs ignore AXValue); `enter` presses Return after
 // TARGET is `#REF` or `ROLE "LABEL"` (exact label first, then substring, as find).
 //   settle MS            run the observer until no AX change for MS (max 1s), then flush
 // Several commands may be sent at once, one per line; replies are concatenated.
@@ -76,6 +79,24 @@ func tokenize(_ s: String) -> [String] {
     return out
 }
 
+/// Posts keystrokes to one process, so whatever app the user has in front is untouched.
+/// Needs a window-server connection, and a short gap per event or web views drop keys.
+func typeKeys(pid: pid_t, text: String, enter: Bool) {
+    _ = NSApplication.shared
+    let src = CGEventSource(stateID: .combinedSessionState)
+    func post(_ e: CGEvent?) { e?.postToPid(pid); usleep(4_000) }
+    usleep(50_000)
+    for unit in text.utf16 {
+        var c = unit
+        for down in [true, false] {
+            let e = CGEvent(keyboardEventSource: src, virtualKey: 0, keyDown: down)
+            e?.keyboardSetUnicodeString(stringLength: 1, unicodeString: &c)
+            post(e)
+        }
+    }
+    if enter { for down in [true, false] { post(CGEvent(keyboardEventSource: src, virtualKey: 36, keyDown: down)) } }
+}
+
 func handle(_ tree: AXTree, _ text: String) -> String {
     text.split(separator: "\n").map { handleLine(tree, String($0)) }.joined()
 }
@@ -100,7 +121,7 @@ func handleLine(_ tree: AXTree, _ line: String) -> String {
         guard let (n, _) = target(tree, tok) else { return "err no such element\n" }
         tree.refreshAttrs(n.id)
         body = [n.line]
-    case "press", "set", "settle":
+    case "press", "set", "type", "settle":
         guard acting else { return "err actions are off, serve with --act\n" }
         if tok[0] == "settle" {
             let quiet = UInt64(max(0, min(Int(tok.count > 1 ? tok[1] : "") ?? 30, 1000))) * 1_000_000
@@ -116,6 +137,12 @@ func handleLine(_ tree: AXTree, _ line: String) -> String {
         var err: AXError, via = "AXValue", acted = n
         if tok[0] == "press" {
             (err, acted, via) = tree.activate(n)
+        } else if tok[0] == "type" {
+            via = "keys"
+            err = AXUIElementSetAttributeValue(n.el, "AXFocused" as CFString, kCFBooleanTrue)
+            if err == .success {
+                typeKeys(pid: tree.pid, text: tok.count > rest ? tok[rest] : "", enter: tok.count > rest + 1 && tok[rest + 1] == "enter")
+            }
         } else {
             err = AXUIElementSetAttributeValue(n.el, "AXValue" as CFString, (tok.count > rest ? tok[rest] : "") as CFString)
         }
