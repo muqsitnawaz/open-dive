@@ -30,7 +30,7 @@ the streaming harness.
 
 - Model: Thinking Machines Lab Inkling 2 Small (`thinkingmachines/inkling-2-small`)
 - Provider: OpenRouter, using the existing key via `secrets exec openrouter.ai`
-- Screenshot: whole display on Zion, 1800x1169, frontmost app ChatGPT
+- Screenshot: whole display on the author's laptop, 1800x1169, frontmost app ChatGPT
 - Target: the File menu in the top menu bar
 - Predicted center: x=79, y=16 (normalized 0-1000), confidence 0.98
 - Accessibility ground truth: bounds [122, 0, 42, 39], center x=79, y=17
@@ -40,8 +40,8 @@ the streaming harness.
 
 ### Experiment 2: small elements inside a web page (2026-12-15)
 
-Harder test: a real web page in Arc on Zion, the public GitHub repo
-page for muqsitnawaz/open-dive. No clicks, no login, no personal info
+Harder test: a real web page in Arc on the author's laptop, the public GitHub
+repo page for this project (now phnx-labs/OpenDive). No clicks, no login, no personal info
 entered. Screenshot: whole display, 1800x1169, saved locally as
 `experiments/screenshot-exp2.jpg` and not committed. Ground truth came
 from `computer describe` Accessibility bounds for Arc. Model and
@@ -227,7 +227,7 @@ Code: `daemon/Sources/odstream`. ScreenCaptureKit capture into
 VideoToolbox hardware H.264 with frame reordering off, a frame fence,
 model cadence sampling, and the text command syntax parser.
 
-- Live capture is blocked on Zion over SSH: ScreenCaptureKit returned
+- Live capture is blocked on the author's laptop over SSH: ScreenCaptureKit returned
   `-3801 The user declined TCCs`. A Screen Recording grant is needed.
 - With the synthetic 1512x982 source at 30 fps: encode p50 6.49ms,
   p95 9.34ms. ffprobe: 2 I, 238 P, 0 B frames, `has_b_frames=0`.
@@ -293,7 +293,7 @@ written to `experiments/results-exp7.json`.
 
 ### Experiment 8: first acting loop, Calculator and Finder (2026-12-16)
 
-Code: `agent/odrun.py`, `odax serve --act`. Question: can open-dive finish
+Code: `agent/odrun.py`, `odax serve --act`. Question: can OpenDive finish
 real tasks end to end, goal in, verified result out, at Skydive-like speed?
 Results in `experiments/results-exp8.json`.
 
@@ -339,7 +339,7 @@ What moved the numbers:
 - One kept-alive HTTPS connection to Cerebras, drained after an early
   `done` so it stays reusable.
 
-Network caveat: during part of the session Zion's network was degraded
+Network caveat: during part of the session the laptop's network was degraded
 (TLS to api.cerebras.ai took 10.4s, google.com connect 1.3s), while
 Cerebras reported 0.04s to 0.4s server time per call. The Finder run with
 the children fix (9/9, p50 3.23s) was taken then and is kept in the
@@ -373,7 +373,7 @@ This is a research harness, not a sandbox.
 odax watcher, from goal submit until the expected result appears in
 Calculator's AX tree. Results in `experiments/results-exp9.json`.
 
-| Task | computer-cli `computer run` (Claude Sonnet 5.5), 1 rep | open-dive odrun (Inkling 2 Small on Cerebras), median of 3 | Ratio |
+| Task | computer-cli `computer run` (Claude Sonnet 5.5), 1 rep | OpenDive odrun (Inkling 2 Small on Cerebras), median of 3 | Ratio |
 |---|---|---|---|
 | 17 x 23 | 5.31s | 0.48s | 11.1x |
 | 12345 x 6789 | 5.60s | 0.68s | 8.2x |
@@ -383,9 +383,9 @@ Calculator's AX tree. Results in `experiments/results-exp9.json`.
 | 2^10, keypad only | 14.27s | 0.91s | 15.7x |
 | All | 6/6, median 5.45s | 18/18, median 0.74s | |
 
-First visible change: median 4.87s for computer-cli, 0.50s for open-dive.
+First visible change: median 4.87s for computer-cli, 0.50s for OpenDive.
 computer-cli drove Calculator with `key`, `type-text` and `click` calls
-sent to its process (from `computer sessions`). open-dive pressed AX
+sent to its process (from `computer sessions`). OpenDive pressed AX
 elements from one streamed plan, one model call in 17 of 18 runs. The
 `exit: -9` on computer records is h2h stopping `computer run` once the
 expected result appeared; the clock had already stopped. computer-cli
@@ -415,7 +415,7 @@ listening is free. The hotkey driver and `odax focus` and `odax windows`
 are removed: posted hotkeys never opened anything.
 Results in `experiments/results-exp10.json`.
 
-| 17 x 23 | Skydive, voice | open-dive | computer-cli |
+| 17 x 23 | Skydive, voice | OpenDive | computer-cli |
 |---|---|---|---|
 | Goal given to 391 shown | 3.67s (1 run) | 0.48s (median of 3) | 5.31s (1 run) |
 | First visible change | 0.98s | 0.35s | 5.11s |
@@ -437,7 +437,7 @@ a number, and each failure is recorded:
   also saw ChatGPT's window move during that session (not in the log),
   and stopped unattended Skydive runs there.
 
-Read it as: on the one task Skydive completed, open-dive finished in about
+Read it as: on the one task Skydive completed, OpenDive finished in about
 an eighth of the time, while Skydive got its listening time for free.
 That is n=1 for Skydive. A fair Skydive number needs supervised runs, a
 person present and either speaking or watching, across all six tasks.
@@ -445,7 +445,7 @@ person present and either speaking or watching, across all six tasks.
 Guarded batch, 2026-12-17 01:03 to 01:15 UTC: each task run alone, only
 after two idle minutes, with a confirmed stop after each.
 
-| Task | Skydive, voice, from end of speech | open-dive, median of 3 | computer-cli |
+| Task | Skydive, voice, from end of speech | OpenDive, median of 3 | computer-cli |
 |---|---|---|---|
 | 17 x 23 (earlier run) | 3.67s | 0.48s | 5.31s |
 | 12345 x 6789 | 2.58s (first change 1.88s) | 0.68s | 5.60s |
@@ -460,7 +460,7 @@ the last three tasks, so they did not run. Skydive's main app had also
 exited by then.
 
 So Skydive completed three Calculator tasks in total. Where its time is
-comparable (17 x 23, 12345 x 6789), open-dive finished in about 13 to 26
+comparable (17 x 23, 12345 x 6789), OpenDive finished in about 13 to 26
 percent of Skydive's time.
 
 ### Experiment 11: full Skydive head to head on a quiet Mac (2026-12-17)
@@ -469,7 +469,7 @@ Same harness and stopwatch as experiments 9 and 10, run on a Mac mini
 (macOS 27.3, nobody at it) instead of the author's laptop. The spoken goal
 goes from `say` into the BlackHole 2ch virtual device, which is also
 Skydive's microphone, so there is no speaker-to-mic path and no room noise.
-Skydive's clock starts when speech ends; open-dive's clock starts when the
+Skydive's clock starts when speech ends; OpenDive's clock starts when the
 goal text is submitted. Both stop when the answer shows in Calculator's AX
 tree. Six Calculator tasks, three runs each, raw output in
 `results-exp11-skydive.json`, `results-exp11-odrun.json` and
@@ -482,7 +482,7 @@ task's old answer, 125, was also its first typed operand, so typing it
 passed; the task is now (125 + 375) / 8 = 62.5. Experiment 10's 0.23s on
 the old paren task was most likely that false pass.
 
-| Task | open-dive, median of 3 | Skydive, median of 3, from end of speech | Skydive acted before speech ended | Spoken goal length |
+| Task | OpenDive, median of 3 | Skydive, median of 3, from end of speech | Skydive acted before speech ended | Spoken goal length |
 |---|---|---|---|---|
 | 17 x 23 | 0.42s | 1.17s | 0 of 3 | 3.6s |
 | 12345 x 6789 | 0.72s | 0.50s | 3 of 3 | 6.2s |
@@ -502,48 +502,48 @@ Read it as:
 - On a clean audio path Skydive is far faster than on the laptop
   (experiment 10 had 2.6s to 3.7s). Both systems now pass every run.
 - On the two short goals, where Skydive waits for the sentence to end
-  before acting, open-dive finishes in about 36 to 52 percent of
+  before acting, OpenDive finishes in about 36 to 52 percent of
   Skydive's time.
 - On the long goals Skydive starts pressing keys while the goal is still
   being spoken, so most of its work is done before its clock starts.
   It finishes 0.22s and 0.26s sooner on 12345 x 6789 and the decimal
   task, ties on the paren task, and loses badly on 2 to the 10th.
-- The clocks are not symmetric: open-dive gets typed text and pays no
+- The clocks are not symmetric: OpenDive gets typed text and pays no
   speech recognition; Skydive's time includes its own recognition, but
   not the 3.6s to 6.3s of speaking.
-- 2 to the 10th is ten keypad steps; Skydive took 5.3s to 7.2s, open-dive
+- 2 to the 10th is ten keypad steps; Skydive took 5.3s to 7.2s, OpenDive
   0.6s in one model call.
-- Overall medians are level (0.62s against 0.64s); open-dive's worst run
+- Overall medians are level (0.62s against 0.64s); OpenDive's worst run
   is 0.88s, Skydive's is 7.21s.
 
-So per-task speed is at parity or better, and open-dive is far more
+So per-task speed is at parity or better, and OpenDive is far more
 consistent. Skydive's remaining edge is streaming: it acts on the goal as
-it arrives. Matching that means open-dive planning from partial input
+it arrives. Matching that means OpenDive planning from partial input
 (streamed speech or keystrokes) instead of waiting for the full goal.
 
-### Experiment 12: YouTube in Safari, open-dive against Skydive (2026-12-17)
+### Experiment 12: YouTube in Safari, OpenDive against Skydive (2026-12-17)
 
-The Calculator tasks are easy for open-dive: clean labels, one plan per
+The Calculator tasks are easy for OpenDive: clean labels, one plan per
 task. This one is a real website. Same Mac mini, harness and voice setup
 as experiment 11; Safari, not signed in to YouTube, so the homepage has no
 recommendations and the tasks start from search. Four tasks, three runs
 each, raw output in `results-exp12-odrun.json`,
 `results-exp12-skydive.json` and `run-exp12.log`.
 
-The harness changed from experiment 11: open-dive now passes on the first
+The harness changed from experiment 11: OpenDive now passes on the first
 moment the expected text shows, even mid-run, and its watcher shares the
 daemon with the agent. Its Calculator numbers are not directly comparable
-with experiment 11. For open-dive, `first_action_s` is the first command
+with experiment 11. For OpenDive, `first_action_s` is the first command
 sent; `first_change_s` (both contestants) is the first tree change.
 
 Every run starts from the same page: the harness loads a blank page, then
 the task URL, in Safari's current tab, and waits for a ready element.
 Both contestants are timed by the same watcher, which polls the AX tree
-from the moment the goal is given; for open-dive it runs alongside the
+from the moment the goal is given; for OpenDive it runs alongside the
 agent, so neither the model's extra checking turns nor a page still
 loading after `done` is miscounted.
 
-What open-dive needed first:
+What OpenDive needed first:
 
 - `type`: YouTube ignores a search box value set through AX, so odax now
   focuses the element and posts real keystrokes to Safari's process only.
@@ -553,7 +553,7 @@ What open-dive needed first:
 - `text field "..."`: the model sometimes writes a role with a space; the
   parser joins it instead of dropping the line.
 
-| Task | open-dive, median (runs) | Skydive, median from end of speech (runs) | Spoken goal |
+| Task | OpenDive, median (runs) | Skydive, median from end of speech (runs) | Spoken goal |
 |---|---|---|---|
 | Search YouTube for lofi hip hop | 0.87s (0.71, 0.87, 0.94) | 0.93s (0.82, 0.93, 1.53) | 3.1s |
 | Open one of the videos in the results | 1.00s (0.99, 1.00, 1.45) | 0.13s (0.00, 0.13, 0.26) | 4.1s |
@@ -563,25 +563,25 @@ What open-dive needed first:
 
 Read it as:
 
-- Both pass every run. Pooled medians favour open-dive (0.97s against
+- Both pass every run. Pooled medians favour OpenDive (0.97s against
   1.33s), mostly because of the pause task; per task it is split. Three
   runs per task, so small gaps are noise.
 - Opening a video: Skydive finished within 0.26s of speech ending, once
   already done when it ended (0.00s is a floor), so it was acting during
-  the sentence. open-dive waits for the whole goal, then about 0.6s goes
+  the sentence. OpenDive waits for the whole goal, then about 0.6s goes
   to its first command and about 0.3s more to the page.
-- Pausing: Skydive took 3.2s to 6.9s after speech ended; open-dive
+- Pausing: Skydive took 3.2s to 6.9s after speech ended; OpenDive
   presses "Pause (k)" in one call, about 0.66s.
 - Going home: Skydive was quicker (1.42s against 1.76s, about 20 percent),
   with page loads making up much of both. In debug runs before the batch,
-  open-dive typed `youtube.com` into Safari's address field or pressed the
+  OpenDive typed `youtube.com` into Safari's address field or pressed the
   YouTube logo; the batch JSON does not keep command logs.
 - Search is level (0.87s against 0.93s). Skydive heard "lo-fi hip hop"
   and searched that, so the check accepts both spellings.
-- The clocks still differ: open-dive gets typed text, Skydive's time
+- The clocks still differ: OpenDive gets typed text, Skydive's time
   includes speech recognition but not the 2.5s to 4.1s of speaking.
   "First change" is not meaningful here, since a playing video's time
   display changes the tree on its own.
-- On yt-open, all three open-dive runs ended at `max_turns` although the
+- On yt-open, all three OpenDive runs ended at `max_turns` although the
   video was already showing; most likely its `expect` text did not match
   the page exactly. That costs model calls, not time to result.

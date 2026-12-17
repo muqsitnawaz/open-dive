@@ -1,6 +1,6 @@
 # Reverse engineering the Skydive binary
 
-Read-only local analysis of Muqsit installed app on Zion, Dec 15 2026.
+Read-only local analysis of the installed app on the author's laptop, Dec 15 2026.
 No launch, no modification, no sign-in, no tokens read, no code copied.
 Method: bundle inventory, Info.plist, codesign entitlements, otool -L,
 strings with targeted greps. Counts below are strings hits in the main
@@ -182,7 +182,7 @@ SharedControlCursorPanel, AgentCursorView. Drawing is a native
 Metal overlay, not a web view. That is how annotation stays at
 display rate without touching the target app.
 
-## What open-dive should copy next, in order
+## What OpenDive should copy next, in order
 
 1. Persistent session, not per-step calls. WebRTC or WebSocket
    with a pre-negotiated reserved channel, media up, compact

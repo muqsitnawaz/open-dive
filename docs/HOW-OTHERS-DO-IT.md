@@ -1,7 +1,7 @@
 # How other agents do computer use
 
 Draft research, 2026-12-15. Not a benchmark claim. Numbers are cited per section.
-Open-dive context: Inkling grounding Exp2 error 4 to 6 units, 3.4 to 7.4s via OpenRouter.
+OpenDive context: Inkling grounding Exp2 error 4 to 6 units, 3.4 to 7.4s via OpenRouter.
 Skydive claims 300 clicks per minute Fastest. Clones publish 17 to 52 actions per minute upper bound.
 
 ## 1. Agent-S, UI-TARS, OSWorld SOTA
@@ -55,6 +55,6 @@ Claimed: Skydive speed multipliers, acting before finish reliability, Live previ
 Lesson to steal: speculative generation-stamped pipeline. Stamp partials, planner, commands with generation, start low risk planning during endpoint pause, any stop correction mouse Esc bumps generation, check generation before execute, flush TTS and queue, hold send delete pay credentials for final transcript plus confirmation.
 Sources: https://github.com/walidboulanouar/freefall https://github.com/EschatiaLabs/localdive https://github.com/saadkamal/opensky https://deploymentsafety.openai.com/gpt-6-1-terra
 
-## Synthesis for open-dive
+## Synthesis for OpenDive
 
 Fastest honest loop is not video alone. It is AX refs for native controls, Inkling Cerebras or local Mini for vision grounding, crop second look for small targets, fresh frame in tool result, generation counter for interruption, behavior fact verifier after each action, local grammar for instant commands, and published latency plus accuracy plus cost per task. That stack attacks stale clicks, wrong clicks, and late clicks, which are the three failure modes every system above reports.

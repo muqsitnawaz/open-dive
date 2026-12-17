@@ -1,6 +1,6 @@
 # daemon: warm AX daemon and streaming shell
 
-Two Swift executables for the local side of open-dive. `odax` acts only
+Two Swift executables for the local side of OpenDive. `odax` acts only
 when served with `--act`; `odstream` parses and measures only.
 
 ```bash
@@ -64,7 +64,7 @@ model loop on top.
 .build/release/odax qbench 'find button "Gmail"' --n 200
 ```
 
-### Measured on Zion, 2026-12-15
+### Measured on the author's laptop, 2026-12-15
 
 M5 Max, macOS 26.4. 300 targeted finds per app, cycling through up to
 40 labeled interactive elements per app.
@@ -136,12 +136,12 @@ change verification, because nothing here performs actions yet.
 ffprobe -v error -show_entries frame=pict_type -of csv=p=0 /tmp/s.h264 | sort | uniq -c
 ```
 
-### Measured on Zion, 2026-12-15
+### Measured on the author's laptop, 2026-12-15
 
-Live capture was blocked: the SSH session and `term` sessions on Zion
+Live capture was blocked: the SSH session and `term` sessions on that laptop
 do not have Screen Recording permission, and ScreenCaptureKit returned
 `-3801 The user declined TCCs`. Granting it needs a click in System
-Settings on Zion. The encoder, fence, and command path were measured
+Settings on the laptop. The encoder, fence, and command path were measured
 with `--synthetic 1512x982`, a gray frame with one moving 120x40 block
 at 30 fps, which goes through the same `ingest` and encoder code.
 
