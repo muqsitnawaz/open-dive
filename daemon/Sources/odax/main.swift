@@ -26,7 +26,9 @@ import Foundation
 //   set TARGET "text"    set AXValue
 //   type TARGET "text" [enter]
 //                        focus the element and type real keystrokes to this app only
-//                        (web inputs ignore AXValue); `enter` presses Return after
+//                        (web inputs ignore AXValue); `enter` presses Return after.
+//                        Keys go to the app's key window, so `--window` does not
+//                        scope them, and `ok` means focus took, not that keys landed.
 // TARGET is `#REF` or `ROLE "LABEL"` (exact label first, then substring, as find;
 // `ROLE ""` is the first unlabeled element of that role).
 //   settle MS            run the observer until no AX change for MS (max 1s), then flush

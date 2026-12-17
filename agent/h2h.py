@@ -89,15 +89,18 @@ def contestant_odrun(task, odax, args):
     # may show before the model stops, or load after it says done.
     w, stop_at, out = Watch(odax, task["expect"]), [None], {}
     t0 = time.perf_counter()
-    watcher = threading.Thread(target=lambda: out.update(w.until(
+    watcher = threading.Thread(daemon=True, target=lambda: out.update(w.until(
         t0, args.timeout, abort=lambda: stop_at[0] is not None and time.perf_counter() > stop_at[0])))
     watcher.start()
-    r = odrun.run(task["app"], task["goal"], args.model, args.effort, odax=odax, verbose=False)
-    stop_at[0] = time.perf_counter() + LOAD_GRACE_S
-    watcher.join()
+    try:
+        r = odrun.run(task["app"], task["goal"], args.model, args.effort, odax=odax, verbose=False)
+    finally:
+        stop_at[0] = time.perf_counter() + LOAD_GRACE_S
+        watcher.join()
+    out = out or {"pass": False, "error": "watcher died"}
     ignored = [e["ignored"] for e in r["log"] if "ignored" in e]
     failed = [e["cmd"] + " -> " + e["res"] for e in r["log"] if e.get("res", "").startswith("err")]
-    return {**out, "first_change_s": r["first_action_s"], "turns": len(r["turns"]), "actions": r["actions"],
+    return {**out, "first_action_s": r["first_action_s"], "turns": len(r["turns"]), "actions": r["actions"],
             "status": r["status"], **({"ignored": ignored} if ignored else {}), **({"failed": failed} if failed else {})}
 
 

@@ -530,6 +530,12 @@ recommendations and the tasks start from search. Four tasks, three runs
 each, raw output in `results-exp12-odrun.json`,
 `results-exp12-skydive.json` and `run-exp12.log`.
 
+The harness changed from experiment 11: open-dive now passes on the first
+moment the expected text shows, even mid-run, and its watcher shares the
+daemon with the agent. Its Calculator numbers are not directly comparable
+with experiment 11. For open-dive, `first_action_s` is the first command
+sent; `first_change_s` (both contestants) is the first tree change.
+
 Every run starts from the same page: the harness loads a blank page, then
 the task URL, in Safari's current tab, and waits for a ready element.
 Both contestants are timed by the same watcher, which polls the AX tree
@@ -557,21 +563,25 @@ What open-dive needed first:
 
 Read it as:
 
-- Both pass every run. Medians favour open-dive overall (0.97s against
-  1.33s), but per task it is split.
-- Opening a video: Skydive had usually clicked one before the sentence
-  ended (0.00s once). open-dive waits for the whole goal and then spends
-  about 0.6s on the model and 0.3s on the page load.
+- Both pass every run. Pooled medians favour open-dive (0.97s against
+  1.33s), mostly because of the pause task; per task it is split. Three
+  runs per task, so small gaps are noise.
+- Opening a video: Skydive finished within 0.26s of speech ending, once
+  already done when it ended (0.00s is a floor), so it was acting during
+  the sentence. open-dive waits for the whole goal, then about 0.6s goes
+  to its first command and about 0.3s more to the page.
 - Pausing: Skydive took 3.2s to 6.9s after speech ended; open-dive
   presses "Pause (k)" in one call, about 0.66s.
-- Going home: in the runs traced, open-dive typed `youtube.com` into Safari's address field
-  or pressed the YouTube logo; the page load dominates both.
+- Going home: Skydive was quicker (1.42s against 1.76s, about 20 percent),
+  with page loads making up much of both. In debug runs before the batch,
+  open-dive typed `youtube.com` into Safari's address field or pressed the
+  YouTube logo; the batch JSON does not keep command logs.
 - Search is level (0.87s against 0.93s). Skydive heard "lo-fi hip hop"
   and searched that, so the check accepts both spellings.
 - The clocks still differ: open-dive gets typed text, Skydive's time
   includes speech recognition but not the 2.5s to 4.1s of speaking.
   "First change" is not meaningful here, since a playing video's time
   display changes the tree on its own.
-- odrun often used extra turns after the result was already showing
-  (status `max_turns` on yt-open): its `expect` text did not match the
-  page exactly. That costs model calls, not time to result.
+- On yt-open, all three open-dive runs ended at `max_turns` although the
+  video was already showing; most likely its `expect` text did not match
+  the page exactly. That costs model calls, not time to result.
