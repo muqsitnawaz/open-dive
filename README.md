@@ -226,11 +226,14 @@ Experiment 8 has the details.
 - Head to head on the same tasks and stopwatch (experiments 9 to 11):
   open-dive 18/18 at median 0.74s, computer-cli's `computer run` with
   Claude Sonnet 5.5 6/6 at median 5.45s (one run per task, 3.6x to 15.7x
-  slower). Against Skydive on a quiet Mac mini, voice fed through a
+  slower). Against Skydive on a quiet Mac mini, Skydive given voice through a
   virtual mic: both 18/18, medians level (open-dive 0.62s, Skydive 0.64s
-  from end of speech), worst run 0.88s against 7.21s. Skydive wins the
-  long spoken goals by 0.2s to 0.3s because it acts while the goal is
-  still being spoken; open-dive wins the short ones by 2x to 3x.
+  from end of speech), worst run 0.88s against 7.21s. Skydive wins
+  two of the four long spoken goals by about 0.25s because it acts while
+  the goal is still being spoken; open-dive wins the short ones by 2x to
+  3x and 2 to the 10th by 11x. open-dive was given typed text, so its
+  time has no speech recognition in it; Skydive's has, minus the speaking
+  itself.
 
 ```bash
 swift build -c release --package-path daemon
