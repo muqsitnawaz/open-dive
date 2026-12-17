@@ -225,7 +225,7 @@ Experiment 8 has the details.
   first). Per task, the first press waits for the model, 0.4s to 0.6s.
 - Head to head on the same tasks and stopwatch (experiment 9): open-dive
   18/18 at median 0.74s, computer-cli's `computer run` with Claude Sonnet
-  5.5 6/6 at median 5.45s, 3.6x to 15.7x slower per task. No Skydive
+  5.5 6/6 at median 5.45s (one run per task), 3.6x to 15.7x slower per task. No Skydive
   number: it cannot be started by synthetic input, so
   `h2h.py --contestant manual` times a person handing it the goal.
 

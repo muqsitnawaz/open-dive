@@ -384,9 +384,12 @@ Calculator's AX tree. Results in `experiments/results-exp9.json`.
 | All | 6/6, median 5.45s | 18/18, median 0.74s | |
 
 First visible change: median 4.87s for computer-cli, 0.50s for open-dive.
-computer-cli drives Calculator with `key` and `type-text` sent to its
-process, about one model turn per step. open-dive presses AX elements
-straight from one streamed plan.
+computer-cli drove Calculator with `key`, `type-text` and `click` calls
+sent to its process (from `computer sessions`). open-dive pressed AX
+elements from one streamed plan, one model call in 17 of 18 runs. The
+`exit: -9` on computer records is h2h stopping `computer run` once the
+expected result appeared; the clock had already stopped. computer-cli
+had one run per task, so its column is not a median.
 
 Skydive: no number. It cannot be started by synthetic input on this
 Mac. Its launcher is set to voice (`skydive.launcherInput = voice`),
