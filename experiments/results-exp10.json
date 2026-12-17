@@ -34,5 +34,36 @@
  "earlier_failures": [
   "say played into EarPods (default output), MacBook Pro Microphone never heard it: 2 runs, no change in 90s",
   "say -a with a device name aborted (NSInvalidArgumentException); numeric id works"
+ ],
+ "guarded_batch_2026-12-17T01:03Z": [
+  {
+   "id": "calc-mul",
+   "skipped": "could not start a Skydive session: err no such element"
+  },
+  {
+   "id": "calc-big",
+   "pass": true,
+   "total_s": 2.583,
+   "first_change_s": 1.878
+  },
+  {
+   "id": "calc-paren",
+   "pass": true,
+   "total_s": 0.227,
+   "first_change_s": 0.001,
+   "note": "Skydive acted while the goal was still being spoken; the clock starts at end of speech"
+  },
+  {
+   "id": "calc-decimal",
+   "skipped": "Calculator had quit"
+  },
+  {
+   "id": "calc-neg",
+   "skipped": "Calculator had quit"
+  },
+  {
+   "id": "calc-pow",
+   "skipped": "Calculator had quit"
+  }
  ]
 }
