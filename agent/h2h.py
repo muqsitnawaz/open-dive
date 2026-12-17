@@ -198,6 +198,8 @@ def contestant_skydive(task, odax, args):
 
 def contestant_manual(task, odax, args):
     w = Watch(odax, task["expect"])
+    if w.expect.search(w.start_tree):
+        return {"pass": False, "skipped": "expected result already showing before the goal was given"}
     print(f"\n>>> Give the agent this goal now: {task['goal']}", file=sys.stderr, flush=True)
     shown = time.perf_counter()
     end = shown + args.timeout
